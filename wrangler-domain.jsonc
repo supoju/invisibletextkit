@@ -29,7 +29,10 @@
     }
   },
   "logpush": false,
+  "define": {
+    "process.env.NEXT_PUBLIC_BUILD_ENV": "\"production\""
+  },
   "build": {
-    "command": "PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview && mkdir -p dist/_site && cp lib/analytics-loader.mjs dist/_site/analytics.js"
   }
 }
