@@ -1,0 +1,36 @@
+{
+  "retrieved_at": "2026-12-04T22:25:38.608092+00:00",
+  "rows": [
+    {
+      "raw": "A\r\nB\rC\n",
+      "selection": "A\r\nB\rC\n",
+      "range": "A\r\nB\rC\n",
+      "exact": true
+    },
+    {
+      "raw": "A\n",
+      "selection": "A\n",
+      "range": "A\n",
+      "exact": true
+    },
+    {
+      "raw": "\n",
+      "selection": "\n",
+      "range": "\n",
+      "exact": true
+    },
+    {
+      "raw": "  A  ",
+      "selection": "  A  ",
+      "range": "  A  ",
+      "exact": true
+    },
+    {
+      "raw": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+      "selection": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+      "range": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+      "exact": true
+    }
+  ],
+  "scope": "synthetic DOM only; sentinel outside range, must assert exact selection before legacy call; no OS proof"
+}

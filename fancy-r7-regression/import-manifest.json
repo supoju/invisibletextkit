@@ -1,0 +1,51 @@
+[
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/regression-tests/engine-v21.test.mjs",
+    "original_sha256": "7983836b2096da962af60157b09a703ef4f4936253bf99a89600214904be2a64",
+    "adapted_file": "fancy-r7-regression/engine-v21.test.mjs",
+    "adapted_sha256": "935d5ed44cea5a280c0420ff72052cefdab584861910d810f917d7635f0ef1e6",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/regression-tests/semantics.mjs",
+    "original_sha256": "22d423050b2b5895d3d3d8d371e425faa889d297d0695ae213908b0ce8d92017",
+    "adapted_file": "fancy-r7-regression/semantics.mjs",
+    "adapted_sha256": "0975bf70ff18402e5dc54111c63e67995f8976fe50f5d3f6f4947cb43d95daa9",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/regression-tests/browser-v21.mjs",
+    "original_sha256": "d718e6bf1f7d469abd0686cb0d49664a63a79eac480b500f7ddafb6f9d6acf22",
+    "adapted_file": "fancy-r7-regression/browser-v21.mjs",
+    "adapted_sha256": "e582499a0a4b5796451159057c92b1a104e68777cecbcf7a906d01d021a1c2d0",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/regression-tests/input-guard-browser.mjs",
+    "original_sha256": "8952ef340f7d31c7e5d70ab84cacf8446a4f59dc4b785d774e04bb96c4f88cc2",
+    "adapted_file": "fancy-r7-regression/input-guard-browser.mjs",
+    "adapted_sha256": "f92f7c66aac0489d75226d4087c3a59845e4f34b4b51d58772b00462a7f775e6",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/regression-tests/ownership-v21.mjs",
+    "original_sha256": "155788d3a3767956113ee0a1c04b3d3242095f2701908886ccbe583bffef0b2e",
+    "adapted_file": "fancy-r7-regression/ownership-v21.mjs",
+    "adapted_sha256": "4575aca0aa5a4481a1122327d3215b9055b199b1661c7adcac30bebd13c4d7b8",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/duplicate-edit.test.mjs",
+    "original_sha256": "829bbb9645142f18abe955702a43c5cae21b274f1ecb00af0329a22fa716d38e",
+    "adapted_file": "fancy-r7-regression/duplicate-edit.test.mjs",
+    "adapted_sha256": "1a68e91960cc14e56731ce2b66541961d1f0d8e01db91b26571bebb2b41509fe",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  },
+  {
+    "source": "/home/projects/invisible-character-planning/tool-expansion-batch1/user-journey-r7/repair-round1/render-regression.test.mjs",
+    "original_sha256": "d3b3abb000b6accdb666b944d7e9506276f657e136955ecb54a2b7249db0742d",
+    "adapted_file": "fancy-r7-regression/render-regression.test.mjs",
+    "adapted_sha256": "3bf68c1abc8bc2853613727553ed6884e953b0f40330e3794212e074ba1ceeea",
+    "delta": "path/evidence destinations only; no test removal, expected value or threshold change"
+  }
+]

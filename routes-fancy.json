@@ -1,0 +1,164 @@
+[
+  {
+    "locale": "en",
+    "page": "home",
+    "path": "/",
+    "file": "index.html"
+  },
+  {
+    "locale": "en",
+    "page": "about",
+    "path": "/about",
+    "file": "about.html"
+  },
+  {
+    "locale": "en",
+    "page": "privacy",
+    "path": "/privacy",
+    "file": "privacy.html"
+  },
+  {
+    "locale": "en",
+    "page": "terms",
+    "path": "/terms",
+    "file": "terms.html"
+  },
+  {
+    "locale": "pt-BR",
+    "page": "home",
+    "path": "/pt-BR/",
+    "file": "pt-BR/index.html"
+  },
+  {
+    "locale": "pt-BR",
+    "page": "about",
+    "path": "/pt-BR/about",
+    "file": "pt-BR/about.html"
+  },
+  {
+    "locale": "pt-BR",
+    "page": "privacy",
+    "path": "/pt-BR/privacy",
+    "file": "pt-BR/privacy.html"
+  },
+  {
+    "locale": "pt-BR",
+    "page": "terms",
+    "path": "/pt-BR/terms",
+    "file": "pt-BR/terms.html"
+  },
+  {
+    "locale": "id",
+    "page": "home",
+    "path": "/id/",
+    "file": "id/index.html"
+  },
+  {
+    "locale": "id",
+    "page": "about",
+    "path": "/id/about",
+    "file": "id/about.html"
+  },
+  {
+    "locale": "id",
+    "page": "privacy",
+    "path": "/id/privacy",
+    "file": "id/privacy.html"
+  },
+  {
+    "locale": "id",
+    "page": "terms",
+    "path": "/id/terms",
+    "file": "id/terms.html"
+  },
+  {
+    "locale": "es",
+    "page": "home",
+    "path": "/es/",
+    "file": "es/index.html"
+  },
+  {
+    "locale": "es",
+    "page": "about",
+    "path": "/es/about",
+    "file": "es/about.html"
+  },
+  {
+    "locale": "es",
+    "page": "privacy",
+    "path": "/es/privacy",
+    "file": "es/privacy.html"
+  },
+  {
+    "locale": "es",
+    "page": "terms",
+    "path": "/es/terms",
+    "file": "es/terms.html"
+  },
+  {
+    "locale": "hi",
+    "page": "home",
+    "path": "/hi/",
+    "file": "hi/index.html"
+  },
+  {
+    "locale": "hi",
+    "page": "about",
+    "path": "/hi/about",
+    "file": "hi/about.html"
+  },
+  {
+    "locale": "hi",
+    "page": "privacy",
+    "path": "/hi/privacy",
+    "file": "hi/privacy.html"
+  },
+  {
+    "locale": "hi",
+    "page": "terms",
+    "path": "/hi/terms",
+    "file": "hi/terms.html"
+  },
+  {
+    "locale": "ja",
+    "page": "home",
+    "path": "/ja/",
+    "file": "ja/index.html"
+  },
+  {
+    "locale": "ja",
+    "page": "about",
+    "path": "/ja/about",
+    "file": "ja/about.html"
+  },
+  {
+    "locale": "ja",
+    "page": "privacy",
+    "path": "/ja/privacy",
+    "file": "ja/privacy.html"
+  },
+  {
+    "locale": "ja",
+    "page": "terms",
+    "path": "/ja/terms",
+    "file": "ja/terms.html"
+  },
+  {
+    "path": "/text-repeater",
+    "file": "text-repeater.html",
+    "locale": "en",
+    "page": "text-repeater"
+  },
+  {
+    "path": "/text-cleaner",
+    "file": "text-cleaner.html",
+    "locale": "en",
+    "page": "text-cleaner"
+  },
+  {
+    "path": "/fancy-text-generator",
+    "file": "fancy-text-generator.html",
+    "locale": "en",
+    "page": "fancy-text-generator"
+  }
+]

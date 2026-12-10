@@ -1,0 +1,132 @@
+[
+  {
+    "tool": "cleaner",
+    "viewport": [
+      1365,
+      900
+    ],
+    "target_id": "DBD6CE2139C3289907199D7ED76742E3",
+    "retrieved_at": "2026-12-04T22:39:49.422095+00:00",
+    "fresh_document": true,
+    "initial": {
+      "url": "https://textcleaner.net/",
+      "input": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+      "actionY": 913.78125,
+      "width": 1365,
+      "scrollWidth": 1641
+    },
+    "pointer": {
+      "x": 622.765625,
+      "y": 450.15625,
+      "hit": "clean"
+    },
+    "fixture": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "identity": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "actual": "e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB",
+    "undo": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "recovery": {
+      "writes": [],
+      "legacy": [
+        "copy"
+      ],
+      "label": "Copied"
+    },
+    "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+  },
+  {
+    "tool": "cleaner",
+    "viewport": [
+      390,
+      844
+    ],
+    "target_id": "D1C55138060C337F58A93182E3E5749B",
+    "retrieved_at": "2026-12-04T22:39:52.649948+00:00",
+    "fresh_document": true,
+    "initial": {
+      "url": "https://textcleaner.net/",
+      "input": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+      "actionY": 1035.15625,
+      "width": 390,
+      "scrollWidth": 765
+    },
+    "pointer": {
+      "x": 135.265625,
+      "y": 421.53125,
+      "hit": "clean"
+    },
+    "fixture": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "identity": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "actual": "e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB",
+    "undo": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "recovery": {
+      "writes": [],
+      "legacy": [
+        "copy"
+      ],
+      "label": "Copied"
+    },
+    "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+  },
+  {
+    "tool": "repeater",
+    "viewport": [
+      1365,
+      900
+    ],
+    "target_id": "6AC7A7AB648C730DBE778EE03D68EB05",
+    "retrieved_at": "2026-12-04T22:39:55.074206+00:00",
+    "fresh_document": true,
+    "initial": {
+      "url": "https://www.browserling.com/tools/text-repeat",
+      "input": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+      "actionY": 842.953125,
+      "width": 1365,
+      "scrollWidth": 1350
+    },
+    "pointer": {
+      "x": 613.5546875,
+      "y": 450.453125,
+      "hit": "text-repeat-submit"
+    },
+    "fixture": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "identity": null,
+    "actual": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "undo": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "recovery": {
+      "count0_output": "",
+      "tool_text": "\n      (undo)\n  "
+    },
+    "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+  },
+  {
+    "tool": "repeater",
+    "viewport": [
+      390,
+      844
+    ],
+    "target_id": "9CADEA7CDB87BA4A1AE4456485C6A83D",
+    "retrieved_at": "2026-12-04T22:39:56.323776+00:00",
+    "fresh_document": true,
+    "initial": {
+      "url": "https://www.browserling.com/tools/text-repeat",
+      "input": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+      "actionY": 1123.140625,
+      "width": 390,
+      "scrollWidth": 375
+    },
+    "pointer": {
+      "x": 126.0390625,
+      "y": 421.640625,
+      "hit": "text-repeat-submit"
+    },
+    "fixture": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "identity": null,
+    "actual": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "undo": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "recovery": {
+      "count0_output": "",
+      "tool_text": "\n      (undo)\n  "
+    },
+    "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+  }
+]

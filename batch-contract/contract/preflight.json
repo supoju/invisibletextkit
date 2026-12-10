@@ -1,0 +1,11 @@
+{
+  "keyword_metrics_required_for_this_card": false,
+  "GK_API_KEY_env_present": false,
+  "KEYWORD_TOOL_API_KEY_env_present": false,
+  "skill_env_exists": false,
+  "paid_login_used": false,
+  "credential_values_read_or_displayed": false,
+  "public_browser_used": true,
+  "public_rank_and_competitor_pages_captured": true,
+  "production_or_account_write": false
+}

@@ -1,0 +1,10 @@
+{
+  "app/src/core.mjs": "35db2441d1670f30503381b50a780f8398161924a2cc58b8dbb64090bba7363a",
+  "app/src/controller.mjs": "2aedce17bc2e5d83171c46c5a893a4f70367762a6e484306229cc210ed60782f",
+  "app/src/ui.mjs": "8cad9cd7e07720eb0a548dff98f047cac7906831ec9d7161ff9c9b1f8e00e49d",
+  "app/style.css": "fa49a8f2f3b9215cfa50c5fcd25037ae0d0ec675fa4aedc3104a833439569ae6",
+  "contracts/schemas.json": "5ccd5dc9ab6b65e971b248e39e04951e0e0cdef2e1ad53abf46fb0040a861c42",
+  "contracts/qa-fixtures.json": "a26c3ec6e7c2b424670906b851ebe8e1a42cee6fe2415c1c96df7199699028d9",
+  "contracts/v4-contract.json": "59abd7d0b2d8517d62f81753c50a7b44c904e5d3803dd8e1b690ea01acec1e9e",
+  "contracts/v4-journeys.json": "a63ae7b2d0634e43c5b8f89c4f212cb3e96b14b534968839a2f334067debc678"
+}

@@ -1,0 +1,36 @@
+{
+  "retrieved_at": "2026-12-04T22:49:18.437945+00:00",
+  "known_ids": [
+    "937A303772649132ED19A47C640457A9",
+    "DBD6CE2139C3289907199D7ED76742E3",
+    "D1C55138060C337F58A93182E3E5749B",
+    "6AC7A7AB648C730DBE778EE03D68EB05",
+    "9CADEA7CDB87BA4A1AE4456485C6A83D"
+  ],
+  "known_ids_in_target_list": [],
+  "direct_lookups": [
+    {
+      "id": "937A303772649132ED19A47C640457A9",
+      "lookup_error": "{'code': -32602, 'message': 'No target with given id found'}"
+    },
+    {
+      "id": "DBD6CE2139C3289907199D7ED76742E3",
+      "lookup_error": "{'code': -32602, 'message': 'No target with given id found'}"
+    },
+    {
+      "id": "D1C55138060C337F58A93182E3E5749B",
+      "lookup_error": "{'code': -32602, 'message': 'No target with given id found'}"
+    },
+    {
+      "id": "6AC7A7AB648C730DBE778EE03D68EB05",
+      "lookup_error": "{'code': -32602, 'message': 'No target with given id found'}"
+    },
+    {
+      "id": "9CADEA7CDB87BA4A1AE4456485C6A83D",
+      "lookup_error": "{'code': -32602, 'message': 'No target with given id found'}"
+    }
+  ],
+  "original_ilovenote_url_present": false,
+  "close_calls_executed": 0,
+  "recovery": "initial cleanup asserted exactly one original tab but found none; assertion happened before closing. Subsequent readbacks show prior targets absent; do not claim manually closed."
+}

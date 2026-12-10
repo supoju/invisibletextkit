@@ -1,0 +1,81 @@
+{
+  "title": "Font & Fancy Text Generator — Copy Unicode Text Styles",
+  "all_styles": "All styles",
+  "terms_delta_title": "Font & Fancy Text (English)",
+  "terms_delta": "The U+3164 source and license statements above describe the original invisible-character tool. Font & Fancy Text uses a separate set of mappings derived from Unicode Character Database 17.0.0, distributed with the Unicode License V3 notice linked here. Its input limit is 2,000 UTF-16 character units and 40 lines, with at most 4,000 units per style result. Unmapped character groups stay unchanged. This does not change the historical license status of the original U+3164 fields. Text is processed in the page without input storage or server submission. Copy confirmation describes the browser operation; check the result in the app where you paste it.",
+  "auxiliary_labels": {
+    "skip": "Skip to text input", "brand": "Invisible Character", "header_tools": "Text tools", "repeater_short": "Repeater", "cleaner_short": "Cleaner", "source_region": "Original text", "discovery_region": "Choose a style", "preview_suffix": "preview", "copy_accessible": "Copy {style} style", "select_accessible": "Select {style} text", "result_count": "{shown} of {matched} styles", "example_suffix": "Example previews", "pending_button": "Copying…", "end_marker": "End of result", "privacy_link": "Privacy", "about_link": "About", "terms_link": "Terms", "related_region": "Related tools", "categories": ["All", "Strong", "Slanted", "Script", "Classic", "Simple"]
+  },
+  "meta": "Compare 12 Unicode text styles from one input. Find a style by name or category, then copy the result you choose.",
+  "h1": "Font & Fancy Text Generator",
+  "intro": "Type your text, compare styles, and copy your favorite.",
+  "input_label": "Your text",
+  "placeholder": "Type a name or a short phrase…",
+  "capacity": "Up to 2,000 characters and 40 lines. Emoji may use several character units.",
+  "clear": "Clear text",
+  "example": "Use example",
+  "edit": "Edit text",
+  "search_label": "Find a style",
+  "search_placeholder": "Search style names…",
+  "clear_search": "Clear search",
+  "clear_filters": "Clear filters",
+  "category_label": "Style categories",
+  "copy": "Copy",
+  "select": "Select text",
+  "show_more": "Show more",
+  "empty": "Example previews — enter your text to copy a style.",
+  "ready": "Choose a style to copy.",
+  "invalid": "Please shorten your text to 2,000 character units and 40 lines. Your full text is still in the input.",
+  "unicode_error": "This text contains an incomplete character. Please replace it and try again.",
+  "unavailable": "This browser needs Unicode text segmentation support. Try a current browser.",
+  "no_match": "No styles match. Try another name or clear the filters.",
+  "pending": "Copying… Please wait.",
+  "hang": "Copy is taking longer. Waiting for confirmation before another copy.",
+  "success": "Copied. Ready to paste.",
+  "failure": "Copy was not confirmed. Select the text to copy manually, or try Copy again.",
+  "selected": "Text selected. Use your device’s Copy command.",
+  "selection_unavailable": "Please drag to select the result and use your device’s Copy command.",
+  "nojs": "Enable JavaScript to preview and copy text styles.",
+  "privacy": "Your text is processed in this page, not sent to a server or saved by this tool.",
+  "how_title": "From plain text to a style you can copy",
+  "how": "Enter a name or a short phrase. Compare the same text across styles, or narrow the list by category and name. Choose Copy beside one result, then paste it where you want to use it. Use Edit text to return to your original while browsing.",
+  "example_title": "One phrase, different character shapes",
+  "example_text": "Try “Hello 123” to compare bold, script, and double-struck letters. Your original stays in the input so you can keep editing.",
+  "faq_title": "Questions about text styles",
+  "faq": [
+    {
+      "q": "Is this a font file generator?",
+      "a": "These are Unicode character styles you can copy as text, not TTF or OTF font files. Their appearance depends on the app and fonts used to display them."
+    },
+    {
+      "q": "What happens to emoji, accents, and other languages?",
+      "a": "Single English letters and supported digits change shape. Emoji, accented character groups, punctuation, and other writing systems stay together and unchanged. Some styles keep ordinary digits because that style has no matching Unicode digit set."
+    },
+    {
+      "q": "What if Copy does not work?",
+      "a": "Choose Select text and use your device’s Copy command, or try Copy again. A success message appears only when the browser confirms the copy operation."
+    },
+    {
+      "q": "Where should I use styled text?",
+      "a": "Try it in a short title or nickname, then check the pasted result in the app you use. Keep regular text for long passages, search terms, and accessible reading."
+    }
+  ],
+  "source_title": "How the styles are built",
+  "source_text": "The character mappings are independently derived from Unicode Character Database 17.0.0.",
+  "source_link": "Unicode data license",
+  "related_title": "More text tools",
+  "related": [
+    {
+      "href": "/text-repeater",
+      "text": "Text Repeater"
+    },
+    {
+      "href": "/text-cleaner",
+      "text": "Text Cleaner"
+    },
+    {
+      "href": "/",
+      "text": "Invisible Character"
+    }
+  ]
+}

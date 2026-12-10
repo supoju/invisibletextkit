@@ -1,0 +1,13 @@
+{
+  "status": "PASS_PORTABLE_CONTRACT_ONLY",
+  "copied_files": 104,
+  "source_hashes_unchanged": true,
+  "temporary_tree_removed": true,
+  "core_cases": 74,
+  "diff_cases": 11,
+  "copy_traces": 14,
+  "product_build": "NOT_RUN",
+  "product_sut": "NOT_RUN",
+  "stdout": "{\"status\": \"AUTHOR_CONTRACT_PACKAGE_PASS_ONLY\", \"timestamp\": \"2026-12-04T23:00:17.953688+00:00\", \"core\": {\"status\": \"PASS_CONTRACT_ONLY\", \"core_cases\": 74, \"diff_cases\": 11, \"checks\": 413, \"product_sut\": \"NOT_RUN\", \"product_browser_qa\": \"NOT_RUN\", \"deployed\": false, \"timestamp\": \"2026-12-04T23:00:13.121894+00:00\"}, \"copy\": {\"status\": \"PASS_COPY_CONTRACT_MODEL_ONLY\", \"traces\": 14, \"steps\": 57, \"negative_trace_mutations\": 4, \"product_controller\": \"NOT_RUN\", \"browser_os_clipboard\": \"NOT_RUN\"}, \"mutations\": {\"status\": \"PASS_CONTRACT_MUTATIONS_ONLY\", \"count\": 16, \"originals_unchanged\": true, \"product_source_mutations\": \"NOT_RUN\", \"timestamp\": \"2026-12-04T23:00:17.649526+00:00\"}, \"frozen_copy_blocks\": 108, \"planned_copy_word_counts\": {\"/text-repeater\": 277, \"/text-cleaner\": 353, \"Shared visible state blocks\": 210}, \"browser_competitor_fresh_journeys\": 4, \"same_domain_rank_samples\": 2, \"upstream_files_unchanged\": 314, \"product_sut\": \"NOT_RUN\", \"product_ui_or_performance\": \"NOT_RUN\", \"deployed\": false, \"independent_verdict\": \"PENDING_DEFAULT_CONTRACT_READY_OR_NEEDS_REPAIR\"}\n",
+  "stderr": ""
+}

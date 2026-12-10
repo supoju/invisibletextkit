@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import worker,{securityHeaders} from '../worker.mjs';
+import {routes} from '../route-data.mjs';
+const origin='https://invisible-character-dev-preview.syaoyong.workers.dev';
+const checks=[];
+const env={ASSETS:{fetch:async request=>{checks.push({url:request.url,headers:[...request.headers],method:request.method});return new Response('fixture asset',{status:200});}}};
+for(const r of routes)for(const method of ['GET','HEAD'])test(method+' '+r.path,async()=>{
+ const response=await worker.fetch(new Request(origin+r.path+'?probe=synthetic',{method,headers:{cookie:'synthetic=1',referer:origin+'/synthetic'}}),env);
+ assert.equal(response.status,200);for(const [k,v] of Object.entries(securityHeaders))assert.equal(response.headers.get(k),v);
+ assert.equal(await response.text(),method==='HEAD'?'':'fixture asset');
+ const call=checks.at(-1);assert.equal(call.url,origin+'/'+r.file);assert.equal(call.method,'GET');assert.deepEqual(call.headers,[]);
+});
+for(const method of ['POST','PUT','DELETE','PATCH','OPTIONS'])test('405 '+method,async()=>{const r=await worker.fetch(new Request(origin+'/',{method}),env);assert.equal(r.status,405);assert.equal(r.headers.get('allow'),'GET, HEAD');assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');});
+for(const host of ['example.com','invisible-character-dev-preview.other.workers.dev','invisible-character-dev-preview.syaoyong.workers.dev.evil.com'])test('reject host '+host,async()=>{const r=await worker.fetch(new Request('https://'+host+'/'),env);assert.equal(r.status,403);});
+for(const r of routes.filter(x=>x.path!=='/'))test('normalize '+r.path,async()=>{const alt=r.path.endsWith('/')?r.path.slice(0,-1):r.path+'/';const response=await worker.fetch(new Request(origin+alt+'?probe=synthetic'),env);assert.equal(response.status,308);assert.equal(response.headers.get('location'),r.path+'?probe=synthetic');});
+for(const p of ['/unknown','/pt-BR/missing','/ja/no-tool','/font-generator','/sitemap.xml','/routes.json','/src/core.mjs','//about','/about//'])test('404 '+p,async()=>{const r=await worker.fetch(new Request(origin+p),env);assert.equal(r.status,404);assert.equal(checks.at(-1).url,origin+'/'+(p.startsWith('/pt-BR/')?'pt-BR/':p.startsWith('/ja/')?'ja/':'')+'404.html');});
+for(const name of ['core.mjs','controller.mjs','copy.mjs','ui.mjs','style.css','robots.txt'])test('MIME '+name,async()=>{const r=await worker.fetch(new Request(origin+'/'+name+'?v=3'),env);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),name.endsWith('mjs')?'text/javascript; charset=utf-8':name.endsWith('css')?'text/css; charset=utf-8':'text/plain; charset=utf-8');});
+for(const r of routes.filter(x=>x.page==='home'))test('localized edge errors '+r.locale,async()=>{const b=JSON.parse(fs.readFileSync(new URL('../content/'+r.locale+'.json',import.meta.url))).blocks;const badMethod=await worker.fetch(new Request(origin+r.path,{method:'POST'}),env);assert.equal(await badMethod.text(),b['edge.method']);const badAsset=await worker.fetch(new Request(origin+r.path),{ASSETS:{fetch:async()=>{throw Error('synthetic')}}});assert.equal(badAsset.status,503);assert.equal(await badAsset.text(),b['edge.unavailable']);const badHost=await worker.fetch(new Request('https://example.com'+r.path),env);assert.equal(await badHost.text(),b['edge.host']);});
+for(const failure of ['throw','404'])test('fail closed '+failure,async()=>{const e={ASSETS:{fetch:async()=>{if(failure==='throw')throw Error('synthetic');return new Response('missing',{status:404});}}};for(const method of ['GET','HEAD']){const r=await worker.fetch(new Request(origin+'/',{method}),e);assert.equal(r.status,503);assert.equal(r.headers.get('cache-control'),'no-store');if(method==='HEAD')assert.equal(await r.text(),'');}});

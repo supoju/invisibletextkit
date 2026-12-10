@@ -1,0 +1,11 @@
+--- accepted-r7/regression-tests/semantics.mjs
++++ fancy-r7-regression/semantics.mjs
+@@ -1,6 +1,6 @@
+ import fs from 'node:fs';import assert from 'node:assert/strict';
+-import * as sut from '../candidate/app/src/text-engine.mjs';
+-const C=new URL('../candidate/practical-contract/',import.meta.url),rows=[],counts={};
++import * as sut from '../app/src/text-engine.mjs';
++const C=new URL('../practical-contract/',import.meta.url),rows=[],counts={};
+ for(const file of ['core.json','cleaner-matrix.json','diff.json','v21-literals.json']){
+  let n=0;for(const c of JSON.parse(fs.readFileSync(new URL(file,C))).cases){
+   const request=structuredClone(c.request),before=JSON.stringify(request);

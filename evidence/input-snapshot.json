@@ -1,0 +1,267 @@
+[
+  {
+    "path": "app/style.css",
+    "source": "optimization-v3/app/style.css",
+    "sha256": "f54ba3e6931e2abbdd875b3df40d87d68acc01742f0d164593f0b2baf4391f06"
+  },
+  {
+    "path": "app/src/controller.mjs",
+    "source": "optimization-v3/app/src/controller.mjs",
+    "sha256": "2aedce17bc2e5d83171c46c5a893a4f70367762a6e484306229cc210ed60782f"
+  },
+  {
+    "path": "app/src/ui.mjs",
+    "source": "optimization-v3/app/src/ui.mjs",
+    "sha256": "845bd941d629e96c0f1c5b96f2f14283a564efafd46a1856eabbcc40c67d8b4c"
+  },
+  {
+    "path": "app/src/core.mjs",
+    "source": "optimization-v3/app/src/core.mjs",
+    "sha256": "2e6668019016033593c9a8a9d699d35ee72e9a6c8fe447f93c5c2d2d2b328903"
+  },
+  {
+    "path": "app/evidence/mutation-utf16_as_codepoint.log",
+    "source": "optimization-v3/app/evidence/mutation-utf16_as_codepoint.log",
+    "sha256": "5e97ecaabf38519f92d63ebdcec757c3996cd3dc14710bf2f69e0ad290cd3e2f"
+  },
+  {
+    "path": "app/evidence/mutation-payload_newline.log",
+    "source": "optimization-v3/app/evidence/mutation-payload_newline.log",
+    "sha256": "86125876b8fed6f216982ca5e46116cc17973a4c3639b4e590a54c04ad2a5f31"
+  },
+  {
+    "path": "app/evidence/mutation-payload_space.log",
+    "source": "optimization-v3/app/evidence/mutation-payload_space.log",
+    "sha256": "d58da784f20c38044f6e1dba4b99c55eae4d47fcda94214f736348e1657d2b26"
+  },
+  {
+    "path": "app/evidence/mutation-legacy_false_success.log",
+    "source": "optimization-v3/app/evidence/mutation-legacy_false_success.log",
+    "sha256": "15e06ff41786929bc8ca5330e04a1e0ffc8d39078adefe5a9b92ad003f65963a"
+  },
+  {
+    "path": "app/evidence/mutation-timer_identity_removed.log",
+    "source": "optimization-v3/app/evidence/mutation-timer_identity_removed.log",
+    "sha256": "86600f03ad94fb71b19d7f6f014bba4be7307f4c96b2ee41025d0af4b6031f94"
+  },
+  {
+    "path": "app/evidence/mutation-pending_handler_unlocked.log",
+    "source": "optimization-v3/app/evidence/mutation-pending_handler_unlocked.log",
+    "sha256": "5e59b4a070a301b6a2297d5079f2fcc5e41f7a456c431971d404d1cc327123b9"
+  },
+  {
+    "path": "app/evidence/mutation-stale_legacy_write.log",
+    "source": "optimization-v3/app/evidence/mutation-stale_legacy_write.log",
+    "sha256": "7eac93c9a59390a9a2a74d65b736b84d94a0116d9b806a3eeb84401a2313872e"
+  },
+  {
+    "path": "app/evidence/runtime-outputs.json",
+    "source": "optimization-v3/app/evidence/runtime-outputs.json",
+    "sha256": "c1e28a484e287ffac133296d7286cbbe52c547ddca7921c7d24c57e81ace6261"
+  },
+  {
+    "path": "app/evidence/mutation-baseline.log",
+    "source": "optimization-v3/app/evidence/mutation-baseline.log",
+    "sha256": "de6331a0963945444fc8c0faaebf1a9342f43909be1d3f1135953756670d5625"
+  },
+  {
+    "path": "app/evidence/mutation-no_cancel_old_timer.log",
+    "source": "optimization-v3/app/evidence/mutation-no_cancel_old_timer.log",
+    "sha256": "5ee8180c9082e250fab5dda041a5f0567a8da32be1ab850999b7c51a7631349d"
+  },
+  {
+    "path": "app/evidence/mutation-adapter_stale_write_guard_removed.log",
+    "source": "optimization-v3/app/evidence/mutation-adapter_stale_write_guard_removed.log",
+    "sha256": "25411b474734cb81dc3a792c5f027667b98e51170b39668c20427306aa9777b2"
+  },
+  {
+    "path": "app/evidence/mutation-hang_early_unlock.log",
+    "source": "optimization-v3/app/evidence/mutation-hang_early_unlock.log",
+    "sha256": "f68df00a19200ab34335b747682dfc5d4abe29f65df372b36294b9f1f4566f94"
+  },
+  {
+    "path": "app/evidence/mutation-adapter_truthy_legacy.log",
+    "source": "optimization-v3/app/evidence/mutation-adapter_truthy_legacy.log",
+    "sha256": "2df5b4e38851677edd6ff2ba5dcdd1431ff84f8edad262dc6a5016d44a237ae5"
+  },
+  {
+    "path": "app/evidence/mutation-operation_identity_removed.log",
+    "source": "optimization-v3/app/evidence/mutation-operation_identity_removed.log",
+    "sha256": "02765d36963e04943a6d95dec2eba8d4c33d73be223ed2d541ff1b7add752a9d"
+  },
+  {
+    "path": "app/evidence/mutation-stale_callback_rerenders.log",
+    "source": "optimization-v3/app/evidence/mutation-stale_callback_rerenders.log",
+    "sha256": "c0996ceb576cd899cfce50473c194a110bff5f8d8bdfa35e5d2cd5663208779e"
+  },
+  {
+    "path": "app/evidence/mutations.json",
+    "source": "optimization-v3/app/evidence/mutations.json",
+    "sha256": "4d75535e0c9873c44923a9bec41475e970137d6b3f3efa1a6a22421eeacca4fd"
+  },
+  {
+    "path": "app/tests/lifecycle.test.mjs",
+    "source": "optimization-v3/app/tests/lifecycle.test.mjs",
+    "sha256": "8f53494943af5375621222d8ea970d88b9bde06313c31f0422b5b13ba1b7cfd0"
+  },
+  {
+    "path": "app/tests/core.test.mjs",
+    "source": "optimization-v3/app/tests/core.test.mjs",
+    "sha256": "046a40807e9c86f35065b56079bdee422ce179cd505deccdb4e4eb1357def070"
+  },
+  {
+    "path": "app/tests/controller.test.mjs",
+    "source": "optimization-v3/app/tests/controller.test.mjs",
+    "sha256": "06a374608db44632c11ed974b2fe87e1f5051485b40f69f51ee5448b72e1b1fe"
+  },
+  {
+    "path": "app/tests/mutations.py",
+    "source": "optimization-v3/app/tests/mutations.py",
+    "sha256": "3b80b09b88becd48e3c55f19a5dc7a8b0f8405ac3d35c65a02744e490736cbb0"
+  },
+  {
+    "path": "content/ja.json",
+    "source": "optimization-v3/content/ja.json",
+    "sha256": "e2311af1ed1a4c8ef190c12b1a59ae838be60477a34e6070f7f48435124f57cf"
+  },
+  {
+    "path": "content/en.json",
+    "source": "optimization-v3/content/en.json",
+    "sha256": "7b8439948e08e6d5d6c133f7a843c5ef9a37f96c1fa0e2b9d4b6f7d9ea567460"
+  },
+  {
+    "path": "content/pt-BR.json",
+    "source": "optimization-v3/content/pt-BR.json",
+    "sha256": "6b96ff1ea3d05aa06aa2769e03dfa08763fabc47ce616ba57f295af71c569ef4"
+  },
+  {
+    "path": "content/es.json",
+    "source": "optimization-v3/content/es.json",
+    "sha256": "b223aeed33e46fdf9ee5b7fcf8a5ad7aac9cc5a095d9601f42114423dced9e1a"
+  },
+  {
+    "path": "content/freeze-lock.json",
+    "source": "optimization-v3/content/freeze-lock.json",
+    "sha256": "ed122c18be58576cac6917d316807f3c02d5287d5f70a46efcd44ef50062f40e"
+  },
+  {
+    "path": "content/hi.json",
+    "source": "optimization-v3/content/hi.json",
+    "sha256": "5ee2c2aed90a7236245c7879b000dba55d4288c0b5be5d130fa41eaeae1ca9ea"
+  },
+  {
+    "path": "content/id.json",
+    "source": "optimization-v3/content/id.json",
+    "sha256": "a4c64614cb003916cdae78e6d0b7c9de471306725e4ecb9660aa24e8fd1afbd7"
+  },
+  {
+    "path": "contracts/unicode-3164-row.txt",
+    "source": "optimization-v3/contracts/unicode-3164-row.txt",
+    "sha256": "cde0bd13a59661007d03e2e52800a6f12cc81f5a69afbcde7d3d2a33e8ae9188"
+  },
+  {
+    "path": "contracts/NOTICE.md",
+    "source": "optimization-v3/contracts/NOTICE.md",
+    "sha256": "0ec522ae636ce9906dfd5d31c427c0de94d5f1c4a04be1ebb928240d21559a89"
+  },
+  {
+    "path": "contracts/qa-fixtures.json",
+    "source": "optimization-v3/contracts/qa-fixtures.json",
+    "sha256": "429da426e5e9317148140d4b83f685ba1f1a7980fe242a34d8f4b0736de4b02f"
+  },
+  {
+    "path": "contracts/unicode-retrieval.json",
+    "source": "optimization-v3/contracts/unicode-retrieval.json",
+    "sha256": "c2c3e8ef420286a458902d5a7c7a2f24e66c0d8e010e3550ce6fadd066b5aeb7"
+  },
+  {
+    "path": "contracts/unicode-readme.txt",
+    "source": "optimization-v3/contracts/unicode-readme.txt",
+    "sha256": "7316825946e47cdfb77f6c9037c611d74d58b2e55761ea0d6dfa162fa07a926a"
+  },
+  {
+    "path": "contracts/character-registry.json",
+    "source": "optimization-v3/contracts/character-registry.json",
+    "sha256": "5d6bc5c8f7bcfd2d133961735f6ecdd4141f42201848160780eb5307b4975915"
+  },
+  {
+    "path": "contracts/unicode-provenance.json",
+    "source": "optimization-v3/contracts/unicode-provenance.json",
+    "sha256": "b7febf9993df20552b765875b315a41602d0da7ad4650d19e4039d75852811e8"
+  },
+  {
+    "path": "contracts/schemas.json",
+    "source": "optimization-v3/contracts/schemas.json",
+    "sha256": "b8a69c4a3fbe775d183d2a341a854bd771f7a47c52102d56458cf0dfe12fa963"
+  },
+  {
+    "path": "contracts/seed-fixture.json",
+    "source": "optimization-v3/contracts/seed-fixture.json",
+    "sha256": "d5d6f16855444b690a913d5814361761d568db135d2d603372f708890b271f73"
+  },
+  {
+    "path": "contracts/UNICODE-LICENSE.txt",
+    "source": "optimization-v3/contracts/UNICODE-LICENSE.txt",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  {
+    "path": "notices/license.raw",
+    "source": "optimization-v3/notices/license.raw",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  {
+    "path": "notices/source-review-input.md",
+    "source": "optimization-v3/notices/source-review-input.md",
+    "sha256": "7272b2bd858c74c4997528dd8cd7a6bfb22f748c551c3fa9bd698897e83cff86"
+  },
+  {
+    "path": "tests/seo_metrics.py",
+    "source": "optimization-v3/tests/seo_metrics.py",
+    "sha256": "f8ccf393eeecc22189bb7fa535c35be7e9902aa9081c74a2eeeb6c688e5e30a2"
+  },
+  {
+    "path": "tests/browser.mjs",
+    "source": "optimization-v3/tests/browser.mjs",
+    "sha256": "b8a3047c91cc2a36fd04ce8c516efcf4679be92c802f19dbdeb648df7a6b3635"
+  },
+  {
+    "path": "tests/acceptance.py",
+    "source": "optimization-v3/tests/acceptance.py",
+    "sha256": "ba78f18d9998c1746c26a325ee08f62f5bedf2e6f9d2973e9023153edb1d3cd0"
+  },
+  {
+    "path": "tests/worker.test.mjs",
+    "source": "optimization-v3/tests/worker.test.mjs",
+    "sha256": "ef86c8319ca8fed35c236c0cccc067ee844ae0dbc2625e1a5c0aa64188c01810"
+  },
+  {
+    "path": "tests/run_all.py",
+    "source": "optimization-v3/tests/run_all.py",
+    "sha256": "8920b6784410cdd4a232dcd04bba124b08654a3ee0ed3d691f5e5ddca1d09103"
+  },
+  {
+    "path": "tests/static_gate.py",
+    "source": "optimization-v3/tests/static_gate.py",
+    "sha256": "62b4ab093e29211c2cbba46584fed88a78d67b629bf65761ff1033089e819cb4"
+  },
+  {
+    "path": "tests/runtime.py",
+    "source": "optimization-v3/tests/runtime.py",
+    "sha256": "11453cac86320ea3299bacb96e87a54aad83eea0fc67c4f25015965b26df7977"
+  },
+  {
+    "path": "reference/style.css",
+    "source": "optimization-v3/reference/style.css",
+    "sha256": "584d5cabf6df4edee583d6f739b075fc89f5a436cbdecd0afca8e7a5d30a99de"
+  },
+  {
+    "path": "reference/browser.mjs",
+    "source": "optimization-v3/reference/browser.mjs",
+    "sha256": "35c56c0afff114e55fcd882503cb3c6da85e003e9c93f08eb440c21e0501b54e"
+  },
+  {
+    "path": "reference/bfcache.mjs",
+    "source": "optimization-v3/reference/bfcache.mjs",
+    "sha256": "98e0f75b51bfdc525de2497ea444723994be4cefe39580e95753496d9fc5f175"
+  }
+]

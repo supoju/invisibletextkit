@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "records": [
+    {
+      "url": "https://www.unicode.org/Public/14.0.0/ucd/ReadMe.txt",
+      "requested_at": "2026-12-03T10:03:50.200177+00:00",
+      "retrieved_at": "2026-12-03T10:03:50.338974+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "path": "contracts/unicode-readme.txt",
+      "sha256": "7316825946e47cdfb77f6c9037c611d74d58b2e55761ea0d6dfa162fa07a926a",
+      "hash_scope": "full small document bytes",
+      "bytes_retained": 654,
+      "bytes_streamed": 654,
+      "status": "RETRIEVED"
+    },
+    {
+      "url": "https://www.unicode.org/Public/14.0.0/ucd/UnicodeData.txt",
+      "requested_at": "2026-12-03T10:03:52.339159+00:00",
+      "retrieved_at": "2026-12-03T10:03:52.615357+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "path": "contracts/unicode-3164-row.txt",
+      "sha256": "cde0bd13a59661007d03e2e52800a6f12cc81f5a69afbcde7d3d2a33e8ae9188",
+      "hash_scope": "single raw row including source line ending; stream closed at target, no full-file hash",
+      "bytes_retained": 63,
+      "bytes_streamed": 655948,
+      "status": "RETRIEVED"
+    },
+    {
+      "url": "https://www.unicode.org/license.txt",
+      "requested_at": "2026-12-03T10:03:54.615801+00:00",
+      "retrieved_at": "2026-12-03T10:03:54.738000+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "path": "contracts/UNICODE-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "hash_scope": "full small document bytes",
+      "bytes_retained": 1995,
+      "bytes_streamed": 1995,
+      "status": "RETRIEVED"
+    }
+  ]
+}

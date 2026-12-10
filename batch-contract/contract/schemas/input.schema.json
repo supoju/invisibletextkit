@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "input",
+        "count",
+        "separator"
+      ],
+      "properties": {
+        "tool": {
+          "const": "repeater"
+        },
+        "input": {
+          "type": "string"
+        },
+        "count": {
+          "type": "string"
+        },
+        "separator": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "input",
+        "options"
+      ],
+      "properties": {
+        "tool": {
+          "const": "cleaner"
+        },
+        "input": {
+          "type": "string"
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "normalize_line_breaks",
+            "ascii_line_edge_trim",
+            "collapse_ascii_space",
+            "remove_blank_lines"
+          ],
+          "properties": {
+            "normalize_line_breaks": {
+              "type": "boolean"
+            },
+            "ascii_line_edge_trim": {
+              "type": "boolean"
+            },
+            "collapse_ascii_space": {
+              "type": "boolean"
+            },
+            "remove_blank_lines": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

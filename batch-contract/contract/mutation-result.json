@@ -1,0 +1,163 @@
+{
+  "status": "PASS_CONTRACT_MUTATIONS_ONLY",
+  "count": 16,
+  "results": [
+    {
+      "id": "tail-separator",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT R-THREE:literal",
+      "stderr": "",
+      "candidate_sha256": "c1c06a40f99c7798dd25b2071bec302e823be11e7fcc2768bb6f5fe99b051de1",
+      "rejected": true
+    },
+    {
+      "id": "trailing-newline",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT C-KEEP-TAIL:literal",
+      "stderr": "",
+      "candidate_sha256": "4a68a2c30586597f6625106662ecf6d1b33b03373ffd8e8397f7b680ef07c31a",
+      "rejected": true
+    },
+    {
+      "id": "erase-nbsp",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT C-BLANK-NBSP:literal",
+      "stderr": "",
+      "candidate_sha256": "80c5ff629e9d53538eb7702b8b5b0ae11d4b7db518f3f21c4e5bcb25a6f32f8e",
+      "rejected": true
+    },
+    {
+      "id": "wrong-byte-count",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT R-EMOJI:literal",
+      "stderr": "",
+      "candidate_sha256": "e188a2aeb0edeef4336b14d12fffdc45054f825046c0edfc06bd5cc54886d99e",
+      "rejected": true
+    },
+    {
+      "id": "unknown-output-key",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT R-ONE:result-shape",
+      "stderr": "",
+      "candidate_sha256": "fc2643b9ce4e9b87f732762c4b5b691dfda840db057bdd5ef01c6f6b8182913d",
+      "rejected": true
+    },
+    {
+      "id": "count-coercion",
+      "kind": "core",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT R-N4:result-shape",
+      "stderr": "",
+      "candidate_sha256": "b3b1f5ba888c04ba6b9c27e62c481a34a638974a284d439952dce168d9e73a74",
+      "rejected": true
+    },
+    {
+      "id": "diff-longline-no-summary",
+      "kind": "diff",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT D-LONG-PLUS1:literal",
+      "stderr": "",
+      "candidate_sha256": "3e31e198e339ffa7c0629c76b3cb987d6bd7a3750e88598371cb8add08847a12",
+      "rejected": true
+    },
+    {
+      "id": "diff-node-overflow",
+      "kind": "diff",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT D-REMOVE:schema",
+      "stderr": "",
+      "candidate_sha256": "c8ec93457b5cb64f4570ea855426ec97309c6196f686263600c9423fcd99d301",
+      "rejected": true
+    },
+    {
+      "id": "noindex-off",
+      "kind": "routes",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT noindex",
+      "stderr": "",
+      "candidate_sha256": "abd46c191236eb982adfcc927e39a4072c094af332ac55cfe254bff0e8491766",
+      "rejected": true
+    },
+    {
+      "id": "fake-translation",
+      "kind": "routes",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT new-en-only",
+      "stderr": "",
+      "candidate_sha256": "79bcb5373e69d92c2de28491f51f9237017f8debf6d64791ec6811395b6722c8",
+      "rejected": true
+    },
+    {
+      "id": "route-count",
+      "kind": "routes",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT route-total",
+      "stderr": "",
+      "candidate_sha256": "a6fdbdfd934e0adc17182465476ad8b3a7e23626696a52367efe48e36c2bcd55",
+      "rejected": true
+    },
+    {
+      "id": "output-byte-budget",
+      "kind": "contract",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT cap:repeater:output_utf8_max",
+      "stderr": "",
+      "candidate_sha256": "537ef92c073d69c7f3644c7d62b16ece2858a209187f1fab4acd60dd3f9ee759",
+      "rejected": true
+    },
+    {
+      "id": "cleaner-byte-budget",
+      "kind": "contract",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT cap:cleaner:input_utf8_max",
+      "stderr": "",
+      "candidate_sha256": "459daa243874643219f7ec246ad11b5813ecdd191b34f773167658f05035d3ea",
+      "rejected": true
+    },
+    {
+      "id": "deploy-allowed",
+      "kind": "contract",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT no-public-writes",
+      "stderr": "",
+      "candidate_sha256": "a1575b7be9ccd48e8265e9e15f4ce293f09405b557897365801e2298e5ba5b2a",
+      "rejected": true
+    },
+    {
+      "id": "timeout-unlock",
+      "kind": "contract",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT no-timeout-unlock",
+      "stderr": "",
+      "candidate_sha256": "ce7b25dde45139b137a13395b6640642e5314912d0b89599155d2f5568810d0e",
+      "rejected": true
+    },
+    {
+      "id": "clipboard-read",
+      "kind": "contract",
+      "exit_code": 1,
+      "output": "REJECT_CONTRACT no-clipboard-read",
+      "stderr": "",
+      "candidate_sha256": "30f022517015a822993196b169e5daf6d0a0ebf2d001c22e86a5859d1d3a6ea7",
+      "rejected": true
+    }
+  ],
+  "restored_green": {
+    "status": "PASS_CONTRACT_ONLY",
+    "core_cases": 74,
+    "diff_cases": 11,
+    "checks": 413,
+    "product_sut": "NOT_RUN",
+    "product_browser_qa": "NOT_RUN",
+    "deployed": false,
+    "timestamp": "2026-12-04T23:00:12.121327+00:00"
+  },
+  "originals_unchanged": true,
+  "product_source_mutations": "NOT_RUN",
+  "timestamp": "2026-12-04T23:00:12.140599+00:00"
+}

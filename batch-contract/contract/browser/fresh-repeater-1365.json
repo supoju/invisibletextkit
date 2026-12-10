@@ -1,0 +1,31 @@
+{
+  "tool": "repeater",
+  "viewport": [
+    1365,
+    900
+  ],
+  "target_id": "6AC7A7AB648C730DBE778EE03D68EB05",
+  "retrieved_at": "2026-12-04T22:39:55.074206+00:00",
+  "fresh_document": true,
+  "initial": {
+    "url": "https://www.browserling.com/tools/text-repeat",
+    "input": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+    "actionY": 842.953125,
+    "width": 1365,
+    "scrollWidth": 1350
+  },
+  "pointer": {
+    "x": 613.5546875,
+    "y": 450.453125,
+    "hit": "text-repeat-submit"
+  },
+  "fixture": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+  "identity": null,
+  "actual": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+  "undo": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+  "recovery": {
+    "count0_output": "",
+    "tool_text": "\n      (undo)\n  "
+  },
+  "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+}

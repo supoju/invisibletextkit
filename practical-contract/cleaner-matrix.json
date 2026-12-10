@@ -1,0 +1,365 @@
+{
+  "version": "batch1-v2.1",
+  "cases": [
+    {
+      "id": "C-MATRIX-0000",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA  B \r\n \t\rC  D \n",
+        "utf16_units": 18,
+        "utf8_bytes": 18,
+        "changed": false
+      }
+    },
+    {
+      "id": "C-MATRIX-0001",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA  B \r\nC  D \n",
+        "utf16_units": 15,
+        "utf8_bytes": 15,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0010",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA B \r\n \t\rC D \n",
+        "utf16_units": 16,
+        "utf8_bytes": 16,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0011",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA B \r\nC D \n",
+        "utf16_units": 13,
+        "utf8_bytes": 13,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0100",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A  B\r\n\rC  D\n",
+        "utf16_units": 12,
+        "utf8_bytes": 12,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0101",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A  B\r\nC  D\n",
+        "utf16_units": 11,
+        "utf8_bytes": 11,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0110",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A B\r\n\rC D\n",
+        "utf16_units": 10,
+        "utf8_bytes": 10,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-0111",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A B\r\nC D\n",
+        "utf16_units": 9,
+        "utf8_bytes": 9,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1000",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA  B \n \t\nC  D \n",
+        "utf16_units": 17,
+        "utf8_bytes": 17,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1001",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA  B \nC  D \n",
+        "utf16_units": 14,
+        "utf8_bytes": 14,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1010",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA B \n \t\nC D \n",
+        "utf16_units": 15,
+        "utf8_bytes": 15,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1011",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": " \tA B \nC D \n",
+        "utf16_units": 12,
+        "utf8_bytes": 12,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1100",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A  B\n\nC  D\n",
+        "utf16_units": 11,
+        "utf8_bytes": 11,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1101",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A  B\nC  D\n",
+        "utf16_units": 10,
+        "utf8_bytes": 10,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1110",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A B\n\nC D\n",
+        "utf16_units": 9,
+        "utf8_bytes": 9,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-MATRIX-1111",
+      "request": {
+        "tool": "cleaner",
+        "input": " \tA  B \r\n \t\rC  D \n",
+        "options": {
+          "normalize_line_breaks": true,
+          "ascii_line_edge_trim": true,
+          "collapse_ascii_space": true,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A B\nC D\n",
+        "utf16_units": 8,
+        "utf8_bytes": 8,
+        "changed": true
+      }
+    },
+    {
+      "id": "C-FINAL-CR",
+      "request": {
+        "tool": "cleaner",
+        "input": "A\r",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "A\r",
+        "utf16_units": 2,
+        "utf8_bytes": 2,
+        "changed": false
+      }
+    },
+    {
+      "id": "C-FINAL-ONLY-CR",
+      "request": {
+        "tool": "cleaner",
+        "input": "\r",
+        "options": {
+          "normalize_line_breaks": false,
+          "ascii_line_edge_trim": false,
+          "collapse_ascii_space": false,
+          "remove_blank_lines": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "text": "",
+        "utf16_units": 0,
+        "utf8_bytes": 0,
+        "changed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "changed",
+    "prefix_units",
+    "suffix_units",
+    "removed_units",
+    "inserted_units",
+    "segments"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "none",
+        "inline",
+        "summary"
+      ]
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "prefix_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "suffix_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "removed_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inserted_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segments": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "prefix",
+              "removed",
+              "inserted",
+              "suffix"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "batch1-v2.1; bytes and logical lines checked independently at admission; count max10000 remains syntax"
+}

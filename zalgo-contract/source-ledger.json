@@ -1,0 +1,29 @@
+[
+  {
+    "file": "UnicodeData.txt",
+    "url": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
+    "version": "17.0.0",
+    "sha256": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c",
+    "http": 200,
+    "retrievedAt": "2026-12-07T00:59:25.505981+00:00",
+    "same_as_accepted_source": true
+  },
+  {
+    "file": "ReadMe.txt",
+    "url": "https://www.unicode.org/Public/17.0.0/ucd/ReadMe.txt",
+    "version": "17.0.0",
+    "sha256": "9fe1a90bd32659d7953616283dc2bffaa165518aae9ace026040c42c559ba606",
+    "http": 200,
+    "retrievedAt": "2026-12-07T00:59:25.633978+00:00",
+    "same_as_accepted_source": true
+  },
+  {
+    "file": "LICENSE.txt",
+    "url": "https://www.unicode.org/license.txt",
+    "version": "Unicode License V3; fetched 2026-12-07",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "http": 200,
+    "retrievedAt": "2026-12-07T00:59:25.774809+00:00",
+    "same_as_accepted_source": true
+  }
+]

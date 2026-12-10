@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const url=new URL('../app/src/text-session.mjs',import.meta.url);assert.ok(fs.existsSync(url),'RED: text session missing');const {createTextSession}=await import(url);
+const ports={render(){},modernWrite(){throw Error('clean must not copy')},legacyWrite(){throw Error('must not legacy')},select:()=>true,schedule:()=>0,cancel(){}};
+const c=createTextSession('cleaner',ports);const act=e=>c.dispatch(e),s=()=>c.state();
+act({type:'edit_input',value:'  A  B \n\n C '});act({type:'compute',trusted:true});assert.equal(s().result.text,'  A  B \n\n C ');
+act({type:'edit_option',key:'ascii_line_edge_trim',value:true});assert.equal(s().copy.status,'dirty');assert.equal(act({type:'undo',trusted:true}),false);
+act({type:'compute',trusted:true});assert.equal(s().result.text,'A  B\n\nC');act({type:'undo',trusted:true});assert.equal(s().result.text,'  A  B \n\n C ');assert.equal(s().options.ascii_line_edge_trim,false);assert.equal(act({type:'undo',trusted:true}),false,'one-layer Undo already consumed');
+act({type:'edit_input',value:' B '});act({type:'edit_option',key:'ascii_line_edge_trim',value:true});act({type:'compute',trusted:true});assert.equal(s().result.text,'B');act({type:'undo',trusted:true});assert.equal(s().result,null);assert.equal(s().input,' B ');
+act({type:'edit_input',value:'  A  B \n\n C '});act({type:'compute',trusted:true});act({type:'undo',trusted:true});assert.equal(s().result,null);
+act({type:'reset',trusted:true});assert.equal(s().input,'');assert.equal(Object.values(s().options).some(Boolean),false);
+console.log('PASS_SESSION_UNDO_REVISION_RESET');

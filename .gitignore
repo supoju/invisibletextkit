@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.*runtime*/
+__pycache__/
+*.pyc
+.env
+.env.*
+.dev.vars*
+*.log
+*.zip
+qa-output/
+evidence/*
+!evidence/input-snapshot.json

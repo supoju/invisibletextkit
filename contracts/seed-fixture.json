@@ -1,0 +1,473 @@
+{
+  "version": "1.0.0-private-candidate",
+  "data_class": "fixture_only",
+  "generate_request": {
+    "character_id": "hangul_filler",
+    "quantity_raw": "1",
+    "generation_revision": 0
+  },
+  "generate_result": {
+    "ok": true,
+    "snapshot": {
+      "result_id": "g:0",
+      "generation_revision": 0,
+      "character_id": "hangul_filler",
+      "quantity": 1,
+      "code_point_hex": "3164",
+      "output": "\u3164",
+      "code_point_count": 1,
+      "utf16_count": 1
+    },
+    "error": null
+  },
+  "inspect_request": {
+    "text": "a\u3164\ud83d\ude00"
+  },
+  "inspect_result": {
+    "code_point_count": 3,
+    "utf16_count": 4,
+    "displayed_code_points": [
+      {
+        "index": 0,
+        "code_point": "U+0061",
+        "name": null,
+        "copy_block_id": "inspector.row.other"
+      },
+      {
+        "index": 1,
+        "code_point": "U+3164",
+        "name": "HANGUL FILLER",
+        "copy_block_id": "inspector.row.known"
+      },
+      {
+        "index": 2,
+        "code_point": "U+1F600",
+        "name": null,
+        "copy_block_id": "inspector.row.other"
+      }
+    ],
+    "truncated": false,
+    "error": null
+  },
+  "copy_state": {
+    "page_alive": true,
+    "quantity_raw": "1",
+    "quantity_state": "valid",
+    "generation_revision": 0,
+    "snapshot": {
+      "result_id": "g:0",
+      "generation_revision": 0,
+      "character_id": "hangul_filler",
+      "quantity": 1,
+      "code_point_hex": "3164",
+      "output": "\u3164",
+      "code_point_count": 1,
+      "utf16_count": 1
+    },
+    "copy_operation_id": 0,
+    "copy_lock": false,
+    "copy_state": "idle",
+    "operation": null,
+    "success_timer": null,
+    "hang_timer": null,
+    "hang_warning": false,
+    "selection": "none"
+  },
+  "copy_event": {
+    "type": "copy",
+    "quantity_raw": null,
+    "quick_quantity": null,
+    "identity": null,
+    "timer_id": null,
+    "user_gesture": true,
+    "modern_available": true
+  },
+  "copy_state_examples": [
+    {
+      "id": "initial",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 0,
+        "copy_lock": false,
+        "copy_state": "idle",
+        "operation": null,
+        "success_timer": null,
+        "hang_timer": null,
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "modern-pending",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": true,
+        "copy_state": "pending",
+        "operation": {
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "payload": "\u3164",
+          "phase": "modern"
+        },
+        "success_timer": null,
+        "hang_timer": {
+          "timer_id": "hang:1:0",
+          "kind": "hang",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "delay_ms": 10000
+        },
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "legacy-pending",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": true,
+        "copy_state": "pending",
+        "operation": {
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "payload": "\u3164",
+          "phase": "legacy"
+        },
+        "success_timer": null,
+        "hang_timer": {
+          "timer_id": "hang:1:0",
+          "kind": "hang",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "delay_ms": 10000
+        },
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "hang",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": true,
+        "copy_state": "pending",
+        "operation": {
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "payload": "\u3164",
+          "phase": "modern"
+        },
+        "success_timer": null,
+        "hang_timer": {
+          "timer_id": "hang:1:0",
+          "kind": "hang",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "delay_ms": 10000
+        },
+        "hang_warning": true,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "success",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": false,
+        "copy_state": "success",
+        "operation": null,
+        "success_timer": {
+          "timer_id": "success:1:0",
+          "kind": "success",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "delay_ms": 2000
+        },
+        "hang_timer": null,
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "failure",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "1",
+        "quantity_state": "valid",
+        "generation_revision": 0,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": false,
+        "copy_state": "failure",
+        "operation": null,
+        "success_timer": null,
+        "hang_timer": null,
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "dirty",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "5",
+        "quantity_state": "dirty",
+        "generation_revision": 1,
+        "snapshot": {
+          "result_id": "g:0",
+          "generation_revision": 0,
+          "character_id": "hangul_filler",
+          "quantity": 1,
+          "code_point_hex": "3164",
+          "output": "\u3164",
+          "code_point_count": 1,
+          "utf16_count": 1
+        },
+        "copy_operation_id": 1,
+        "copy_lock": false,
+        "copy_state": "idle",
+        "operation": null,
+        "success_timer": null,
+        "hang_timer": null,
+        "hang_warning": false,
+        "selection": "none"
+      }
+    },
+    {
+      "id": "generated",
+      "state": {
+        "page_alive": true,
+        "quantity_raw": "5",
+        "quantity_state": "valid",
+        "generation_revision": 2,
+        "snapshot": {
+          "result_id": "g:2",
+          "generation_revision": 2,
+          "character_id": "hangul_filler",
+          "quantity": 5,
+          "code_point_hex": "3164",
+          "output": "\u3164\u3164\u3164\u3164\u3164",
+          "code_point_count": 5,
+          "utf16_count": 5
+        },
+        "copy_operation_id": 1,
+        "copy_lock": false,
+        "copy_state": "idle",
+        "operation": null,
+        "success_timer": null,
+        "hang_timer": null,
+        "hang_warning": false,
+        "selection": "none"
+      }
+    }
+  ],
+  "effect_examples": [
+    {
+      "kind": "modern_write",
+      "identity": {
+        "operation_id": 1,
+        "generation_revision": 0,
+        "result_id": "g:0"
+      },
+      "payload": "\u3164",
+      "timer": null,
+      "copy_block_id": null
+    },
+    {
+      "kind": "schedule_timer",
+      "identity": {
+        "operation_id": 1,
+        "generation_revision": 0,
+        "result_id": "g:0"
+      },
+      "payload": null,
+      "timer": {
+        "timer_id": "hang:1:0",
+        "kind": "hang",
+        "identity": {
+          "operation_id": 1,
+          "generation_revision": 0,
+          "result_id": "g:0"
+        },
+        "delay_ms": 10000
+      },
+      "copy_block_id": null
+    }
+  ],
+  "copy_reduction": {
+    "state": {
+      "page_alive": true,
+      "quantity_raw": "1",
+      "quantity_state": "valid",
+      "generation_revision": 0,
+      "snapshot": {
+        "result_id": "g:0",
+        "generation_revision": 0,
+        "character_id": "hangul_filler",
+        "quantity": 1,
+        "code_point_hex": "3164",
+        "output": "\u3164",
+        "code_point_count": 1,
+        "utf16_count": 1
+      },
+      "copy_operation_id": 1,
+      "copy_lock": true,
+      "copy_state": "pending",
+      "operation": {
+        "identity": {
+          "operation_id": 1,
+          "generation_revision": 0,
+          "result_id": "g:0"
+        },
+        "payload": "\u3164",
+        "phase": "modern"
+      },
+      "success_timer": null,
+      "hang_timer": {
+        "timer_id": "hang:1:0",
+        "kind": "hang",
+        "identity": {
+          "operation_id": 1,
+          "generation_revision": 0,
+          "result_id": "g:0"
+        },
+        "delay_ms": 10000
+      },
+      "hang_warning": false,
+      "selection": "none"
+    },
+    "effects": [
+      {
+        "kind": "modern_write",
+        "identity": {
+          "operation_id": 1,
+          "generation_revision": 0,
+          "result_id": "g:0"
+        },
+        "payload": "\u3164",
+        "timer": null,
+        "copy_block_id": null
+      },
+      {
+        "kind": "schedule_timer",
+        "identity": {
+          "operation_id": 1,
+          "generation_revision": 0,
+          "result_id": "g:0"
+        },
+        "payload": null,
+        "timer": {
+          "timer_id": "hang:1:0",
+          "kind": "hang",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 0,
+            "result_id": "g:0"
+          },
+          "delay_ms": 10000
+        },
+        "copy_block_id": null
+      }
+    ],
+    "error": null
+  }
+}

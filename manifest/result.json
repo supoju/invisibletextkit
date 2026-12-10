@@ -1,0 +1,178 @@
+{
+  "task": "t_9357b1f2",
+  "implementer": "content-lab",
+  "status": "NEEDS_REVIEW",
+  "local_gate": "AUTHOR_LOCAL_V4_PASS_ONLY",
+  "qa_go": false,
+  "production_go": false,
+  "commercial_go": false,
+  "deployed": false,
+  "pushed": false,
+  "commit": null,
+  "candidate": "/home/projects/invisible-character-planning/optimization-v4",
+  "origin": "https://invisible-character-dev-preview.syaoyong.workers.dev",
+  "remote_baseline_version_from_handoff": "a7c17999-ae2b-468a-8772-26d004f7aa87",
+  "remote_readback_this_task": false,
+  "routes": 24,
+  "locales": [
+    "en",
+    "pt-BR",
+    "id",
+    "es",
+    "hi",
+    "ja"
+  ],
+  "locale_blocks_per_language": {
+    "en": 136,
+    "pt-BR": 136,
+    "id": 136,
+    "es": 136,
+    "hi": 136,
+    "ja": 136
+  },
+  "new_or_changed_copy_blocks_per_language": 47,
+  "dist_files": 36,
+  "unit_tests": 90,
+  "schema_outputs": 134,
+  "schema_negatives": 36,
+  "worker_tests": 102,
+  "build_guard_negatives": 12,
+  "source_mutations_red": 17,
+  "http_requests": 121,
+  "chrome_assertion_groups": 1776,
+  "screenshots_original": 27,
+  "screenshots_derived": 3,
+  "visual_review": "evidence/visual-review.md",
+  "english_word_counts": {
+    "body": 882,
+    "main": 849,
+    "article": 722,
+    "faq": 204,
+    "header": 7,
+    "footer": 26,
+    "ui": 99,
+    "title": 7,
+    "h1": 2,
+    "first": 11,
+    "h2": 44
+  },
+  "mobile_cta": [
+    {
+      "locale": "en",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    },
+    {
+      "locale": "pt-BR",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    },
+    {
+      "locale": "id",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    },
+    {
+      "locale": "es",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    },
+    {
+      "locale": "hi",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    },
+    {
+      "locale": "ja",
+      "quick": {
+        "top": 255.71875,
+        "bottom": 303.71875,
+        "left": 32,
+        "right": 135.328125
+      },
+      "custom": {
+        "top": 396,
+        "bottom": 447.59375,
+        "left": 122,
+        "right": 358
+      }
+    }
+  ],
+  "full_cold_isolation": {
+    "status": "FULL_COLD_ISOLATION_PASS",
+    "assets_equal": 36,
+    "unit_tests": 90,
+    "schema_outputs": 134,
+    "http": 121,
+    "chrome": 1776
+  },
+  "unchanged_historical_files": 3972,
+  "js_gzip_bytes": 15319,
+  "css_bytes": 7651,
+  "os_clipboard_used": false,
+  "analytics": false,
+  "oauth": false,
+  "unicode_historical_status": "UNKNOWN_UNCHANGED",
+  "P0": [],
+  "P1": [],
+  "P2": [
+    "Model translations; no native-speaker proofreading",
+    "Firefox/WebKit/physical devices/screen reader not tested",
+    "OS clipboard and receiving platforms not tested",
+    "Unicode14 historical applicability UNKNOWN; full notice unchanged",
+    "Operator legal identity/email delivery/CF account retention/residency not independently verified",
+    "Local workerd date override 2026-06-24; target dry-run date 2026-12-04 unchanged",
+    "Independent review and dev deployment/online smoke pending"
+  ],
+  "finishedAtUTC": "2026-12-04T13:39:07.088429+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "tool": "cleaner",
+  "viewport": [
+    390,
+    844
+  ],
+  "target_id": "D1C55138060C337F58A93182E3E5749B",
+  "retrieved_at": "2026-12-04T22:39:52.649948+00:00",
+  "fresh_document": true,
+  "initial": {
+    "url": "https://textcleaner.net/",
+    "input": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "actionY": 1035.15625,
+    "width": 390,
+    "scrollWidth": 765
+  },
+  "pointer": {
+    "x": 135.265625,
+    "y": 421.53125,
+    "hit": "clean"
+  },
+  "fixture": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "identity": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "actual": "e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB",
+  "undo": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "recovery": {
+    "writes": [],
+    "legacy": [
+      "copy"
+    ],
+    "label": "Copied"
+  },
+  "scope": "independent temporary page, Chrome emulation, no OS clipboard; main action pointer, undo/copy probe DOM"
+}

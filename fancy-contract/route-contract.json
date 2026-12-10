@@ -1,0 +1,25 @@
+{
+  "version": "fancy-v1",
+  "path": "/fancy-text-generator",
+  "file": "fancy-text-generator.html",
+  "locale": "en",
+  "page": "fancy-text-generator",
+  "canonical": "https://invisible-character-dev-preview.syaoyong.workers.dev/fancy-text-generator",
+  "robots": "noindex, nofollow",
+  "sitemap": false,
+  "hreflang": false,
+  "legacy_routes": 26,
+  "new_total": 27,
+  "font_generator_alias": false,
+  "non_english_label": "Font & Fancy Text (English)",
+  "schema": "WebApplication; visible FAQ in static HTML, no inline JSON-LD under inherited strict CSP",
+  "permissions": {
+    "deploy": false,
+    "dns": false,
+    "index": false,
+    "analytics": false,
+    "accounts": false,
+    "payment": false,
+    "zalgo": false
+  }
+}

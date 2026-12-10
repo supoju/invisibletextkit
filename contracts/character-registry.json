@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0-private-candidate",
+  "default_character_id": "hangul_filler",
+  "enabled_character_ids": [
+    "hangul_filler"
+  ],
+  "optional_character_ids": [],
+  "deferred_not_enabled": [
+    "U+200B",
+    "U+00A0"
+  ],
+  "quantity_min": 1,
+  "quantity_max": 10000,
+  "shortcut_quantities": [
+    1,
+    3,
+    5
+  ],
+  "characters": [
+    {
+      "id": "hangul_filler",
+      "code_point_hex": "3164",
+      "official_name": "HANGUL FILLER",
+      "display_label": "Hangul Filler",
+      "payload": "\u3164",
+      "code_point_count": 1,
+      "utf16_count": 1,
+      "default_quantity": 1,
+      "source_version": "14.0.0",
+      "source_url": "https://www.unicode.org/Public/14.0.0/ucd/UnicodeData.txt",
+      "source_row_sha256": "cde0bd13a59661007d03e2e52800a6f12cc81f5a69afbcde7d3d2a33e8ae9188",
+      "source_retrieved_at": "2026-12-03T10:03:52.615357+00:00",
+      "python_unicodedata_version": "14.0.0",
+      "license_status": "CURRENT_V3_NOTICE_ARCHIVED_HISTORICAL_APPLICABILITY_UNKNOWN",
+      "notice_path": "contracts/UNICODE-LICENSE.txt",
+      "public_display_approved": false
+    }
+  ]
+}

@@ -1,0 +1,847 @@
+{
+  "provenance": "Independently specified Python LCG integer arithmetic; hard literal outputs frozen before product JS; complex suffix explicit preservation, not codepoint transform oracle.",
+  "cases": [
+    {
+      "id": "0-[]-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-[]-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['through']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['through']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['below']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['below']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'through']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'through']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "0-['above', 'through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "1-[]-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "1-[]-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "1-['above']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A\u034a\n\n"
+    },
+    {
+      "id": "1-['above']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 42,
+      "expected": "A\u034b\n\n"
+    },
+    {
+      "id": "1-['through']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\n\n"
+    },
+    {
+      "id": "1-['through']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\n\n"
+    },
+    {
+      "id": "1-['below']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0353\n\n"
+    },
+    {
+      "id": "1-['below']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u031f\n\n"
+    },
+    {
+      "id": "1-['above', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u034a\u0332\n\n"
+    },
+    {
+      "id": "1-['above', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u034b\u0323\n\n"
+    },
+    {
+      "id": "1-['above', 'through']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u034a\u0334\n\n"
+    },
+    {
+      "id": "1-['above', 'through']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u034b\u0338\n\n"
+    },
+    {
+      "id": "1-['through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\u0332\n\n"
+    },
+    {
+      "id": "1-['through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0323\n\n"
+    },
+    {
+      "id": "1-['above', 'through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u034a\u0334\u0324\n\n"
+    },
+    {
+      "id": "1-['above', 'through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u034b\u0338\u0324\n\n"
+    },
+    {
+      "id": "2-[]-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "2-[]-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "2-['above']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\n\n"
+    },
+    {
+      "id": "2-['above']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\n\n"
+    },
+    {
+      "id": "2-['through']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\n\n"
+    },
+    {
+      "id": "2-['through']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\n\n"
+    },
+    {
+      "id": "2-['below']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "2-['below']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "2-['above', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "2-['above', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "2-['above', 'through']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0334\n\n"
+    },
+    {
+      "id": "2-['above', 'through']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0336\n\n"
+    },
+    {
+      "id": "2-['through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "2-['through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "2-['above', 'through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0334\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "2-['above', 'through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0336\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-[]-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "3-[]-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "3-['above']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\n\n"
+    },
+    {
+      "id": "3-['above']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\n\n"
+    },
+    {
+      "id": "3-['through']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\n\n"
+    },
+    {
+      "id": "3-['through']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0336\n\n"
+    },
+    {
+      "id": "3-['below']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['below']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['above', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['above', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "3-['above', 'through']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u0338\u0337\n\n"
+    },
+    {
+      "id": "3-['above', 'through']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0337\u0334\n\n"
+    },
+    {
+      "id": "3-['through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0336\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['above', 'through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u0338\u0337\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "3-['above', 'through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0337\u0334\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "4-[]-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [],
+      "seed": 1,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "4-[]-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [],
+      "seed": 42,
+      "expected": "A\n\n"
+    },
+    {
+      "id": "4-['above']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u030c\u0344\u030c\u030c\u0302\u0344\u030c\u0307\u0307\u030c\u0344\u0302\u0302\u0307\u0307\u0308\u030c\u0344\u0308\u0308\u0302\u0344\u030c\u0308\u0344\u030c\u0307\u030c\u0302\u0344\u0302\u0307\u0344\u0308\u0302\u030c\u0307\u0308\u0344\u0307\u030c\u0302\u0307\u0308\u0344\u0302\u0302\u0307\u0302\u0307\u0302\u0344\u0344\u0307\u0308\u0307\u0344\u030c\u0302\u030c\u0308\u0307\u0308\u0302\u0302\u0307\u0308\u0302\u0307\u0302\u030c\u0307\u0344\u0344\u0302\u0308\u0307\u0307\u030c\u0308\u0307\u0307\u0308\u0302\u0308\u0344\u0344\u0344\u0344\u0302\u0302\u0302\u030c\u0308\u0308\u0307\u0307\u0344\u0302\u0344\u0308\u0344\u0344\u030c\u0307\u0308\u030c\u0307\u0344\u0307\u0344\u0302\u030c\u0308\u0302\u030c\u0302\u030c\u0308\u0302\u0307\u030c\u0307\u0302\u030c\u030c\u030c\u0307\u030c\u0308\u0307\u0344\u0302\u0307\u0307\n\n"
+    },
+    {
+      "id": "4-['above']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0344\u030c\u0302\u0344\u030c\u0307\u030c\u0344\u0308\u030c\u0308\u030c\u030c\u030c\u0307\u0302\u030c\u0308\u0302\u0302\u0308\u0302\u0307\u030c\u030c\u0302\u030c\u0307\u0308\u0302\u0307\u0302\u0308\u0307\u0308\u0344\u0308\u0308\u030c\u030c\u0307\u0308\u0308\u0302\u0308\u0308\u0307\u0302\u0308\u0308\u0308\u0344\u0302\u0307\u0308\u0344\u0344\u030c\u030c\u0308\u0344\u0302\u0307\u0344\u0307\u030c\u0307\u0308\u0307\u0302\u0344\u0307\u0344\u0344\u0307\u0307\u0307\u0308\u030c\u0307\u0307\u030c\u0302\u030c\u0344\u0344\u030c\u0302\u0308\u0344\u0307\u0302\u0307\u0302\u030c\u0308\u0344\u0308\u030c\u0302\u0344\u0307\u030c\u0307\u0302\u0308\u0308\u030c\u0302\u0307\u030c\u0302\u0302\u0308\u030c\u0308\u0307\u0308\u0302\u030c\u0308\u0308\u0302\u030c\u0344\u0302\u0308\u030c\u0308\u030c\u0307\u0307\u0302\u0344\n\n"
+    },
+    {
+      "id": "4-['through']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\n\n"
+    },
+    {
+      "id": "4-['through']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0336\n\n"
+    },
+    {
+      "id": "4-['below']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "4-['below']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "4-['above', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u030c\u0344\u030c\u030c\u0302\u0344\u030c\u0307\u0307\u030c\u0344\u0302\u0302\u0307\u0307\u0308\u030c\u0344\u0308\u0308\u0302\u0344\u030c\u0308\u0344\u030c\u0307\u030c\u0302\u0344\u0302\u0307\u0344\u0308\u0302\u030c\u0307\u0308\u0344\u0307\u030c\u0302\u0307\u0308\u0344\u0302\u0302\u0307\u0302\u0307\u0302\u0344\u0344\u0307\u0308\u0307\u0344\u030c\u0302\u030c\u0308\u0307\u0308\u0302\u0302\u0307\u0308\u0302\u0307\u0302\u030c\u0307\u0344\u0344\u0302\u0308\u0307\u0307\u030c\u0308\u0307\u0307\u0308\u0302\u0308\u0344\u0344\u0344\u0344\u0302\u0302\u0302\u030c\u0308\u0308\u0307\u0307\u0344\u0302\u0344\u0308\u0344\u0344\u030c\u0307\u0308\u030c\u0307\u0344\u0307\u0344\u0302\u030c\u0308\u0302\u030c\u0302\u030c\u0308\u0302\u0307\u030c\u0307\u0302\u030c\u030c\u030c\u0307\u030c\u0308\u0307\u0344\u0302\u0307\u0307\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "4-['above', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0344\u030c\u0302\u0344\u030c\u0307\u030c\u0344\u0308\u030c\u0308\u030c\u030c\u030c\u0307\u0302\u030c\u0308\u0302\u0302\u0308\u0302\u0307\u030c\u030c\u0302\u030c\u0307\u0308\u0302\u0307\u0302\u0308\u0307\u0308\u0344\u0308\u0308\u030c\u030c\u0307\u0308\u0308\u0302\u0308\u0308\u0307\u0302\u0308\u0308\u0308\u0344\u0302\u0307\u0308\u0344\u0344\u030c\u030c\u0308\u0344\u0302\u0307\u0344\u0307\u030c\u0307\u0308\u0307\u0302\u0344\u0307\u0344\u0344\u0307\u0307\u0307\u0308\u030c\u0307\u0307\u030c\u0302\u030c\u0344\u0344\u030c\u0302\u0308\u0344\u0307\u0302\u0307\u0302\u030c\u0308\u0344\u0308\u030c\u0302\u0344\u0307\u030c\u0307\u0302\u0308\u0308\u030c\u0302\u0307\u030c\u0302\u0302\u0308\u030c\u0308\u0307\u0308\u0302\u030c\u0308\u0308\u0302\u030c\u0344\u0302\u0308\u030c\u0308\u030c\u0307\u0307\u0302\u0344\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "4-['above', 'through']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u030c\u0344\u030c\u030c\u0302\u0344\u030c\u0307\u0307\u030c\u0344\u0302\u0302\u0307\u0307\u0308\u030c\u0344\u0308\u0308\u0302\u0344\u030c\u0308\u0344\u030c\u0307\u030c\u0302\u0344\u0302\u0307\u0344\u0308\u0302\u030c\u0307\u0308\u0344\u0307\u030c\u0302\u0307\u0308\u0344\u0302\u0302\u0307\u0302\u0307\u0302\u0344\u0344\u0307\u0308\u0307\u0344\u030c\u0302\u030c\u0308\u0307\u0308\u0302\u0302\u0307\u0308\u0302\u0307\u0302\u030c\u0307\u0344\u0344\u0302\u0308\u0307\u0307\u030c\u0308\u0307\u0307\u0308\u0302\u0308\u0344\u0344\u0344\u0344\u0302\u0302\u0302\u030c\u0308\u0308\u0307\u0307\u0344\u0302\u0344\u0308\u0344\u0344\u030c\u0307\u0308\u030c\u0307\u0344\u0307\u0344\u0302\u030c\u0308\u0302\u030c\u0302\u030c\u0308\u0302\u0307\u030c\u0307\u0302\u030c\u030c\u030c\u0307\u030c\u0308\u0307\u0344\u0302\u0307\u0307\u0337\n\n"
+    },
+    {
+      "id": "4-['above', 'through']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0344\u030c\u0302\u0344\u030c\u0307\u030c\u0344\u0308\u030c\u0308\u030c\u030c\u030c\u0307\u0302\u030c\u0308\u0302\u0302\u0308\u0302\u0307\u030c\u030c\u0302\u030c\u0307\u0308\u0302\u0307\u0302\u0308\u0307\u0308\u0344\u0308\u0308\u030c\u030c\u0307\u0308\u0308\u0302\u0308\u0308\u0307\u0302\u0308\u0308\u0308\u0344\u0302\u0307\u0308\u0344\u0344\u030c\u030c\u0308\u0344\u0302\u0307\u0344\u0307\u030c\u0307\u0308\u0307\u0302\u0344\u0307\u0344\u0344\u0307\u0307\u0307\u0308\u030c\u0307\u0307\u030c\u0302\u030c\u0344\u0344\u030c\u0302\u0308\u0344\u0307\u0302\u0307\u0302\u030c\u0308\u0344\u0308\u030c\u0302\u0344\u0307\u030c\u0307\u0302\u0308\u0308\u030c\u0302\u0307\u030c\u0302\u0302\u0308\u030c\u0308\u0307\u0308\u0302\u030c\u0308\u0308\u0302\u030c\u0344\u0302\u0308\u030c\u0308\u030c\u0307\u0307\u0302\u0344\u0338\u0335\u0335\n\n"
+    },
+    {
+      "id": "4-['through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0336\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "4-['through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u0337\u0336\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\n\n"
+    },
+    {
+      "id": "4-['above', 'through', 'below']-1",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u030c\u0344\u030c\u030c\u0302\u0344\u030c\u0307\u0307\u030c\u0344\u0302\u0302\u0307\u0307\u0308\u030c\u0344\u0308\u0308\u0302\u0344\u030c\u0308\u0344\u030c\u0307\u030c\u0302\u0344\u0302\u0307\u0344\u0308\u0302\u030c\u0307\u0308\u0344\u0307\u030c\u0302\u0307\u0308\u0344\u0302\u0302\u0307\u0302\u0307\u0302\u0344\u0344\u0307\u0308\u0307\u0344\u030c\u0302\u030c\u0308\u0307\u0308\u0302\u0302\u0307\u0308\u0302\u0307\u0302\u030c\u0307\u0344\u0344\u0302\u0308\u0307\u0307\u030c\u0308\u0307\u0307\u0308\u0302\u0308\u0344\u0344\u0344\u0344\u0302\u0302\u0302\u030c\u0308\u0308\u0307\u0307\u0344\u0302\u0344\u0308\u0344\u0344\u030c\u0307\u0308\u030c\u0307\u0344\u0307\u0344\u0302\u030c\u0308\u0302\u030c\u0302\u030c\u0308\u0302\u0307\u030c\u0307\u0302\u030c\u030c\u030c\u0307\u030c\u0308\u0307\u0344\u0302\u0307\u0307\u0337\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    },
+    {
+      "id": "4-['above', 'through', 'below']-42",
+      "input": "A\n\n",
+      "intensity": 4,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 42,
+      "expected": "A\u030c\u0308\u0344\u0307\u0308\u0302\u0308\u0344\u0344\u0302\u0307\u0344\u0308\u030c\u0344\u0308\u0307\u030c\u030c\u0302\u030c\u0344\u0308\u0308\u0344\u0344\u030c\u0302\u0344\u030c\u0307\u030c\u0344\u0308\u030c\u0308\u030c\u030c\u030c\u0307\u0302\u030c\u0308\u0302\u0302\u0308\u0302\u0307\u030c\u030c\u0302\u030c\u0307\u0308\u0302\u0307\u0302\u0308\u0307\u0308\u0344\u0308\u0308\u030c\u030c\u0307\u0308\u0308\u0302\u0308\u0308\u0307\u0302\u0308\u0308\u0308\u0344\u0302\u0307\u0308\u0344\u0344\u030c\u030c\u0308\u0344\u0302\u0307\u0344\u0307\u030c\u0307\u0308\u0307\u0302\u0344\u0307\u0344\u0344\u0307\u0307\u0307\u0308\u030c\u0307\u0307\u030c\u0302\u030c\u0344\u0344\u030c\u0302\u0308\u0344\u0307\u0302\u0307\u0302\u030c\u0308\u0344\u0308\u030c\u0302\u0344\u0307\u030c\u0307\u0302\u0308\u0308\u030c\u0302\u0307\u030c\u0302\u0302\u0308\u030c\u0308\u0307\u0308\u0302\u030c\u0308\u0308\u0302\u030c\u0344\u0302\u0308\u030c\u0308\u030c\u0307\u0307\u0302\u0344\u0338\u0335\u0335\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\n\n"
+    }
+  ],
+  "preserved": " e\u0301 \u00e9 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \ud83c\uddfa\ud83c\uddf8 1\ufe0f\u20e3 \u4e2d\u6587 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0928\u092e\u0938\u094d\u0924\u0947 \u0915\u094d\u200d\u0937 \u0301 \u200d \ud835\udd04 \ud801\udc00\n\n",
+  "unsupported": "\u00e9 e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \ud83c\uddfa\ud83c\uddf8 1\ufe0f\u20e3 \u4e2d\u6587 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0928\u092e\u0938\u094d\u0924\u0947 \u0915\u094d\u200d\u0937 \u0301\n\n",
+  "examples": {
+    "input": "Hello",
+    "low": "H\u034a\u0334\u0324e\u0369\u0334\u0326l\u0307\u0338\u0329l\u033d\u0336\u0330o\u0313\u0337\u032b",
+    "high": "A\u0308\u030c\u0302\u0308\u0308\u0307\u0307\u030c\u0302\u0308\u0307\u0302\u0302\u0307\u0344\u0307\u0302\u0307\u0344\u0307\u0308\u030c\u0344\u030c\u0338\u0337\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323\u032e\u0323"
+  },
+  "shuffle": {
+    "nextSeed": 1015568748,
+    "before": "A\u034a\u0334\u0324",
+    "after": "A\u030e\u0336\u0349"
+  }
+}

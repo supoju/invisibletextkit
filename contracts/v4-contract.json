@@ -1,0 +1,26 @@
+{
+  "version": "4.0.0",
+  "task": "t_9357b1f2",
+  "authoritative": true,
+  "supersedes": ["V3 generate event without copy", "V3 Generate then Copy UI journey", "V3 success timer resetting to not copied"],
+  "locales": ["en", "pt-BR", "id", "es", "hi", "ja"],
+  "copy_action": {
+    "event": "generate_copy",
+    "trigger": "trusted form submit, pointer or Enter",
+    "sequence": ["validate quantity", "create fresh snapshot synchronously", "capture unique identity and pure payload", "acquire global generator lock", "invoke clipboard write synchronously before submit handler returns", "only browser resolve or strict legacy true confirms success"],
+    "input_event_writes": false,
+    "min": 1,
+    "max": 10000,
+    "payload": "U+3164 repeated snapshot.quantity, no separators",
+    "pending_lock": ["quantity", "generate_copy", "quick", "copy", "select"],
+    "stale_identity_policy": "ignore, no render or fallback",
+    "success_timer": "cancel on edit/new attempt; on current timer only clear timer, preserve success message",
+    "bfcache": "pagehide destroys controller; persisted pageshow reloads without copying"
+  },
+  "result": {"sample_max": 24, "sample_in_payload": false, "manual_details_default": "closed", "failure_opens_manual": true, "selection_is_copy": false},
+  "paste": {"clipboard_read": false, "auto_fill": false, "max_utf16_units": 10000, "detail_rows_max": 50, "sample_max": 24, "known_code_point": "U+3164", "kinds": ["empty", "known", "mixed", "other", "too_long"], "other_classification": "unclassified, never claim all visible/safe/invisible", "counts": "code points and UTF-16 units, not graphemes", "storage": "document memory only"},
+  "historical_contract_policy": "schemas reusable request/state shapes retained and updated; inherited policy/flow evidence describes past versions, not authoritative V4 user journey",
+  "noindex": true,
+  "deployed_by_author": false,
+  "unicode_historical_status": "UNKNOWN_UNCHANGED"
+}

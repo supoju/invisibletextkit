@@ -1,0 +1,46 @@
+{
+  "authority": "Local original design extension of accepted Fancy HTML/CSS; no Stitch requested or called",
+  "rationale": {
+    "two_editors": "adopt original/result relation, not huge combined textarea",
+    "dense_grid": "avoid mark picker and modal overlay",
+    "chosen": "existing mint/dark-green workbench, one bounded output; inline Advanced; controls adjacent"
+  },
+  "tokens": {
+    "background": "#f6faf9",
+    "ink": "#16332e",
+    "accent": "#146b59",
+    "border": "#cbded8",
+    "focus": "#d07824",
+    "font": "system-ui",
+    "mainMax": 1120,
+    "targetMin": 44
+  },
+  "desktop": "shared header then left-aligned H1+one-line intro; two equal columns (input+intensity+inline details / result+Copy/Select/Shuffle); help below",
+  "mobile390": "single column; input 80px; concise intensity row; closed Advanced; output 140px with own scroll; primary Copy visible or immediately adjacent within first viewport; 44px controls wrap",
+  "mobile320": "same capabilities, heading wrap and controls flex-wrap; modest vertical scroll permitted, no horizontal overflow",
+  "states": [
+    "noJS disabled + guide",
+    "empty disabled copy/select/shuffle",
+    "live valid",
+    "identity0",
+    "all-off identity",
+    "unsupported identity",
+    "input/line limit preserve draft no output",
+    "blocked huge edit preserve prior",
+    "composition disables result actions",
+    "copy pending whole workbench locked",
+    "confirmed",
+    "failure/manual select exact tail",
+    "hang still locked",
+    "history fresh reset"
+  ],
+  "output": "pre white-space:pre-wrap; overflow-wrap:anywhere; padded line-height2.8; contain:paint; overflow:auto; max-height240px; separate non-overlaid actions; .result-tail inline-block from P1 fix; legacy raw no visual crop",
+  "contentPlacement": [
+    "how-to ordered three steps",
+    "two literal seeded examples clipped only within bounded regions",
+    "directions/reset/clear guide",
+    "six FAQ details + matching microdata",
+    "source notice + three related real tools",
+    "legal footer"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "version": "power-v2",
+  "task": "t_77ddd861",
+  "author_scope": "local candidate only; default independently reviews/deploys authorized noindex dev",
+  "levels": [
+    {
+      "name": "Original",
+      "above": [
+        0,
+        0
+      ],
+      "through": [
+        0,
+        0
+      ],
+      "below": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Light",
+      "above": [
+        1,
+        1
+      ],
+      "through": [
+        1,
+        1
+      ],
+      "below": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Common",
+      "above": [
+        8,
+        12
+      ],
+      "through": [
+        1,
+        1
+      ],
+      "below": [
+        8,
+        12
+      ]
+    },
+    {
+      "name": "Heavy",
+      "above": [
+        24,
+        32
+      ],
+      "through": [
+        1,
+        2
+      ],
+      "below": [
+        24,
+        32
+      ]
+    },
+    {
+      "name": "Extreme",
+      "above": [
+        140,
+        180
+      ],
+      "through": [
+        1,
+        3
+      ],
+      "below": [
+        140,
+        180
+      ]
+    }
+  ],
+  "density_oracles": {
+    "Hello World": {
+      "light": [
+        30,
+        30
+      ],
+      "common": [
+        170,
+        250
+      ],
+      "heavy": [
+        490,
+        660
+      ],
+      "extreme": [
+        2810,
+        3630
+      ]
+    }
+  },
+  "limits": {
+    "inputUnits": 2000,
+    "inputBytes": 8000,
+    "lines": 40,
+    "outputUnits": 20000,
+    "outputBytes": 64000,
+    "totalRenderUnits": 20512,
+    "maxMarksPerGrapheme": 363,
+    "hardDraftUnits": 4096,
+    "hardDraftLines": 80
+  },
+  "algorithm": "LCG32 unchanged; levels>=2 use stackingPools for eligible ordinal mod5 !=4, broad texture pools otherwise (Light always broad). This is a payload-distribution rule verified in SAME font, no font change. Per eligible complete single ASCII grapheme, direction order above through below. Consume one count draw per enabled direction even fixed range, then count mark draws with replacement; uniform closed range, deterministic seed. Preflight sums worst-case configured marks per eligible grapheme and UTF8 bytes BEFORE generation. Reject OUTPUT_LIMIT with unchanged full input and no output; do not clamp, drop original or lower effect. No normalization. Middle max3; independent checkboxes.",
+  "grapheme_policy": "exact single ASCII letters/digits only decorated; emoji, accented graphemes, whitespace and non-Latin unchanged",
+  "default": "intensity1 all three enabled seed1; reset preserves input and restores defaults; intensity0 copies original; Clear retains effect settings",
+  "preview": "same inherited system font/16px; native text not images; isolated resizable scroll viewport, extra per-level vertical space; baseline centered on new snapshot; no paint outside viewport; controls separate. Larger preview button 560px, otherwise280px. Three examples are REAL engine outputs, share 512 UTF16 total budget.",
+  "copy": "unchanged strict copy/range/lifecycle controllers; same full output snapshot, no trim; no automatic copy; pending locks EVERY workbench control; BFCache reload discards memory",
+  "security": "28 same routes, noindex/nofollow/no-store CSP and no network/storage preserved; no new tool/index/domain/analytics/account/paid activity",
+  "performance": "native Ozone paste/key/shuffle/copy separately; 1x500/4x1500ms experimental double-rAF budget, not field INP; include long high-intensity budget rejection and short extreme success",
+  "source": "Unicode17 official fields and license retained; directional grouping PROJECT DESIGN, not official property"
+}

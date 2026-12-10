@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "limits": {
+    "inputUnits": 2000,
+    "inputBytes": 8000,
+    "lines": 40,
+    "outputUnits": 20000,
+    "outputBytes": 64000,
+    "totalRenderUnits": 20256,
+    "maxMarksPerGrapheme": 9,
+    "hardDraftUnits": 4096,
+    "hardDraftLines": 80
+  },
+  "budget_status": "FROZEN_AFTER_25_NATIVE_CHROME_SAMPLES_SAME_LIMITS",
+  "eligible_grapheme": "exact single ASCII A-Z a-z 0-9; all other complete clusters unchanged",
+  "normalization": "none",
+  "defaults": {
+    "intensity": 1,
+    "above": true,
+    "through": true,
+    "below": true,
+    "seed": 1
+  },
+  "intensity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "marks_per_direction": "intensity; 0 identity; all directions off identity",
+  "algorithm": "LCG32 state=(1664525*state+1013904223) mod 2^32; index=state mod pool.length; above-through-below order; sample with replacement. Noncryptographic; UI seed starts 1 and explicit Shuffle advances one LCG step.",
+  "empty": "output empty; Copy/Select/Shuffle disabled",
+  "reset": "preserve input; intensity=1 all directions on seed=1; regenerate; clear copy state",
+  "clear": "empty input/output; retain current settings; clear copy state",
+  "composition": "disable copy/select/shuffle until commit; no auto-copy",
+  "draft_ingestion": "pre-insertion paste/beforeinput projected >4096 UTF16 or >80 lines rejected entirely; preserve prior input/output; no truncation. Normal >2000/40-line draft remains visible invalid; no output.",
+  "history": "pagehide destroy and clear ready; persisted pageshow reload; ordinary pageshow next-task redraw fresh state; form input forgotten.",
+  "pending": "all mutation/copy/select controls disabled globally until confirmed/rejected; 10s warning keeps lock; unload destroys; cannot revoke OS write already submitted",
+  "security": "no input in URL/storage/network; no backend/account/ads/analytics; no clipboard reads by product",
+  "render": "one output pre plus two fixed examples; output CSS contain paint/overflow auto; no marks into control area; selection tail inline-block strictly inherits accepted P1 fix",
+  "budget_evidence": "evidence/zalgo/performance-initial-red.json: all 25 native 1x/4x strongest-output budget checks pass; five failure-guidance checks expose message precedence bug, not capacity; fix guidance without changing limits"
+}

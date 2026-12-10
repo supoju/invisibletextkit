@@ -1,0 +1,12 @@
+{
+  "filename": "optimization-v4-candidate.zip",
+  "bytes": 3168230,
+  "sha256": "946c69c1ea831bef43f7fd71b90ffde457e716b19279f043a28732abaa9fd56e",
+  "entries": 205,
+  "excludes": [
+    "hidden tool/runtime caches",
+    "ZIP itself",
+    "manifest/package.json"
+  ],
+  "crc": "PASS"
+}

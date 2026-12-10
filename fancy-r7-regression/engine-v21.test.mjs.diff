@@ -1,0 +1,19 @@
+--- accepted-r7/regression-tests/engine-v21.test.mjs
++++ fancy-r7-regression/engine-v21.test.mjs
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+-import {repeat,clean,describeDiff,defaultOptions} from '../candidate/app/src/text-engine.mjs';
++import {repeat,clean,describeDiff,defaultOptions} from '../app/src/text-engine.mjs';
+ const rows=[];
+ const success=(text,input=text)=>({ok:true,text,utf16_units:text.length,utf8_bytes:Buffer.byteLength(text),changed:text!==input});
+ const error=(value,field)=>({ok:false,error:value,field});
+@@ -27,7 +27,7 @@
+  ['four-options',{...c('  A  B \r\n\r\n C \n'),options:{normalize_line_breaks:true,ascii_line_edge_trim:true,collapse_ascii_space:true,remove_blank_lines:true}},success('A B\nC\n','  A  B \r\n\r\n C \n')]
+ ];
+ // Materialize independently declared literals before invoking any SUT.
+-if(process.env.WRITE_LITERALS)fs.writeFileSync(new URL('../candidate/practical-contract/v21-literals.json',import.meta.url),JSON.stringify({version:'batch1-v2.1',cases:fixtures.map(([id,request,expected])=>({id,request,expected}))},null,2));
++if(process.env.WRITE_LITERALS)fs.writeFileSync(new URL('../practical-contract/v21-literals.json',import.meta.url),JSON.stringify({version:'batch1-v2.1',cases:fixtures.map(([id,request,expected])=>({id,request,expected}))},null,2));
+ for(const [id,request,expected] of fixtures){const actual=request.tool==='cleaner'?clean(request):repeat(request);assert.deepEqual(actual,expected,id);rows.push({id,actual});}
+ for(const count of ['1\n','1\r','1\u2028','1\u2029','01',' 1','10001'])assert.deepEqual(repeat(r('a',count)),error('INVALID_COUNT','count'));
+ assert.throws(()=>describeDiff('a'.repeat(5001),'a'));

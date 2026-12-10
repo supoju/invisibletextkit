@@ -1,0 +1,38 @@
+{
+  "path": "/zalgo-text-generator",
+  "file": "zalgo-text-generator/index.html",
+  "locale": "en",
+  "page": "zalgo-text-generator",
+  "canonical": "https://invisible-character-dev-preview.syaoyong.workers.dev/zalgo-text-generator",
+  "index": false,
+  "hreflang": [],
+  "synonyms_not_routes": [
+    "/zalgo-text",
+    "/cursed-text-generator",
+    "/glitch-text-generator"
+  ],
+  "schema": [
+    "WebApplication microdata",
+    "FAQPage microdata matching visible FAQ"
+  ],
+  "existing_route_count": 27,
+  "candidate_route_count": 28,
+  "allowed_existing_deltas": [
+    "all 27 route footer add English Zalgo link (localized pages explicit English)",
+    "existing top Other Tools nav add Zalgo where present; Fancy keeps its existing compact header and gains related/footer entry",
+    "six home Coming soon Zalgo removed, real tool link added; no home SEO rewrite",
+    "Fancy/Repeater/Cleaner related link to functional Zalgo",
+    "six Terms append English combining mark/deterministic effect/notice paragraph; Privacy facts unchanged"
+  ],
+  "not_authorized": [
+    "deploy",
+    "rollback",
+    "DNS",
+    "formal domain",
+    "index",
+    "analytics",
+    "account",
+    "payment",
+    "new tools"
+  ]
+}

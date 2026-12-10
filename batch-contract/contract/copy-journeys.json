@@ -1,0 +1,793 @@
+{
+  "version": "batch1-v1",
+  "scope": "LITERAL_NORMATIVE_TRACES_NOT_PRODUCT_QA",
+  "traces": [
+    {
+      "id": "COPY-REPEAT-ONE-ACTION",
+      "steps": [
+        {
+          "event": {
+            "type": "edit"
+          },
+          "expected": {
+            "status": "dirty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "Hi Hi Hi",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_resolve",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "success_timer",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "edit"
+          },
+          "expected": {
+            "status": "dirty",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": true
+          },
+          "expected": {
+            "status": "dirty",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-CLEAN-REVIEW-FAIL-SELECT",
+      "steps": [
+        {
+          "event": {
+            "type": "clean",
+            "payload": "A B\nC D\n"
+          },
+          "expected": {
+            "status": "ready",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_reject",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "legacy_result",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"},
+            "value": false
+          },
+          "expected": {
+            "status": "failure",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "select",
+            "trusted": true,
+            "exact": true
+          },
+          "expected": {
+            "status": "selected",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-PENDING-LOCK-HANG",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "new",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "edit"
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "reset"
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "undo"
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "wrong",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "select",
+            "trusted": true,
+            "exact": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "hang",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "hang",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": true
+          },
+          "expected": {
+            "status": "hang",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_resolve",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-STRICT-LEGACY-NUMBER",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "A\r\n",
+            "trusted": true,
+            "modern": false
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "legacy_result",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"},
+            "value": 1
+          },
+          "expected": {
+            "status": "failure",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-STRICT-LEGACY-STRING",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "A\n",
+            "trusted": true,
+            "modern": false
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "legacy_result",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"},
+            "value": "true"
+          },
+          "expected": {
+            "status": "failure",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-LEGACY-TRUE",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "A\r\n",
+            "trusted": true,
+            "modern": false
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "legacy_result",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"},
+            "value": true
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-THROW-FALLBACK",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "new",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_throw",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "legacy_throw",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "failure",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "select",
+            "trusted": true,
+            "exact": false
+          },
+          "expected": {
+            "status": "selection_unavailable",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 1,
+            "operation_id": 1,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-STALE-TIMER-REJECT",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "A",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_resolve",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 2,
+            "legacy_calls": 0,
+            "operation_id": 2,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "success_timer",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 2,
+            "legacy_calls": 0,
+            "operation_id": 2,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_reject",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 2,
+            "legacy_calls": 0,
+            "operation_id": 2,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "modern_resolve",
+            "identity": {"operation_id": 2, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "success",
+            "locked": false,
+            "modern_calls": 2,
+            "legacy_calls": 0,
+            "operation_id": 2,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-UNLOAD-STALE",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "A",
+            "trusted": true
+          },
+          "expected": {
+            "status": "pending",
+            "locked": true,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "unload"
+          },
+          "expected": {
+            "status": "destroyed",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": false
+          }
+        },
+        {
+          "event": {
+            "type": "modern_reject",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "destroyed",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": false
+          }
+        },
+        {
+          "event": {
+            "type": "modern_resolve",
+            "identity": {"operation_id": 1, "generation_revision": 1, "result_id": "snapshot-1"}
+          },
+          "expected": {
+            "status": "destroyed",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": false
+          }
+        },
+        {
+          "event": {
+            "type": "pageshow_persisted"
+          },
+          "expected": {
+            "status": "destroyed",
+            "locked": false,
+            "modern_calls": 1,
+            "legacy_calls": 0,
+            "operation_id": 1,
+            "alive": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-UNTRUSTED-NO-WRITE",
+      "steps": [
+        {
+          "event": {
+            "type": "generate_copy",
+            "payload": "wrong",
+            "trusted": false
+          },
+          "expected": {
+            "status": "initial",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "clean",
+            "payload": "A"
+          },
+          "expected": {
+            "status": "ready",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": false
+          },
+          "expected": {
+            "status": "ready",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-EMPTY-RESULT",
+      "steps": [
+        {
+          "event": {
+            "type": "clean",
+            "payload": ""
+          },
+          "expected": {
+            "status": "ready_empty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "copy",
+            "trusted": true
+          },
+          "expected": {
+            "status": "ready_empty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "select",
+            "trusted": true,
+            "exact": true
+          },
+          "expected": {
+            "status": "ready_empty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "COPY-DIRTY-RESET",
+      "steps": [
+        {
+          "event": {
+            "type": "clean",
+            "payload": "A"
+          },
+          "expected": {
+            "status": "ready",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "edit"
+          },
+          "expected": {
+            "status": "dirty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "select",
+            "trusted": true,
+            "exact": true
+          },
+          "expected": {
+            "status": "dirty",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        },
+        {
+          "event": {
+            "type": "reset"
+          },
+          "expected": {
+            "status": "initial",
+            "locked": false,
+            "modern_calls": 0,
+            "legacy_calls": 0,
+            "operation_id": 0,
+            "alive": true
+          }
+        }
+      ]
+    }
+  ]
+}

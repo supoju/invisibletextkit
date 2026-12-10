@@ -1,0 +1,16 @@
+{
+  "frozen_at": "2026-12-06T13:49:33.513177+00:00",
+  "stage": "research adoption → Chinese PRD → English copy → design → route/source contracts; implementation not yet written",
+  "files": {
+    "NOTICE.md": "233892cb412ebb186c5956723f4fd3c5f7a6b9f6bee94483e707e625844a3eba",
+    "design-contract.json": "a832d7f7caf2c2544c2b93755f72b5f76128110227631abbfef900c8a0631c0c",
+    "adoption-matrix.json": "ecf796168aaa6b444ec5434e63116957beb79af70d534cb14ea8004f4109a785",
+    "copy-en.json": "296d0ffb09f66880bd2d760181b755e2b1d04933d3a78c10a50bdacd6c474b2e",
+    "prd-zh.md": "736f157b1fef39e752c36326f53a658a89461e28b31e55f63dcd2ba719186115",
+    "route-contract.json": "5c27444e20b1966cdc98ffae3b10989eab23bb12c807d1febac9c7c6232a0c49",
+    "source-ledger.json": "2ee344ad849e45d45a1f13cc36f27fd4b48e8c7d25b0d6f3045297b8f6f2b80b",
+    "sources/UnicodeData.txt": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c",
+    "sources/LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "sources/ReadMe.txt": "9fe1a90bd32659d7953616283dc2bffaa165518aae9ace026040c42c559ba606"
+  }
+}

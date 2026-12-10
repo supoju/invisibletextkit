@@ -1,0 +1,183 @@
+{
+  "status": "PASS_COPY_CONTRACT_MODEL_ONLY",
+  "traces": 14,
+  "steps": 57,
+  "negative_trace_mutations": 4,
+  "results": [
+    {
+      "id": "COPY-REPEAT-ONE-ACTION",
+      "steps": 6,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "Hi Hi Hi",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-CLEAN-REVIEW-FAIL-SELECT",
+      "steps": 5,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "A B\nC D\n",
+          "operation_id": 1
+        },
+        {
+          "kind": "legacy",
+          "payload": "A B\nC D\n",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 1,
+            "result_id": "snapshot-1"
+          }
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-PENDING-LOCK-HANG",
+      "steps": 9,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "new",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-STRICT-LEGACY-NUMBER",
+      "steps": 2,
+      "captured_effects": [
+        {
+          "kind": "legacy",
+          "payload": "A\r\n",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-STRICT-LEGACY-STRING",
+      "steps": 2,
+      "captured_effects": [
+        {
+          "kind": "legacy",
+          "payload": "A\n",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-LEGACY-TRUE",
+      "steps": 2,
+      "captured_effects": [
+        {
+          "kind": "legacy",
+          "payload": "A\r\n",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-THROW-FALLBACK",
+      "steps": 4,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "new",
+          "operation_id": 1
+        },
+        {
+          "kind": "legacy",
+          "payload": "new",
+          "identity": {
+            "operation_id": 1,
+            "generation_revision": 1,
+            "result_id": "snapshot-1"
+          }
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-STALE-TIMER-REJECT",
+      "steps": 6,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "A",
+          "operation_id": 1
+        },
+        {
+          "kind": "modern",
+          "payload": "A",
+          "operation_id": 2
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-UNLOAD-STALE",
+      "steps": 5,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "A",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": true
+    },
+    {
+      "id": "COPY-UNTRUSTED-NO-WRITE",
+      "steps": 3,
+      "captured_effects": [],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-EMPTY-RESULT",
+      "steps": 3,
+      "captured_effects": [],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-DIRTY-RESET",
+      "steps": 4,
+      "captured_effects": [],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-WRONG-REVISION",
+      "steps": 3,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "A",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    },
+    {
+      "id": "COPY-WRONG-RESULT-ID",
+      "steps": 3,
+      "captured_effects": [
+        {
+          "kind": "modern",
+          "payload": "A",
+          "operation_id": 1
+        }
+      ],
+      "reload_required": false
+    }
+  ],
+  "product_controller": "NOT_RUN",
+  "browser_os_clipboard": "NOT_RUN"
+}

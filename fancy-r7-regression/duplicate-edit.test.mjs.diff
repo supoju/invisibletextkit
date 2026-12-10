@@ -1,0 +1,8 @@
+--- accepted-r7/duplicate-edit.test.mjs
++++ fancy-r7-regression/duplicate-edit.test.mjs
+@@ -1,4 +1,4 @@
+-import {createTextSession} from './candidate/app/src/text-session.mjs';
++import {createTextSession} from '../app/src/text-session.mjs';
+ import assert from 'node:assert/strict';
+ let renders=0;const ports={render(){renders++},schedule(){return 1},cancel(){},modernWrite(){},legacyWrite(){},select(){return true}};
+ const s=createTextSession('cleaner',ports),text='x\n'.repeat(99)+'x';

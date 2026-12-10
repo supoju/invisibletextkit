@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0-private-candidate",
+  "facts": [
+    {
+      "fields": [
+        "code_point_hex",
+        "official_name"
+      ],
+      "values": [
+        "3164",
+        "HANGUL FILLER"
+      ],
+      "record": "contracts/unicode-3164-row.txt",
+      "source_version": "14.0.0",
+      "source_url": "https://www.unicode.org/Public/14.0.0/ucd/UnicodeData.txt",
+      "retrieved_at": "2026-12-03T10:03:52.615357+00:00",
+      "sha256": "cde0bd13a59661007d03e2e52800a6f12cc81f5a69afbcde7d3d2a33e8ae9188",
+      "hash_scope": "retained raw single row bytes, NOT full UnicodeData response",
+      "transform": "split semicolon; retain columns 0 and 1 only for registry; no normalization",
+      "version_evidence": "contracts/unicode-readme.txt",
+      "exception_check": "UNKNOWN_HISTORICAL_FILE_HAS_NO_LICENSE_HEADER; readme points to terms_of_use",
+      "license_url": "https://www.unicode.org/license.txt",
+      "license_version": "CURRENT_V3_AS_RETRIEVED_NOT_CLAIMED_2021_LICENSE",
+      "license_notice_path": "contracts/UNICODE-LICENSE.txt",
+      "license_sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "license_applicability": "UNKNOWN_FOR_FIXED_14.0.0_DISTRIBUTION",
+      "reviewer_status": "PENDING_CONTENT_LAB_INDEPENDENT_REVIEW",
+      "actions": {
+        "private_contract": true,
+        "public_display": false,
+        "redistribute_product": false
+      },
+      "withdrawal_action": "disable related field/public distribution; retain internal audit evidence"
+    }
+  ],
+  "recalculation": {
+    "python": "3.11.15",
+    "unicodedata": "14.0.0",
+    "name": "HANGUL FILLER",
+    "payload_sha256_utf8": "7519204fe5de36f9a0dc284481d59d4bc998ee9756a7f638365dc1f0b847c08b",
+    "latest_unicode_claimed": false
+  },
+  "retention": "Only one raw row + small readme and license retained; no complete UCD, PDF charts, fonts, logo or competitor prose."
+}

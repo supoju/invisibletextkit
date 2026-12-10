@@ -1,0 +1,29 @@
+{
+  "source_capture": "public sources only; extracted factual fields plus four quoted words from Editpad analytics page",
+  "editpad": {
+    "source_url": "https://analytics.explodingtopics.com/website/editpad.org",
+    "exact_excerpts": [
+      "October 2026",
+      "Visits 510.7K"
+    ],
+    "scope": "domain only; devices/channel/visits geography unverified; not ilovenote",
+    "raw_text_sha256": "1abc69baf40063c0b268440bf31f527a78e624547c0f8af2349bb1afcc104bad"
+  },
+  "tranco": {
+    "source_url": "https://tranco-list.eu/query",
+    "retrieved_at": "2026-12-04T22:23:34.187702+00:00",
+    "latest_points": [
+      {
+        "domain": "browserling.com",
+        "x": "2026-12-03",
+        "y": 110538
+      },
+      {
+        "domain": "textcleaner.net",
+        "x": "2026-12-03",
+        "y": 3865172
+      }
+    ],
+    "scope": "public domain rank only; not visits or Google/URL rank"
+  }
+}

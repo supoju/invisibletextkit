@@ -1,0 +1,8 @@
+--- accepted-r7/render-regression.test.mjs
++++ fancy-r7-regression/render-regression.test.mjs
+@@ -1,4 +1,4 @@
+-import assert from 'node:assert/strict';import {createTextSession} from './candidate/app/src/text-session.mjs';import {createTextCopyController} from './candidate/app/src/text-controller.mjs';
++import assert from 'node:assert/strict';import {createTextSession} from '../app/src/text-session.mjs';import {createTextCopyController} from '../app/src/text-controller.mjs';
+ // Real session/controller; only clipboard/timer boundaries are test ports.
+ for(const modern of [true,false]){
+  const renders=[],calls=[];let c;

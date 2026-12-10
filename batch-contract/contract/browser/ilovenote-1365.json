@@ -1,0 +1,32 @@
+{
+  "retrieved_at": "2026-12-04T22:32:41.609656+00:00",
+  "pointer": {
+    "x": 677.5,
+    "y": 450,
+    "hit": ""
+  },
+  "record": {
+    "url": "https://www.ilovenote.net/tool/text-repeater",
+    "fields": [
+      {
+        "id": "text",
+        "text": "",
+        "value": "Hi"
+      },
+      {
+        "id": "result",
+        "text": "Hi|Hi|Hi"
+      },
+      {
+        "id": "edtpd_feedback_suggestion_input",
+        "text": "",
+        "value": ""
+      }
+    ],
+    "writes": [],
+    "width": 1365,
+    "scrollWidth": 2675
+  },
+  "traffic_status": "UNKNOWN_FOR_FINAL_DOMAIN",
+  "clipboard": "mocked; no OS or share"
+}

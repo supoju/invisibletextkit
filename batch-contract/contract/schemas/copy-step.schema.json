@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "locked",
+    "modern_calls",
+    "legacy_calls",
+    "operation_id",
+    "alive"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "initial",
+        "dirty",
+        "ready",
+        "ready_empty",
+        "pending",
+        "hang",
+        "success",
+        "failure",
+        "selected",
+        "selection_unavailable",
+        "destroyed"
+      ]
+    },
+    "locked": {
+      "type": "boolean"
+    },
+    "modern_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "legacy_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "operation_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "alive": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "title": "Zalgo Text Generator — Adjust, Shuffle & Copy",
+  "meta": "Make Zalgo text with adjustable intensity and above, through or below effects. Keep your original text, shuffle the effect, and copy the result.",
+  "h1": "Zalgo Text Generator",
+  "intro": "Turn a name or short message into glitchy text. Adjust the effect, then copy your favorite version.",
+  "input_label": "Your original text",
+  "placeholder": "Type or paste a name or message…",
+  "capacity": "Up to 2,000 text units and 40 lines. Start with a short message.",
+  "intensity": "Intensity",
+  "intensity_help": "0 keeps your text unchanged. 1 is light; 3 adds the most marks.",
+  "advanced": "Advanced: effect directions",
+  "directions_help": "Choose where marks appear. Turn all three off to keep your text unchanged.",
+  "above": "Above",
+  "through": "Through",
+  "below": "Below",
+  "output_label": "Your Zalgo text",
+  "empty": "Type your text to create an effect.",
+  "ready": "Ready to copy. Your original text stays above.",
+  "identity": "Original text shown — no effect is selected.",
+  "unsupported": "No plain English letters or digits to decorate. Your text is kept unchanged.",
+  "invalid": "Use up to 2,000 text units and 40 lines, or shorten the message. Your input is still here.",
+  "blocked": "That edit is too large. Paste a shorter message; your previous text is still here.",
+  "unicode_error": "Check the text for an incomplete character and try again.",
+  "unavailable": "This browser cannot safely separate characters. Try an up-to-date browser.",
+  "copy": "Copy text",
+  "select": "Select text",
+  "shuffle": "Shuffle effect",
+  "reset": "Reset effects",
+  "clear": "Clear text",
+  "example": "Use example",
+  "pending": "Copying…",
+  "hang": "Waiting for confirmation. You can leave this page to start fresh.",
+  "success": "Copied.",
+  "failure": "Copy was not confirmed. Select the text and copy it manually, or try again.",
+  "selected": "Text selected. Use your device’s Copy command.",
+  "selection_unavailable": "Automatic selection is unavailable. Drag to select the result manually.",
+  "nojs": "Enable JavaScript to generate and copy an effect. The guide and examples below are still available.",
+  "privacy": "Your text is processed in this browser, not uploaded or saved.",
+  "how_title": "How to make Zalgo text",
+  "steps": [
+    "Enter a name or short message. Your original stays in the input box.",
+    "Choose an intensity. Open Advanced to put marks above, through or below the letters. Use Shuffle effect to try another arrangement.",
+    "Copy text to use the current result. If copying is blocked, choose Select text and use your device’s Copy command."
+  ],
+  "examples_title": "Try a light or stronger effect",
+  "example_input": "Hello",
+  "example_low_label": "Light · intensity 1",
+  "example_high_label": "Strong · intensity 3",
+  "guide_title": "Shape the effect",
+  "guide": "The tool adds a small set of combining marks to plain English letters and digits. Emoji, existing accents and other writing systems stay as entered. A lighter effect is easier to read; try it in the destination app before sharing. Reset effects returns to the light default without clearing your text. Clear text empties the input and result but keeps your effect settings.",
+  "faq_title": "Zalgo text questions",
+  "faq": [
+    {
+      "q": "What is Zalgo text?",
+      "a": "Zalgo text adds Unicode combining marks around letters for a glitchy or cursed-text look. This tool creates text you can copy, not an image or a font file."
+    },
+    {
+      "q": "Why do some characters stay unchanged?",
+      "a": "Only plain English letters and digits are decorated here. Emoji, existing accents and complex writing systems are kept as complete characters to protect your original text."
+    },
+    {
+      "q": "What does Shuffle effect change?",
+      "a": "Shuffle changes the arrangement of added marks, not your input, intensity or directions. With intensity 0, all directions off or no eligible letters, the result stays unchanged. The effect uses a repeatable, non-security random sequence."
+    },
+    {
+      "q": "Can I get my original text back?",
+      "a": "Your original text remains in the input box. Set intensity to 0 to copy it unchanged. This tool does not try to remove marks from text pasted from elsewhere; doing so could remove real accents."
+    },
+    {
+      "q": "Why does my text look different after pasting?",
+      "a": "Apps and fonts display combining marks differently. Start with a light effect and preview it where you plan to use it. If automatic copying is blocked, Select text lets you copy manually."
+    },
+    {
+      "q": "Is my text saved when I leave?",
+      "a": "No. Text and effect settings stay only in the current page memory. Leaving or returning with Back starts a fresh tool."
+    }
+  ],
+  "source_title": "Combining mark source",
+  "source_text": "Character names and properties use Unicode 17.0.0. Above, Through and Below are this tool’s design groups, not official Unicode categories.",
+  "source_link": "Unicode data notice",
+  "related_title": "More ways to work with text",
+  "related": [
+    {
+      "href": "/fancy-text-generator",
+      "text": "Compare Font & Fancy Text styles"
+    },
+    {
+      "href": "/text-repeater",
+      "text": "Repeat a message"
+    },
+    {
+      "href": "/text-cleaner",
+      "text": "Clean spaces and line breaks"
+    }
+  ],
+  "terms_delta_title": "Zalgo text effects (English)",
+  "terms_delta": "Zalgo text is generated locally from a bounded set of Unicode 17.0.0 combining marks. The effect uses a repeatable non-security sequence; it is not suitable for passwords or secure randomness. Display varies by font and app. Original input is kept in current page memory only; this tool does not promise lossless removal of marks from external text."
+}

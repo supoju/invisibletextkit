@@ -1,0 +1,201 @@
+[
+  {
+    "research_id": "F01",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.invisible-character.net/font-generator",
+    "evidence_log": "logs/net-font-category-bold.json",
+    "acceptance": [
+      "类别切换不丢原文",
+      "390/320末类别可达",
+      "键盘焦点与选中状态可见"
+    ]
+  },
+  {
+    "research_id": "F02",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.invisible-character.net/font-generator",
+    "evidence_log": "logs/net-font-desktop-result.json",
+    "acceptance": [
+      "样式源/总数/可浏览DOM数一致",
+      "Show more到穷尽，无重复",
+      "搜索覆盖全部目录"
+    ]
+  },
+  {
+    "research_id": "F03",
+    "decision": "DEFER_FAVORITES: 12 named styles searchable; no storage in this scope",
+    "source_url": "https://www.invisible-character.net/font-generator",
+    "evidence_log": "logs/net-font-favorite-view.json",
+    "acceptance": [
+      "空收藏/取消/输入改变恢复",
+      "storage拒绝不影响基础能力",
+      "不得持久化原文"
+    ]
+  },
+  {
+    "research_id": "F04",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.invisible-character.net/font-generator",
+    "evidence_log": "logs/net-font-mobile390-top.json",
+    "acceptance": [
+      "390/320按钮不碰撞/不裁切",
+      "Copy可键盘操作",
+      "样式名与预览分开"
+    ]
+  },
+  {
+    "research_id": "F05",
+    "decision": "PREVENT_CHARACTER_LOSS",
+    "source_url": "https://www.invisible-character.net/font-generator",
+    "evidence_log": "logs/net-font-desktop-result.json",
+    "acceptance": [
+      "逐样式ASCII/数字/例外fixture",
+      "e+0301/é/ZWJ/旗帜/非拉丁保真",
+      "不产生孤立代理项"
+    ]
+  },
+  {
+    "research_id": "A01",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.invisible-character.net/fancy-text-generator",
+    "evidence_log": "logs/net-fancy-desktop-result.json",
+    "acceptance": [
+      "即时变化/空态例子区分",
+      "覆盖清单逐样式验证",
+      "不自动复制"
+    ]
+  },
+  {
+    "research_id": "A02",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.invisible-character.net/fancy-text-generator",
+    "evidence_log": "logs/net-fancy-touch390-tapcopy.json",
+    "acceptance": [
+      "第N卡payload精确对应当次输入",
+      "tap/Enter/Space与pointer均可达",
+      "正文可手选，不与快捷复制冲突"
+    ]
+  },
+  {
+    "research_id": "A03",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.messletters.com/en/",
+    "evidence_log": "logs/mess-search-math.json",
+    "acceptance": [
+      "搜索全目录不受首批限制",
+      "0结果明确且可恢复",
+      "分类与搜索组合语义一致"
+    ]
+  },
+  {
+    "research_id": "A04",
+    "decision": "IMPLEMENT",
+    "source_url": "https://www.messletters.com/en/",
+    "evidence_log": "touch-and-keyboard.json",
+    "acceptance": [
+      "长列表修改原文后全部结果更新",
+      "sticky不挡Copy/筛选",
+      "390/320与软键盘另验"
+    ]
+  },
+  {
+    "research_id": "A05",
+    "decision": "PREVENT_CHARACTER_LOSS",
+    "source_url": "https://www.invisible-character.net/fancy-text-generator",
+    "evidence_log": "logs/net-fancy-fresh-denial.json",
+    "acceptance": [
+      "拒绝/false/throw不成功",
+      "revision切断旧回调",
+      "Clear后无旧成功",
+      "pending串行锁"
+    ]
+  },
+  {
+    "research_id": "A06",
+    "decision": "PREVENT_CHARACTER_LOSS",
+    "source_url": "https://www.invisible-character.net/fancy-text-generator",
+    "evidence_log": "logs/net-fancy-mobile390-top.json",
+    "acceptance": [
+      "390首屏输入+首卡+Copy",
+      "320不裁主CTA",
+      "不引入广告/分析"
+    ]
+  },
+  {
+    "research_id": "A07",
+    "decision": "IMPLEMENT",
+    "source_url": "https://lingojam.com/FancyTextGenerator",
+    "evidence_log": "logs/lingo-fancy-mobile320-top.json",
+    "acceptance": [
+      "每项独立名字/结果/Copy",
+      "选择文本fallback可用",
+      "重置不留旧内部滚动"
+    ]
+  },
+  {
+    "research_id": "Z01",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://www.invisible-character.net/zalgo-text",
+    "evidence_log": "logs/net-zalgo-intensity-0.json",
+    "acceptance": [
+      "0逐字identity",
+      "强度不修改原输入",
+      "低/中/高截图有区分"
+    ]
+  },
+  {
+    "research_id": "Z02",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://www.messletters.com/en/zalgo-text/",
+    "evidence_log": "logs/mess-zalgo-direction-above.json",
+    "acceptance": [
+      "三方向独立/组合fixture",
+      "默认有用不要求先读附标表",
+      "高级展开不遮结果"
+    ]
+  },
+  {
+    "research_id": "Z03",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://www.invisible-character.net/zalgo-text",
+    "evidence_log": "logs/net-zalgo-desktop-result.json",
+    "acceptance": [
+      "随机fixture可复验",
+      "非可修饰输入不强求变化",
+      "不自动复制"
+    ]
+  },
+  {
+    "research_id": "Z04",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://www.messletters.com/en/zalgo-text/",
+    "evidence_log": "logs/mess-zalgo-advanced-open.json",
+    "acceptance": [
+      "展开/收起可键盘/tap",
+      "面板不遮Copy",
+      "Reset effects不清输入"
+    ]
+  },
+  {
+    "research_id": "Z05",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://lingojam.com/ZalgoText",
+    "evidence_log": "logs/lingo-zalgo-intensity-0.json",
+    "acceptance": [
+      "组合acute前后精确码点一致",
+      "不在代理对/ZWJ内插入附标",
+      "无损UnZalgo不列首版"
+    ]
+  },
+  {
+    "research_id": "Z06",
+    "decision": "DEFER_ZALGO_SEPARATE_GATE",
+    "source_url": "https://www.invisible-character.net/zalgo-text",
+    "evidence_log": "logs/net-zalgo-mobile390-top.json",
+    "acceptance": [
+      "最高档Copy和强度仍可触达",
+      "长输入输出总预算先计算",
+      "不静默截断完整簇"
+    ]
+  }
+]

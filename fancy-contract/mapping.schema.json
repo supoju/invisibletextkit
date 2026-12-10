@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ucd_version",
+    "alphabet",
+    "styles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "fancy-map-v1"
+    },
+    "ucd_version": {
+      "const": "17.0.0"
+    },
+    "alphabet": {
+      "const": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    },
+    "styles": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "records"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "Strong",
+              "Slanted",
+              "Script",
+              "Classic",
+              "Simple"
+            ]
+          },
+          "records": {
+            "type": "array",
+            "minItems": 62,
+            "maxItems": 62,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "input",
+                "output",
+                "codepoint",
+                "name",
+                "decomposition",
+                "action",
+                "source",
+                "version",
+                "notice",
+                "exception"
+              ],
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "output": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1
+                },
+                "codepoint": {
+                  "type": "string",
+                  "pattern": "^U\\+[0-9A-F]{4,6}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "decomposition": {
+                  "type": "string"
+                },
+                "action": {
+                  "enum": [
+                    "map",
+                    "preserve"
+                  ]
+                },
+                "source": {
+                  "const": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt"
+                },
+                "version": {
+                  "const": "17.0.0"
+                },
+                "notice": {
+                  "const": "sources/LICENSE.txt"
+                },
+                "exception": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

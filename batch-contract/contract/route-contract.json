@@ -1,0 +1,226 @@
+{
+  "version": "batch1-v1",
+  "status": "CANDIDATE_FOR_DEFAULT_REVIEW",
+  "target": "known V4 local development derivative only",
+  "current_source": "optimization-v4",
+  "original_routes": [
+    {
+      "locale": "en",
+      "page": "home",
+      "path": "/",
+      "file": "index.html"
+    },
+    {
+      "locale": "en",
+      "page": "about",
+      "path": "/about",
+      "file": "about.html"
+    },
+    {
+      "locale": "en",
+      "page": "privacy",
+      "path": "/privacy",
+      "file": "privacy.html"
+    },
+    {
+      "locale": "en",
+      "page": "terms",
+      "path": "/terms",
+      "file": "terms.html"
+    },
+    {
+      "locale": "pt-BR",
+      "page": "home",
+      "path": "/pt-BR/",
+      "file": "pt-BR/index.html"
+    },
+    {
+      "locale": "pt-BR",
+      "page": "about",
+      "path": "/pt-BR/about",
+      "file": "pt-BR/about.html"
+    },
+    {
+      "locale": "pt-BR",
+      "page": "privacy",
+      "path": "/pt-BR/privacy",
+      "file": "pt-BR/privacy.html"
+    },
+    {
+      "locale": "pt-BR",
+      "page": "terms",
+      "path": "/pt-BR/terms",
+      "file": "pt-BR/terms.html"
+    },
+    {
+      "locale": "id",
+      "page": "home",
+      "path": "/id/",
+      "file": "id/index.html"
+    },
+    {
+      "locale": "id",
+      "page": "about",
+      "path": "/id/about",
+      "file": "id/about.html"
+    },
+    {
+      "locale": "id",
+      "page": "privacy",
+      "path": "/id/privacy",
+      "file": "id/privacy.html"
+    },
+    {
+      "locale": "id",
+      "page": "terms",
+      "path": "/id/terms",
+      "file": "id/terms.html"
+    },
+    {
+      "locale": "es",
+      "page": "home",
+      "path": "/es/",
+      "file": "es/index.html"
+    },
+    {
+      "locale": "es",
+      "page": "about",
+      "path": "/es/about",
+      "file": "es/about.html"
+    },
+    {
+      "locale": "es",
+      "page": "privacy",
+      "path": "/es/privacy",
+      "file": "es/privacy.html"
+    },
+    {
+      "locale": "es",
+      "page": "terms",
+      "path": "/es/terms",
+      "file": "es/terms.html"
+    },
+    {
+      "locale": "hi",
+      "page": "home",
+      "path": "/hi/",
+      "file": "hi/index.html"
+    },
+    {
+      "locale": "hi",
+      "page": "about",
+      "path": "/hi/about",
+      "file": "hi/about.html"
+    },
+    {
+      "locale": "hi",
+      "page": "privacy",
+      "path": "/hi/privacy",
+      "file": "hi/privacy.html"
+    },
+    {
+      "locale": "hi",
+      "page": "terms",
+      "path": "/hi/terms",
+      "file": "hi/terms.html"
+    },
+    {
+      "locale": "ja",
+      "page": "home",
+      "path": "/ja/",
+      "file": "ja/index.html"
+    },
+    {
+      "locale": "ja",
+      "page": "about",
+      "path": "/ja/about",
+      "file": "ja/about.html"
+    },
+    {
+      "locale": "ja",
+      "page": "privacy",
+      "path": "/ja/privacy",
+      "file": "ja/privacy.html"
+    },
+    {
+      "locale": "ja",
+      "page": "terms",
+      "path": "/ja/terms",
+      "file": "ja/terms.html"
+    }
+  ],
+  "new_routes": [
+    {
+      "path": "/text-repeater",
+      "file": "text-repeater.html",
+      "locale": "en",
+      "primary_keyword": "text repeater",
+      "secondary": [
+        "repeat text",
+        "text multiplier",
+        "emoji repeater"
+      ],
+      "intent": "Do",
+      "role": "core-tool",
+      "priority": "P0",
+      "h1": "Text Repeater",
+      "cta": "Repeat & Copy"
+    },
+    {
+      "path": "/text-cleaner",
+      "file": "text-cleaner.html",
+      "locale": "en",
+      "primary_keyword": "text cleaner",
+      "secondary": [
+        "remove extra spaces",
+        "remove blank lines"
+      ],
+      "intent": "Do",
+      "role": "core-tool",
+      "priority": "P0",
+      "h1": "Text Cleaner",
+      "cta": "Clean text"
+    }
+  ],
+  "canonical_origin": "https://invisible-character-dev-preview.syaoyong.workers.dev",
+  "new_hreflang": [],
+  "existing_locales": [
+    "en",
+    "pt-BR",
+    "id",
+    "es",
+    "hi",
+    "ja"
+  ],
+  "new_locale_policy": "English only; link from other locales with (English), not a translated route",
+  "schema": "no new JSON-LD in current noindex preview; future WebApplication/FAQ only after release gate, exact visible FAQ text",
+  "navigation": {
+    "homepage": "retain invisible character main task and article; add working tools to Other Tools below it",
+    "header_footer": [
+      "/",
+      "/text-repeater",
+      "/text-cleaner",
+      "/about",
+      "/privacy",
+      "/terms"
+    ],
+    "new_pages_mutual_links": true,
+    "no_tools_hub_this_batch": true
+  },
+  "unimplemented_paths": "real404, not English fallback200 or shell",
+  "noindex": true,
+  "sitemap_status": 404,
+  "new_route_count": 2,
+  "total_canonical_routes": 26,
+  "seo_verdict": "WATCH",
+  "volume": null,
+  "kd": null,
+  "roi": null,
+  "formal_site_mapping": "UNKNOWN; do not mirror two sites",
+  "current_card_permissions": {
+    "implementation": false,
+    "deployment": false,
+    "index_change": false
+  },
+  "continuation": "Owner direction approved; after default CONTRACT_READY create dependent implementation card, do not request same direction approval again"
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "core.json",
+    "id": "R-N-INPUT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-UNITS-EXACT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-BELOW",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-UNITS-PLUS1",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-BYTES-EXACT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-BYTES-PLUS1",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-BYTES-OVER",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "R-B-SEP-EXACT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "C-B-LONG-LINE",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "C-B-BYTES-EXACT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "C-B-UNITS-PLUS1",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "core.json",
+    "id": "C-B-BYTES-PLUS1",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "cleaner-matrix.json",
+    "id": "C-STRESS-MANY-RECORDS",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "diff.json",
+    "id": "D-TOTAL-EXACT",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  },
+  {
+    "file": "diff.json",
+    "id": "D-TOTAL-PLUS1",
+    "reason": "v1 capacity fixture retained baseline-only; v2.1 has independently authored boundary literals"
+  }
+]

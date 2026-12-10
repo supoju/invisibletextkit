@@ -1,0 +1,44 @@
+{
+  "version": "fancy-v1",
+  "basis": "research/design-direction.md hybrid B+C+A; t_89c71104 freezes exact decisions",
+  "desktop": {
+    "width": 1440,
+    "max_content_px": 1120,
+    "category_width_px": 180,
+    "input_sticky": true,
+    "result_columns": 1
+  },
+  "mobile": {
+    "widths": [
+      390,
+      320
+    ],
+    "single_column": true,
+    "categories": "wrapped buttons at 390; full native all-category select at <=360px; no lost category capability or hidden horizontal strip",
+    "first_fold": "input + first result and Copy",
+    "editing": "compact sticky Edit text button returns focus to source"
+  },
+  "tokens": {
+    "background": "#f6faf9",
+    "text": "#16332e",
+    "accent": "#146b59",
+    "border": "#cbded8",
+    "radius_px": 12,
+    "touch_min_px": 44
+  },
+  "output": "all content; pre-wrap, overflow-wrap:anywhere, bounded vertical scroll at 240px",
+  "focus": "3px visible outline; no card-copy competing with selection",
+  "states": [
+    "example",
+    "ready",
+    "no-match",
+    "limit",
+    "pending",
+    "hang",
+    "success",
+    "failure",
+    "selected",
+    "reset",
+    "unloaded"
+  ]
+}

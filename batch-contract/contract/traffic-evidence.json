@@ -1,0 +1,255 @@
+{
+  "version": "batch1-v1",
+  "verdict": "TWO_SAME_DOMAIN_PUBLIC_RANK_SAMPLES_VERIFIED; MONTHLY/URL_TRAFFIC_REMAINS_UNKNOWN_FOR_PRIMARY_SAMPLES",
+  "observed_at": "2026-12-04T22:40:25.759358+00:00",
+  "primary_samples": [
+    "rank-browserling.com",
+    "rank-textcleaner.net"
+  ],
+  "records": [
+    {
+      "id": "rank-browserling.com",
+      "domain": "browserling.com",
+      "representative_tool_url": "https://www.browserling.com/tools/text-repeat",
+      "source_url": "https://tranco-list.eu/query",
+      "source_type": "Tranco public rank UI + existing chart data, no login",
+      "retrieved_at": "2026-12-04T22:23:34.187702+00:00",
+      "period": {
+        "rank_date": "2026-12-03",
+        "month": "2026-12",
+        "aggregation_window": "UNKNOWN_NOT_RETRIEVED"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "tool_url_traffic": null,
+        "country": null,
+        "devices": null,
+        "channel": null,
+        "subdomain_treatment": "UNKNOWN_NOT_RETRIEVED"
+      },
+      "metrics": {
+        "tranco_rank": 110538,
+        "monthly_visits": null,
+        "organic_clicks": null
+      },
+      "confidence": "OBSERVED_PUBLIC_DOMAIN_RANK_ONLY",
+      "raw_evidence": [
+        "browser/tranco-chart-existing.json",
+        "browser/tranco-browserling.json"
+      ],
+      "interpretation": "Same-domain rank evidence; not a measured audience, month visits, Google rank, URL acquisition proof, or revenue. No inference from differences against Semrush methodology."
+    },
+    {
+      "id": "rank-textcleaner.net",
+      "domain": "textcleaner.net",
+      "representative_tool_url": "https://textcleaner.net/",
+      "source_url": "https://tranco-list.eu/query",
+      "source_type": "Tranco public rank UI + existing chart data, no login",
+      "retrieved_at": "2026-12-04T22:23:34.187702+00:00",
+      "period": {
+        "rank_date": "2026-12-03",
+        "month": "2026-12",
+        "aggregation_window": "UNKNOWN_NOT_RETRIEVED"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "tool_url_traffic": null,
+        "country": null,
+        "devices": null,
+        "channel": null,
+        "subdomain_treatment": "UNKNOWN_NOT_RETRIEVED"
+      },
+      "metrics": {
+        "tranco_rank": 3865172,
+        "monthly_visits": null,
+        "organic_clicks": null
+      },
+      "confidence": "OBSERVED_PUBLIC_DOMAIN_RANK_ONLY",
+      "raw_evidence": [
+        "browser/tranco-chart-existing.json",
+        "browser/tranco-textcleaner.json"
+      ],
+      "interpretation": "Same-domain rank evidence; not a measured audience, month visits, Google rank, URL acquisition proof, or revenue. No inference from differences against Semrush methodology."
+    },
+    {
+      "id": "prior-semrush-textcleaner.net",
+      "domain": "textcleaner.net",
+      "source_url": "https://www.semrush.com/website/textcleaner.net/overview",
+      "source_type": "Task-provided prior public extraction; current direct browser blocked",
+      "retrieved_at": "UNKNOWN_PRIOR_TIMESTAMP; task source says October2026 updatedNov11",
+      "period": {
+        "month": "2026-10",
+        "updated": "2026-11-11"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "country": "Country rank country not independently recaptured",
+        "devices": null,
+        "channel": null,
+        "tool_url_traffic": null
+      },
+      "metrics": {
+        "global_rank_prior": 308905,
+        "country_rank_prior": 157127,
+        "monthly_visits": null,
+        "snippet_traffic_raw": "96.97K"
+      },
+      "confidence": "ARCHIVED_TASK_PROVIDED_RANK; snippet visits SEARCH_SNIPPET_UNCONFIRMED",
+      "raw_evidence": [
+        "ack.md",
+        "browser/semrush-limit.json",
+        "traffic-capture.json"
+      ],
+      "interpretation": "Not current fresh verification; snippet visits not accepted as monthly traffic; cannot assign to tool URL or redirect final domain."
+    },
+    {
+      "id": "prior-semrush-textfixer.com",
+      "domain": "textfixer.com",
+      "source_url": "https://www.semrush.com/website/textfixer.com/overview",
+      "source_type": "Task-provided prior public extraction; current direct browser blocked",
+      "retrieved_at": "UNKNOWN_PRIOR_TIMESTAMP; task source says October2026 updatedNov11",
+      "period": {
+        "month": "2026-10",
+        "updated": "2026-11-11"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "country": "Country rank country not independently recaptured",
+        "devices": null,
+        "channel": null,
+        "tool_url_traffic": null
+      },
+      "metrics": {
+        "global_rank_prior": 79959,
+        "country_rank_prior": 45383,
+        "monthly_visits": null,
+        "snippet_traffic_raw": "567.81K"
+      },
+      "confidence": "ARCHIVED_TASK_PROVIDED_RANK; snippet visits SEARCH_SNIPPET_UNCONFIRMED",
+      "raw_evidence": [
+        "ack.md",
+        "browser/semrush-limit.json",
+        "traffic-capture.json"
+      ],
+      "interpretation": "Not current fresh verification; snippet visits not accepted as monthly traffic; cannot assign to tool URL or redirect final domain."
+    },
+    {
+      "id": "prior-semrush-editpad.org",
+      "domain": "editpad.org",
+      "source_url": "https://www.semrush.com/website/editpad.org/overview",
+      "source_type": "Task-provided prior public extraction; current direct browser blocked",
+      "retrieved_at": "UNKNOWN_PRIOR_TIMESTAMP; task source says October2026 updatedNov11",
+      "period": {
+        "month": "2026-10",
+        "updated": "2026-11-11"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "country": "Country rank country not independently recaptured",
+        "devices": null,
+        "channel": null,
+        "tool_url_traffic": null
+      },
+      "metrics": {
+        "global_rank_prior": 87167,
+        "country_rank_prior": 58879,
+        "monthly_visits": null,
+        "snippet_traffic_raw": null
+      },
+      "confidence": "ARCHIVED_TASK_PROVIDED_RANK; snippet visits SEARCH_SNIPPET_UNCONFIRMED",
+      "raw_evidence": [
+        "ack.md",
+        "browser/semrush-limit.json",
+        "traffic-capture.json"
+      ],
+      "interpretation": "Not current fresh verification; snippet visits not accepted as monthly traffic; cannot assign to tool URL or redirect final domain."
+    },
+    {
+      "id": "editpad-public-page",
+      "domain": "editpad.org",
+      "source_url": "https://analytics.explodingtopics.com/website/editpad.org",
+      "retrieved_at": "2026-12-04T22:16:55.337934+00:00",
+      "period": {
+        "month": "2026-10"
+      },
+      "scope": {
+        "level": "DOMAIN",
+        "country": null,
+        "country_rank_label": "United States; visits geography not explicitly verified",
+        "devices": null,
+        "channel": null,
+        "tool_url_traffic": null
+      },
+      "metrics": {
+        "monthly_visits_display": "510.7K",
+        "global_rank": 87167,
+        "country_rank_us": 58879
+      },
+      "confidence": "OBSERVED_THIRD_PARTY_ESTIMATE_BODY_NOT_FIRST_PARTY_ANALYTICS",
+      "raw_evidence": [
+        "sources/editpad-exploding.txt",
+        "traffic-capture.json"
+      ],
+      "interpretation": "Not the earlier February3.6M search snippet. Do not merge months or treat Editpad traffic as ilovenote traffic; not qualifying representative domain for current Repeater redirect."
+    }
+  ],
+  "redirect": {
+    "requested_url": "https://www.editpad.org/tool/text-repeater",
+    "http_final_url": "https://www.ilovenote.net/tool/text-repeater",
+    "browser_final_url": "https://www.ilovenote.net/tool/text-repeater",
+    "confirmed_by": [
+      "traffic-capture.json",
+      "browser/ilovenote-390.json"
+    ],
+    "final_domain_traffic": "UNKNOWN; no Editpad attribution"
+  },
+  "access_limitations": [
+    {
+      "provider": "Semrush",
+      "status": "recaptcha challenge, HTTP200 not data; stopped",
+      "file": "browser/semrush-limit.json"
+    },
+    {
+      "provider": "Similarweb",
+      "status": "403 stopped",
+      "file": "browser/similarweb-limit.json"
+    },
+    {
+      "provider": "ExplodingTopics checker fallback",
+      "status": "recaptcha verification failed; stopped; domain page Editpad accessible separately",
+      "file": "browser/free-checker-browserling.json"
+    },
+    {
+      "provider": "HypeStat",
+      "status": "Cloudflare block stopped",
+      "file": "browser/hypestat-browserling.json"
+    },
+    {
+      "provider": "Tranco public API terminal",
+      "status": "HTTP429 stopped no retry; rank data from already completed browser chart retained",
+      "file": "browser/tranco-chart-existing.json"
+    },
+    {
+      "provider": "Bing targeted traffic search",
+      "status": "irrelevant sports/chess/Microsoft results, not valid traffic evidence; preserved not used",
+      "files": [
+        "browser/traffic-search-targeted-0.json",
+        "browser/traffic-search-targeted-1.json",
+        "browser/traffic-search-quoted-0.json",
+        "browser/traffic-search-quoted-1.json"
+      ]
+    },
+    {
+      "provider": "web_extract",
+      "status": "search-only backend cannot extract; attempts did not retrieve pages; no permission/config changes",
+      "file": "ack.md"
+    }
+  ],
+  "prohibitions": [
+    "No rank-to-visits conversion",
+    "No whole-site-to-tool URL attribution",
+    "No paid login/token retrieval/captcha bypass",
+    "No first-party analytics claim",
+    "No high-traffic claim from Tranco rank alone"
+  ]
+}

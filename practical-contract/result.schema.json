@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "text",
+        "utf16_units",
+        "utf8_bytes",
+        "changed"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "text": {
+          "type": "string"
+        },
+        "utf16_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "utf8_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "error",
+        "field"
+      ],
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "enum": [
+            "INVALID_REQUEST",
+            "EMPTY_INPUT",
+            "INVALID_COUNT",
+            "INVALID_UNICODE",
+            "INPUT_LIMIT",
+            "SEPARATOR_LIMIT",
+            "OUTPUT_LIMIT"
+          ]
+        },
+        "field": {
+          "enum": [
+            "request",
+            "input",
+            "count",
+            "separator",
+            "options",
+            "output"
+          ]
+        }
+      }
+    }
+  ],
+  "$comment": "batch1-v2.1; bytes and logical lines checked independently at admission; count max10000 remains syntax"
+}

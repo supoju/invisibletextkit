@@ -1,0 +1,10 @@
+--- accepted-r7/regression-tests/input-guard-browser.mjs
++++ fancy-r7-regression/input-guard-browser.mjs
+@@ -1,6 +1,6 @@
+ // Real Chrome, only loopback; synthetic clipboard ports do not access OS.
+ import fs from 'node:fs';import path from 'node:path';import cp from 'node:child_process';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+-const P=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../candidate'),E=path.join(P,'evidence','batch1'),origin=process.env.PREVIEW_ORIGIN;
++const P=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),E=path.join(P,'evidence','fancy','r7-regression'),origin=process.env.PREVIEW_ORIGIN;
+ assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);fs.mkdirSync(E,{recursive:true});
+ let chrome,ws,profile,seq=0,scriptId;const pending=new Map(),events=[],checks=[],screenshots=[],performanceSamples=[],geometry=[];
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));

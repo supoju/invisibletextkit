@@ -1,0 +1,1219 @@
+{
+  "provenance": "Independently specified Python LCG integer arithmetic; hard literal outputs frozen before product JS; complex suffix explicit preservation, not codepoint transform oracle.",
+  "cases": [
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 0,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 0,
+      "expected": "Á ẑ9́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "À z̀9̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 2,
+      "expected": "Â ź9̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above"
+      ],
+      "seed": 4294967295,
+      "expected": "Â ź9̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 0,
+      "expected": "A̵ z̶9̵!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A̴ z̴9̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 2,
+      "expected": "A̶ z̵9̴!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "A̶ z̵9̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 0,
+      "expected": "Á̶ ź̶9̴́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "À̴ ẑ̵9̵́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 2,
+      "expected": "Â̵ z̴̀9̶̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "Â̵ ẑ̴9̶́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A̗ ẓ9̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A̖ z̖9̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ạ z̗9̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ạ z̗9̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Ạ́ ẓ́9̖́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "À̖ ẑ̗9̗́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Â̗ z̖̀9̣̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Â̗ ẑ̖9̣́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Ạ̵ ẓ̵9̵̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A̴̖ z̶̗9̵̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A̶̗ z̴̖9̶̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A̶̗ z̶̖9̵̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Á̶̗ ẑ̵̖9̵̣̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "Ạ̴̀ ź̵̗9̶̖̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Â̵̖ ẓ̶̀9̴̣̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 1,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ậ̵ ẓ̵̀9̴̗̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 0,
+      "expected": "Á̂ ź̂9́̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "À̀ ẑ́9́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 2,
+      "expected": "Ấ z̀̀9̂̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ ẑ̀9́̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 0,
+      "expected": "A̵̶ z̵̶9̵̴!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A̴̴ z̶̵9̵̵!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 2,
+      "expected": "A̶̵ z̴̴9̶̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "A̶̵ z̶̴9̵̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 0,
+      "expected": "Á̵̶̂ ź̶̵̀9̶̵̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "À̶̵̀ ź̴̶́9̶̴̀́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 2,
+      "expected": "Ấ̴̴ ẑ̴̴̂9̴̶̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ̶̴ ź̶̴̂9̵̵́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A̗̣ z̗̣9̗̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A̖̖ ẓ̗9̗̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ạ̗ z̖̖9̣̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ạ̗ ẓ̖9̗̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Á̗̣̂ ẓ̗́̀9̣̗̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "Ạ̗̀̀ ź̖̣́9̣̖̀́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ấ̖̖ ẑ̖̖̂9̖̣̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ậ̖́ ẓ̖́̂9̗̗́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A̵̶̗̣ ẓ̵̴̗9̶̵̣̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "Ạ̴̴̗ z̵̵̖̣9̴̵̣̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A̶̵̖̖ z̶̶̖̖9̶̵̖̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ạ̶̵̖ ẓ̵̶̖9̵̵̗̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Á̵̶̗̖̂ ẓ̶̵̗̂́9̵̵̖̣̀̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "À̶̵̗̗̀ ẓ̴̵̖̀̂9̵̵̖̗̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ậ̴̴̣́ z̶̵̖̣̀̀9̵̴̣̖́̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 2,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ̶̴̗̣ ẑ̵̵̗̗̀9̶̵̖̖́̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 0,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 1,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 2,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [],
+      "seed": 4294967295,
+      "expected": "A z9!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 0,
+      "expected": "Á̂́ ẑ́̀9̂́̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 1,
+      "expected": "À̀̂ ź́́9̀̂̀!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 2,
+      "expected": "Ấ̀ z̀̂̂9̀̀̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ̂ z̀́̂9̂̀́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 0,
+      "expected": "A̵̶̵ z̶̵̴9̶̵̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 1,
+      "expected": "A̴̴̶ z̵̵̵9̴̶̴!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 2,
+      "expected": "A̶̵̴ z̴̶̶9̴̴̶!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "A̶̵̶ z̴̵̶9̶̴̵!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 0,
+      "expected": "Á̶̵̴̂́ ẑ̵̶̵́̂9̵̴̶̀̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 1,
+      "expected": "À̵̵̵̀̂ z̵̶̴̀̂̀9̵̴̵̂́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 2,
+      "expected": "Ấ̴̶̶̀ z̵̴̶̀̀̂9̴̶̴́̀́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ̴̵̶̂ ẑ̵̵̵̀́9̵̴̴́̀̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 0,
+      "expected": "A̗̣̗ ẓ̗̖9̣̗̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A̖̖̣ z̗̗̗9̖̣̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ạ̗̖ z̖̣̣9̖̖̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ạ̗̣ z̖̗̣9̣̖̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Ạ̗̖́̂́ ẑ̗̣̗́̂9̗̖̣̀̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "À̗̗̗̀̂ z̗̣̖̀̂̀9̗̖̗̂́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ấ̖̣̣̀ z̗̖̣̀̀̂9̖̣̖́̀́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ấ̖̗̣̂ ẑ̗̗̗̀́9̗̖̖́̀̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Ạ̵̶̵̗̖ z̶̵̶̗̣̗9̴̶̵̗̖̣!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "A̴̴̶̗̗̗ z̴̶̴̗̣̖9̶̵̵̗̖̗!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "A̶̵̴̖̣̣ z̴̴̶̗̖̣9̵̴̵̖̣̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "A̶̵̶̖̗̣ z̶̴̵̗̗̗9̵̴̶̗̖̖!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 0,
+      "expected": "Ạ̶̵̴̗̣́̂́ ź̴̶̵̗̖̣̂́9̶̴̵̖̣̗́̂́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 1,
+      "expected": "À̵̵̵̖̣̖̀̂ ź̶̵̵̗̖̗̂̀9̴̵̶̗̗̗̀̀̂!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 2,
+      "expected": "Ấ̴̶̶̖̖̣̀ ź̵̴̵̖̣̖̀̂9̶̴̴̣̣̗̂́́!\n\n"
+    },
+    {
+      "input": "A z9!\n\n",
+      "intensity": 3,
+      "directions": [
+        "above",
+        "through",
+        "below"
+      ],
+      "seed": 4294967295,
+      "expected": "Ậ̴̵̶̖̗́̂ ź̵̴̶̗̖̖́́9̵̶̴̖̗̖̂́̀!\n\n"
+    }
+  ],
+  "preserved": " é é 👩🏽‍💻 🇺🇸 1️⃣ 中文 العربية नमस्ते क्‍ष ́ ‍ 𝔄 𐐀\n\n",
+  "unsupported": "é é 👩🏽‍💻 🇺🇸 1️⃣ 中文 العربية नमस्ते क्‍ष ́\n\n",
+  "examples": {
+    "input": "Hello",
+    "low": "Ḥ̴̀é̵̗l̶̖̀ĺ̶̖ô̵̗",
+    "high": "H̵̵̵̖̣̖̀̀̂é̶̵̵̗̖̗̂̀l̴̵̶̗̗̗̀̀̂ḷ̵̵̴̗̖̀̀̀ò̵̵̶̗̖̣̀̂"
+  },
+  "shuffle": {
+    "input": "A",
+    "seed": 1,
+    "nextSeed": 1015568748,
+    "before": "Ạ̴̀",
+    "after": "À̶̗"
+  }
+}

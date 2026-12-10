@@ -1,0 +1,120 @@
+{
+  "reason": "Public raw captures remain locally readable for reviewer; full page prose/unrelated snippets not redistributed",
+  "files": [
+    {
+      "path": "browser/cleaner-copy-denied.json",
+      "bytes": 2182,
+      "sha256": "cc11457a39829a3990f8a53e96e7a4ebc9e320742d4f8496a458913e3e0450ae"
+    },
+    {
+      "path": "browser/free-checker-browserling.json",
+      "bytes": 689,
+      "sha256": "3f44c6514ec9905f7f874b76d481254eae55d9b761a61b3b58005433e10ad768"
+    },
+    {
+      "path": "browser/hypestat-browserling.json",
+      "bytes": 821,
+      "sha256": "f34e762aae7f3c815495a7d3d77146e5cd2994015b1b1b93b5d68fd0db96926d"
+    },
+    {
+      "path": "browser/semrush-limit.json",
+      "bytes": 364,
+      "sha256": "41e7984baaff83faf7d5bc4d7fabf966ddb60aea912669f877d6d9909ce0f309"
+    },
+    {
+      "path": "browser/similarweb-limit.json",
+      "bytes": 679,
+      "sha256": "4968cdf3c482879084bf7da846a6d8a188bd678a2aa101fc04f6a549fb10e98b"
+    },
+    {
+      "path": "browser/traffic-search-browserling.json",
+      "bytes": 5385,
+      "sha256": "9f3750ea8abe91ca687d6c9d801e01b18f6f801461a57a08d725bc60a1084aed"
+    },
+    {
+      "path": "browser/traffic-search-quoted-0.json",
+      "bytes": 5988,
+      "sha256": "6cacb3721d6433a520ecd0adbe3028a9245ad4ba0a1b0b68855cb08c3798a9f1"
+    },
+    {
+      "path": "browser/traffic-search-quoted-1.json",
+      "bytes": 5822,
+      "sha256": "93a190c63a7216ae8299d81615ace5fb8c24724538f8f7e588cafe10e9b0f07c"
+    },
+    {
+      "path": "browser/traffic-search-targeted-0.json",
+      "bytes": 6034,
+      "sha256": "60f5a919085da391e34edc52dc9df766dac3d974e7d967adedfa6b30cbb5a530"
+    },
+    {
+      "path": "browser/traffic-search-targeted-1.json",
+      "bytes": 7067,
+      "sha256": "31b551ee29ce5a2009573cb4504e866bf9fc8e66ce7fe8a217ec6541c9d0ba82"
+    },
+    {
+      "path": "browser/tranco-browserling.json",
+      "bytes": 515,
+      "sha256": "df2e388a5a8a5b9186ae81e48e8dbfa70ce46290acb245ec82e348b139925ff4"
+    },
+    {
+      "path": "browser/tranco-textcleaner.json",
+      "bytes": 410,
+      "sha256": "9516bf32117b5846cac48c814c85d8a26f85f2560d7112106a30b4e3a0d175f2"
+    },
+    {
+      "path": "free-traffic-capture.json",
+      "bytes": 12607,
+      "sha256": "8e7893038805d9c5de11d96f5ba2e5a02373051330f837ff356b1acd2b02d37f"
+    },
+    {
+      "path": "sources/browserling.txt",
+      "bytes": 160,
+      "sha256": "0527898f284ea2ce42eb80294166b42e58f6177bc77b1c7c6c3fc65a82bc6bba"
+    },
+    {
+      "path": "sources/editpad-exploding.txt",
+      "bytes": 2714,
+      "sha256": "1abc69baf40063c0b268440bf31f527a78e624547c0f8af2349bb1afcc104bad"
+    },
+    {
+      "path": "sources/editpad-redirect.txt",
+      "bytes": 4740,
+      "sha256": "9aeb18d7967a368f1cbf3f0d27a54dafe77d8c2087c1a1470195e89b18009bec"
+    },
+    {
+      "path": "sources/exploding-browserling.com.txt",
+      "bytes": 2721,
+      "sha256": "f81fb5c47721a5c74291c03e02b7df9e13a5c9642d00c1d26baf57c5e1548225"
+    },
+    {
+      "path": "sources/exploding-i2text.com.txt",
+      "bytes": 2716,
+      "sha256": "1c59246b78b097747a85433879932ba496ab482fff9a39eb22c0f01570a6efe5"
+    },
+    {
+      "path": "sources/exploding-ilovenote.net.txt",
+      "bytes": 2719,
+      "sha256": "b76e15725a99eaa9896503e8f37ef076cea4858c967b9f335c42703ad436a8d9"
+    },
+    {
+      "path": "sources/exploding-textcleaner.net.txt",
+      "bytes": 2721,
+      "sha256": "2e1c01cf5d254f95332e1e1ced4867ee5e487bd84874de6ce9a8ee035210c05a"
+    },
+    {
+      "path": "sources/i2text.txt",
+      "bytes": 160,
+      "sha256": "0527898f284ea2ce42eb80294166b42e58f6177bc77b1c7c6c3fc65a82bc6bba"
+    },
+    {
+      "path": "sources/textcleaner.txt",
+      "bytes": 160,
+      "sha256": "0527898f284ea2ce42eb80294166b42e58f6177bc77b1c7c6c3fc65a82bc6bba"
+    },
+    {
+      "path": "traffic-capture.json",
+      "bytes": 3125,
+      "sha256": "05b5bb72e39e228cb40b71937b078ef757451fffc0e2222a49bd871a62ad0062"
+    }
+  ]
+}

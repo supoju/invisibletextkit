@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "enum": [
+        "edit",
+        "generate_copy",
+        "clean",
+        "copy",
+        "select",
+        "undo",
+        "reset",
+        "modern_resolve",
+        "modern_reject",
+        "modern_throw",
+        "legacy_result",
+        "legacy_throw",
+        "hang",
+        "success_timer",
+        "unload",
+        "pageshow_persisted"
+      ]
+    },
+    "trusted": {
+      "type": "boolean"
+    },
+    "modern": {
+      "type": "boolean"
+    },
+    "payload": {
+      "type": "string"
+    },
+    "exact": {
+      "type": "boolean"
+    },
+    "value": {},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "generation_revision",
+        "result_id"
+      ],
+      "properties": {
+        "operation_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "generation_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "result_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "modern_resolve",
+              "modern_reject",
+              "modern_throw",
+              "legacy_result",
+              "legacy_throw",
+              "hang",
+              "success_timer"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "identity"
+        ]
+      }
+    }
+  ],
+  "$comment": "batch1-v2.1; bytes and logical lines checked independently at admission; count max10000 remains syntax"
+}

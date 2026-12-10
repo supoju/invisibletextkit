@@ -1,0 +1,36 @@
+{
+  "historical": {
+    "status": "PASS",
+    "files": 3972,
+    "changed": []
+  },
+  "clean_isolation": "FULL_COLD_ISOLATION_PASS",
+  "assets_equal": 36,
+  "cleanup": {
+    "chrome": {
+      "chromePid": 2407084,
+      "chromeExited": true,
+      "profileRemoved": true,
+      "userVNCUntouched": true
+    },
+    "workerd": {
+      "pid": 2407028,
+      "exited": true,
+      "origin": "http://127.0.0.1:41857",
+      "runtimeStateRemoved": true
+    },
+    "session": {
+      "purpose": "V4 local synthetic UX QA, never OS clipboard",
+      "profile": "/home/projects/invisible-character-planning/optimization-v4/.v4-chrome-mpCbUA",
+      "cdpHost": "127.0.0.1",
+      "cdpPort": 40583,
+      "pid": 2407084,
+      "startedAt": "2026-12-04T13:28:45.041Z",
+      "sharedVNC": false
+    },
+    "candidate_process_remnants": [],
+    "candidate_cdp_port_closed": 40583,
+    "mem_available_kib": 3834284
+  },
+  "no_remote_mutation": true
+}

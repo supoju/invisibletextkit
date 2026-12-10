@@ -1,0 +1,12 @@
+{
+  "retrieved_at": "2026-12-04T22:25:21.211505+00:00",
+  "result": {
+    "raw": "A\r\nB\rC\n",
+    "textarea": "A\nB\nC\n",
+    "pre": "A\r\nB\rC\n",
+    "selection": "A\r\nB\rC",
+    "exact": false
+  },
+  "scope": "DOM Range synthetic only, no native OS copy proof",
+  "recovery": "first script failed syntax before any DOM mutation; corrected JSON escaping"
+}

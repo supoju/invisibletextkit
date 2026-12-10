@@ -1,0 +1,16 @@
+{
+  "version":"batch1-v1",
+  "scope":"NORMATIVE_IDENTITY_NEGATIVE_TRACES",
+  "traces":[
+    {"id":"COPY-WRONG-REVISION","steps":[
+      {"event":{"type":"generate_copy","payload":"A","trusted":true},"expected":{"status":"pending","locked":true,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}},
+      {"event":{"type":"modern_reject","identity":{"operation_id":1,"generation_revision":2,"result_id":"snapshot-1"}},"expected":{"status":"pending","locked":true,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}},
+      {"event":{"type":"modern_resolve","identity":{"operation_id":1,"generation_revision":1,"result_id":"snapshot-1"}},"expected":{"status":"success","locked":false,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}}
+    ]},
+    {"id":"COPY-WRONG-RESULT-ID","steps":[
+      {"event":{"type":"generate_copy","payload":"A","trusted":true},"expected":{"status":"pending","locked":true,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}},
+      {"event":{"type":"modern_resolve","identity":{"operation_id":1,"generation_revision":1,"result_id":"wrong"}},"expected":{"status":"pending","locked":true,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}},
+      {"event":{"type":"modern_reject","identity":{"operation_id":1,"generation_revision":1,"result_id":"wrong"}},"expected":{"status":"pending","locked":true,"modern_calls":1,"legacy_calls":0,"operation_id":1,"alive":true}}
+    ]}
+  ]
+}

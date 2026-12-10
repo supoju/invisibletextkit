@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 9,
+  "maxItems": 9,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "codepoint": {
+        "type": "string",
+        "pattern": "^[0-9A-F]{4}$"
+      },
+      "character": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "generalCategory": {
+        "const": "Mn"
+      },
+      "canonicalCombiningClass": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "bidiClass": {
+        "const": "NSM"
+      },
+      "direction": {
+        "enum": [
+          "above",
+          "through",
+          "below"
+        ]
+      },
+      "directionAuthority": {
+        "const": "project-design-not-Unicode-property"
+      },
+      "sourceVersion": {
+        "const": "17.0.0"
+      },
+      "sourceFile": {
+        "const": "sources/UnicodeData.txt"
+      },
+      "sourceUrl": {
+        "const": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt"
+      },
+      "sourceSha256": {
+        "const": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c"
+      },
+      "license": {
+        "const": "Unicode-3.0"
+      },
+      "notice": {
+        "const": "sources/LICENSE.txt"
+      }
+    },
+    "required": [
+      "codepoint",
+      "character",
+      "name",
+      "generalCategory",
+      "canonicalCombiningClass",
+      "bidiClass",
+      "direction",
+      "directionAuthority",
+      "sourceVersion",
+      "sourceFile",
+      "sourceUrl",
+      "sourceSha256",
+      "license",
+      "notice"
+    ]
+  }
+}

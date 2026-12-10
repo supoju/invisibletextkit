@@ -1,0 +1,14 @@
+import {createTextSession} from './candidate/app/src/text-session.mjs';
+import assert from 'node:assert/strict';
+let renders=0;const ports={render(){renders++},schedule(){return 1},cancel(){},modernWrite(){},legacyWrite(){},select(){return true}};
+const s=createTextSession('cleaner',ports),text='x\n'.repeat(99)+'x';
+for(let n=0;n<199;n++)s.dispatch({type:'edit_input',value:text});
+assert.equal(renders,1,'identical queued native input values must not render 199 times once dirty');
+assert.equal(s.state().input,text);assert.equal(s.state().input_revision,1);
+s.dispatch({type:'reset',trusted:true});s.dispatch({type:'edit_input',value:text});
+assert.equal(s.state().input,text,'reset then same input must still be admitted');
+s.dispatch({type:'compute',trusted:true});const rev=s.state().input_revision;
+s.dispatch({type:'edit_input',value:text});assert.equal(s.state().copy.status,'dirty','same-valued edit after result must invalidate as before');assert.equal(s.state().input_revision,rev+1);
+s.dispatch({type:'reject_input'});s.dispatch({type:'edit_input',value:text});assert.equal(s.state().copy.status,'dirty','same-valued edit must recover invalid state');
+s.destroy();assert.equal(s.dispatch({type:'edit_input',value:'not accepted'}),false);
+console.log('PASS duplicate dirty edits coalesced; reset/recompute/invalid recovery/destroy semantics retained');

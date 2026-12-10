@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "expectation_source": "Literal Owner-approved V4 journey, independently specified; not generated from reducer",
+  "steps": [
+    {"event": {"type": "edit", "quantity_raw": "77"}, "expected": {"raw": "77", "quantity_state": "dirty", "quantity": 1, "revision": 1, "snapshot_revision": 0, "operation_id": 0, "copy_state": "idle", "locked": false, "write_count": 0}},
+    {"event": {"type": "generate_copy"}, "expected": {"raw": "77", "quantity_state": "valid", "quantity": 77, "revision": 2, "snapshot_revision": 2, "operation_id": 1, "copy_state": "pending", "locked": true, "write_count": 1}},
+    {"event": {"type": "generate_copy"}, "expected": {"raw": "77", "quantity_state": "valid", "quantity": 77, "revision": 2, "snapshot_revision": 2, "operation_id": 1, "copy_state": "pending", "locked": true, "write_count": 1}},
+    {"event": {"type": "modern_resolve", "identity": {"operation_id": 1, "generation_revision": 2, "result_id": "g:2"}}, "expected": {"raw": "77", "quantity_state": "valid", "quantity": 77, "revision": 2, "snapshot_revision": 2, "operation_id": 1, "copy_state": "success", "locked": false, "write_count": 1}},
+    {"event": {"type": "success_timer", "identity": {"operation_id": 1, "generation_revision": 2, "result_id": "g:2"}, "timer_id": "success:1:2"}, "expected": {"raw": "77", "quantity_state": "valid", "quantity": 77, "revision": 2, "snapshot_revision": 2, "operation_id": 1, "copy_state": "success", "locked": false, "write_count": 1}},
+    {"event": {"type": "edit", "quantity_raw": "5"}, "expected": {"raw": "5", "quantity_state": "dirty", "quantity": 77, "revision": 3, "snapshot_revision": 2, "operation_id": 1, "copy_state": "idle", "locked": false, "write_count": 1}},
+    {"event": {"type": "modern_reject", "identity": {"operation_id": 1, "generation_revision": 2, "result_id": "g:2"}}, "expected": {"raw": "5", "quantity_state": "dirty", "quantity": 77, "revision": 3, "snapshot_revision": 2, "operation_id": 1, "copy_state": "idle", "locked": false, "write_count": 1}}
+  ]
+}

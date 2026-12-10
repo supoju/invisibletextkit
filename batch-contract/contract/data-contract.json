@@ -1,0 +1,137 @@
+{
+  "version": "batch1-v1",
+  "scope": "CONTRACT_ONLY",
+  "product_qa": "NOT_RUN",
+  "adapter_exports": [
+    "repeat",
+    "clean",
+    "describeDiff"
+  ],
+  "request_schema": "schemas/input.schema.json",
+  "result_schema": "schemas/result.schema.json",
+  "diff_schema": "schemas/diff.schema.json",
+  "ingestion": {
+    "engine": "Exact well-formed JS string; no implicit trim or Unicode normalization",
+    "browser": "textarea.value capture is authoritative original for UI, not raw clipboard/file bytes; browser normalizes pasted line endings",
+    "invalid_surrogates": "reject before UTF8 replacement encoding",
+    "text_sink": "textContent/native textarea; never innerHTML"
+  },
+  "repeater": {
+    "count_regex": "^[1-9][0-9]{0,4}$",
+    "count_min": 1,
+    "count_max": 10000,
+    "input_utf16_max": 10000,
+    "separator_utf16_max": 100,
+    "input_utf8_max": 40000,
+    "separator_utf8_max": 400,
+    "output_utf16_max": 100000,
+    "output_utf8_max": 200000,
+    "join": "n inputs, n-1 literal separators; no appended delimiter",
+    "allocation": "safe integer checks and complete UTF16+UTF8 formula before string allocation; no clamping/truncation",
+    "error_priority": [
+      "INVALID_REQUEST",
+      "INVALID_UNICODE(input then separator)",
+      "EMPTY_INPUT",
+      "INVALID_COUNT",
+      "INPUT_LIMIT",
+      "SEPARATOR_LIMIT",
+      "OUTPUT_LIMIT"
+    ]
+  },
+  "cleaner": {
+    "options": [
+      "normalize_line_breaks",
+      "ascii_line_edge_trim",
+      "collapse_ascii_space",
+      "remove_blank_lines"
+    ],
+    "defaults": {
+      "normalize_line_breaks": false,
+      "ascii_line_edge_trim": false,
+      "collapse_ascii_space": false,
+      "remove_blank_lines": false
+    },
+    "input_utf16_max": 100000,
+    "input_utf8_max": 200000,
+    "output_utf16_max": 100000,
+    "output_utf8_max": 200000,
+    "order": [
+      "normalize_line_breaks",
+      "ascii_line_edge_trim",
+      "collapse_ascii_space",
+      "remove_blank_lines"
+    ],
+    "line_record": "scan CRLF as one delimiter, otherwise CR/LF; each record=(content,following delimiter); no virtual final empty record; empty input -> []",
+    "trim": "U+0020/U+0009 only at each line edge",
+    "collapse": "runs of >=2 U+0020 to one; internal tabs untouched",
+    "blank": "content entirely U+0020/U+0009 or empty; deleting record deletes its following delimiter only",
+    "newline": "CRLF/CR -> LF only when selected; otherwise original delimiters retained",
+    "original": "request immutable; keep original/result separate in page memory",
+    "undo": "one previous clean snapshot incl options within the same input_revision only; input edit invalidates cross-input undo, even if bytes later match; no same-input prior result -> clear result but keep current input; options edit may retain same-input history but dirty disables undo",
+    "reset": "clear original/result/undo; all options false; no copy",
+    "error_priority": [
+      "INVALID_REQUEST",
+      "INVALID_UNICODE",
+      "INPUT_LIMIT"
+    ]
+  },
+  "diff": {
+    "algorithm": "longest shared scalar prefix then longest nonoverlapping scalar suffix; single contiguous replacement, not minimum edit/LCS",
+    "input_output_scanned_utf16_max": 200000,
+    "inline_each_text_utf16_max": 4000,
+    "inline_max_line_utf16": 2000,
+    "inline_removed_utf16_max": 2000,
+    "inline_inserted_utf16_max": 2000,
+    "context_utf16_max": 512,
+    "segments_max": 4,
+    "diff_content_nodes_max": 8,
+    "summary": "when any inline limit exceeded, segments=[]; keep exact complete before/after text in bounded native controls",
+    "none": "unchanged: prefix_units=input units,suffix/removed/inserted=0,segments=[]",
+    "render": "scalar-safe textContent, no per-character nodes, no markup interpretation; viewport contained"
+  },
+  "copy": {
+    "source": "immutable snapshot.text, never textarea.value",
+    "trigger_repeater": "trusted submit synchronously computes then copies before handler returns; no await before write",
+    "trigger_cleaner": "Clean text computes without copy; trusted Copy result only current nonempty snapshot",
+    "pending_lock": [
+      "input",
+      "count",
+      "separator",
+      "options",
+      "generate",
+      "copy",
+      "select",
+      "undo",
+      "reset"
+    ],
+    "identity": [
+      "operation_id",
+      "generation_revision",
+      "result_id"
+    ],
+    "success": "modern resolve OR legacy===true only",
+    "fallback": "same current identity, global lock; verify exact selected payload before execCommand; no truthy success",
+    "legacy_selection": "raw text node in pre white-space:pre, separate visible tail marker outside Range, endOffset=raw.length; selection.toString must equal captured payload; marker must not enter payload",
+    "failure": "open manual selection; selected is not copied; failed selection has its own guidance",
+    "hang_ms": 10000,
+    "timeout_unlock": false,
+    "input_writes": false,
+    "clipboard_read": false,
+    "success_timer": "preserve success; only clear timer; edit/new attempt cancels old identity",
+    "bfcache": "pagehide destroy; persisted pageshow reloads new document; cannot cancel already submitted OS write"
+  },
+  "permissions": {
+    "local_contract_write": true,
+    "product_source_write": false,
+    "deploy": false,
+    "dns": false,
+    "index_change": false,
+    "analytics": false,
+    "ads": false,
+    "accounts": false,
+    "payments": false,
+    "real_user_data": false,
+    "external_publish": false
+  },
+  "budget_provenance": "Chosen engineering limits, not observed market/competitor optimum; performance calibration required in implementation before QA acceptance"
+}

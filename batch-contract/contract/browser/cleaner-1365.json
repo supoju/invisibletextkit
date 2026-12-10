@@ -1,0 +1,31 @@
+{
+  "retrieved_at": "2026-12-04T22:17:22.731381+00:00",
+  "first": {
+    "url": "https://textcleaner.net/",
+    "title": "\ud83d\udc34 Text Cleaner: Text Cleaner, Text Formatter Online",
+    "input": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+    "buttonY": 888.1875,
+    "links": [
+      {
+        "text": "Insatgram Line Break",
+        "url": "https://iglinebreak.com/"
+      },
+      {
+        "text": "Remove line breaks",
+        "url": "https://textcleaner.net/remove-line-breaks/"
+      },
+      {
+        "text": "Add line breaks",
+        "url": "https://textcleaner.net/add-line-breaks/"
+      }
+    ],
+    "width": 1365,
+    "scrollWidth": 1641
+  },
+  "fixture": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "identity": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "cleaned": "e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB",
+  "undo": "  e\u0301 \ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb \u4e2d\u6587  \n A\tB \n\n",
+  "os_clipboard": "NOT_TOUCHED",
+  "method": "native setter, real pointer Clean, DOM undo; emulated viewport not physical phone"
+}

@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "expected_values_source": "Explicit owner-approved contract; no SUT evaluation",
+  "generate_scenarios_changed": [
+    "C-pending-blocks-generator-not-inspector",
+    "C-edit-invalidates-old-snapshot",
+    "C-invalid-retains-stale-result",
+    "C-generate-never-copies"
+  ],
+  "success_timer_preserves_success": true,
+  "historical_literal_policy": "reference/v3-schemas.json and reference/v3-qa-fixtures.json only",
+  "new_journey_tests": "app/tests/v4.test.mjs"
+}

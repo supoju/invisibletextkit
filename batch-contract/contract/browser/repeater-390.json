@@ -1,0 +1,32 @@
+{
+  "retrieved_at": "2026-12-04T22:18:27.041012+00:00",
+  "first": {
+    "url": "https://www.browserling.com/tools/text-repeat",
+    "width": 390,
+    "scrollWidth": 375,
+    "actionY": 1102.140625,
+    "links": []
+  },
+  "overlay_dismissed": false,
+  "pointer": {
+    "x": 102.7578125,
+    "y": 421.640625,
+    "topElement": "text-repeat-submit"
+  },
+  "fixture": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+  "count": "3",
+  "output": "\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb|",
+  "copy_failure_probe": {
+    "writes": [],
+    "copyLabel": "Copy to clipboard",
+    "toolText": "\n    \n  ",
+    "undo": [
+      {
+        "id": "",
+        "text": "(undo)",
+        "cls": ""
+      }
+    ]
+  },
+  "os_clipboard": "NOT_TOUCHED"
+}
