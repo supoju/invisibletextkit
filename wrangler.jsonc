@@ -8,5 +8,6 @@
   "assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":true,"html_handling":"none","not_found_handling":"none"},
   "observability":{"enabled":false,"logs":{"enabled":false,"invocation_logs":false}},
   "logpush":false,
+  "d1_databases":[{"binding":"DB","database_name":"invisibletextkit-events-preview","migrations_dir":"migrations"}],
   "build":{"command":"PYTHONDONTWRITEBYTECODE=1 python3 build.py preview"}
 }

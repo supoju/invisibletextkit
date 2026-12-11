@@ -29,7 +29,14 @@
     }
   },
   "logpush": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "invisibletextkit-events-production",
+      "migrations_dir": "migrations"
+    }
+  ],
   "build": {
-    "command": "PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
+    "command": "NEXT_PUBLIC_BUILD_ENV=production PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
   }
 }
