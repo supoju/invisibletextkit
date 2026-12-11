@@ -3,13 +3,13 @@ from pathlib import Path
 import sys,runpy,json,hashlib,html,shutil,subprocess,re
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def pt_content_date():
+def content_date(path,pattern):
  # A shallow boundary can make an unchanged file look newly added. Omit the
  # date if provenance is unavailable rather than substituting the build day.
  try:
   git=lambda *args:subprocess.check_output(['git','-C',str(P),*args],text=True,stderr=subprocess.DEVNULL).strip()
   if git('rev-parse','--is-shallow-repository')=='false':
-   date=git('log','-1','--format=%as','-G','"(heading|returnLinks)"','--','pt-br-release-overlay.json')
+   date=git('log','-1','--format=%as','-G',pattern,'--',path)
    if re.fullmatch(r'\d{4}-\d{2}-\d{2}',date):return date
  except (OSError,subprocess.CalledProcessError):
   pass
@@ -30,7 +30,7 @@ def apply_pt_release(dist):
  assert home_file.is_file() and all(f.is_file() for f in entries)
  entry='<p><a href="'+esc(canonical)+'" lang="pt-BR" hreflang="pt-BR">'+esc(copy['name'])+' — caractere invisível</a></p>'
  links='<p>'+ ' · '.join('<a href="'+esc(path)+'" hreflang="en">'+esc(label)+'</a>' for path,label in overlay['returnLinks'])+'</p>'
- date=pt_content_date()
+ date=content_date('pt-br-release-overlay.json','"(heading|returnLinks)"')
  if date:links+='<p>Atualizado em <time datetime="'+date+'">'+date+'</time>.</p>'
  # Rewrite only the home path in HTML URLs; localized support routes, tools
  # and the inherited physical asset path remain unchanged.
@@ -45,6 +45,38 @@ def apply_pt_release(dist):
    assert page.count('</footer>')==1, f
    page=page.replace('</footer>',(links if f==home_file else entry)+'</footer>',1)
   if page!=original:f.write_text(page,encoding='utf-8')
+
+def apply_cleaner_release(dist):
+ path='text-cleaner-release-overlay.json'
+ copy=json.loads((P/path).read_text(encoding='utf-8'))
+ target=dist/'text-cleaner.html'
+ page=target.read_text(encoding='utf-8')
+ esc=lambda value:html.escape(value,quote=True)
+ def replace(pattern,value):
+  nonlocal page
+  page,n=re.subn(pattern,lambda match:value,page)
+  assert n==1,pattern
+ for tag,key in [('<title>','title'),('<p class="intro">','intro')]:
+  end='</title>' if key=='title' else '</p>'
+  replace(re.escape(tag)+r'[^<]*'+end,tag+esc(copy[key])+end)
+ for attr,key in [('name="description"','description'),('property="og:title"','title'),('property="og:description"','description')]:
+  start='<meta '+attr+' content="'
+  replace(re.escape(start)+r'[^"]*">',start+esc(copy[key])+'">')
+ # Show characters explicitly so HTML whitespace and invisible glyphs cannot
+ # make distinct input and output strings look identical by accident.
+ tokens=str.maketrans({' ':r'\u0020','\t':r'\t','\n':r'\n','\u00a0':r'\u00A0','\u200b':r'\u200B'})
+ examples='<h2>What the cleaner removes and keeps</h2><p>The examples use escapes to show otherwise hard-to-see characters: <code>\\u0020</code> is an ordinary space, <code>\\t</code> is a tab (U+0009), <code>\\n</code> is a line break (LF, U+000A), <code>\\u00A0</code> is a non-breaking space, and <code>\\u200B</code> is a zero-width space. For the same results, use the actual characters, not the backslash labels, and enable only the listed options.</p>'
+ for row in copy['examples']:
+  examples+='<h3>'+esc(row['heading'])+'</h3><p>Options: '+esc(row['operation'])+'</p>'
+  for key in ['input','output']:
+   examples+='<p>'+key.title()+': <code>'+esc(row[key].translate(tokens))+'</code></p>'
+  examples+='<p>'+esc(row['explanation'])+'</p>'
+ faq='<h2>Questions about cleaning text</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in copy['faq'])
+ faq+='<p><a href="/#inspect">Check pasted text for invisible characters on the homepage</a>. The check runs in your browser.</p>'
+ date=content_date(path,'.')
+ if date:faq+='<p>Updated <time datetime="'+date+'">'+date+'</time>.</p>'
+ replace(r'(?s)<h2>Example</h2>.*?<h2>Questions about cleaning text</h2>.*?(?=<h2>Related tools</h2>)',examples+faq)
+ target.write_text(page,encoding='utf-8')
 
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
@@ -85,6 +117,7 @@ def build():
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
  apply_pt_release(D)
+ apply_cleaner_release(D)
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
  assert len(assets)==66
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
