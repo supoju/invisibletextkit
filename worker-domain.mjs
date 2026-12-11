@@ -1,11 +1,45 @@
 // Authorized domain adapter. Underlying accepted tool implementation is unchanged.
 import accepted from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
+import settings from './site-settings.json' with {type:'json'};
 const publicPaths=new Set(routes.map(r=>r.path));
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const eventsPath='/api/_site/events';
+// Match the shared loader's checks; settings never supply arbitrary CSP sources.
+const {ga4,plausible}=settings.analyticsTags||{};
+const ga4Enabled=typeof ga4==='string'&&/^G-[A-Z0-9]{4,20}$/.test(ga4);
+const plausibleScript='https://plausible.shipsolo.io/js/script.js';
+const plausibleEnabled=plausible?.src===plausibleScript&&plausible.domain===DOMAIN;
+const ga4Collect=ga4Enabled?[
+ 'https://www.google-analytics.com/g/collect',
+ 'https://region1.google-analytics.com/g/collect'
+]:[];
+const formalCspSources={
+ 'script-src':[
+  ...(ga4Enabled?['https://www.googletagmanager.com/gtag/js','https://www.googletagmanager.com/gtag/destination']:[]),
+  ...(plausibleEnabled?[plausibleScript]:[])
+ ],
+ 'img-src':ga4Collect,
+ 'connect-src':[
+  'https://'+DOMAIN+eventsPath,
+  ...ga4Collect,
+  ...(plausibleEnabled?['https://plausible.shipsolo.io/api/event']:[])
+ ]
+};
+function formalPageCsp(csp){
+ const directives=new Map(csp.split(';').map(d=>d.trim()).filter(Boolean).map(d=>{
+  const [name,...sources]=d.split(/\s+/);
+  return [name,sources];
+ }));
+ for(const [name,extra] of Object.entries(formalCspSources)){
+  if(!extra.length)continue;
+  const baseline=directives.get(name)||directives.get('default-src')||[];
+  directives.set(name,[...new Set([...baseline.filter(source=>source!=="'none'"),...extra])]);
+ }
+ return [...directives].map(([name,sources])=>[name,...sources].join(' ')).join('; ');
+}
 const maxEventBytes=2048;
 const eventSchemas=new Map([
  ['page_view',{entrance:v=>v===true,referrer:v=>typeof v==='string'&&v.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(v),utm_source:v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(v)}],
@@ -117,11 +151,18 @@ export default {async fetch(request,env,ctx){
  const response=await accepted.fetch(new Request(internal,{method:request.method}),env,ctx);
  const headers=new Headers(response.headers);
  const indexable=response.status===200&&publicPaths.has(url.pathname);
+ const htmlResponse=headers.get('Content-Type')?.includes('text/html');
  if(indexable)headers.set('X-Robots-Tag','index, follow');
+ // The loader already checks its build flag and the canonical browser origin.
+ // Keep vendor permissions on canonical production page responses only.
+ if(indexable&&htmlResponse&&env.SITE_EVENTS_PREVIEW!=='1'){
+  const csp=headers.get('Content-Security-Policy');
+  if(csp)headers.set('Content-Security-Policy',formalPageCsp(csp));
+ }
  headers.set('Cache-Control','no-store, no-transform');
  const location=headers.get('Location');if(location?.startsWith('https://'+DEV))headers.set('Location',location.replace('https://'+DEV,'https://'+DOMAIN));
  // Formal origin replacement is isolated to HTML. No stale content validators survive transformed bytes.
- if(headers.get('Content-Type')?.includes('text/html')&&request.method!=='HEAD'){
+ if(htmlResponse&&request.method!=='HEAD'){
   let html=(await response.text()).replaceAll('https://'+DEV,'https://'+DOMAIN);
   if(indexable)html=html.replace('<meta name="robots" content="noindex, nofollow">','<meta name="robots" content="index, follow">');
   for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
