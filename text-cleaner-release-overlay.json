@@ -1,0 +1,37 @@
+{
+  "title": "Text Cleaner — Trim Spaces and Remove Blank Lines",
+  "description": "Trim ordinary spaces, merge repeated spaces, and remove blank lines. See why zero-width and non-breaking spaces can stay in the result.",
+  "intro": "Use Text Cleaner to tidy ordinary spaces and remove blank lines. An ordinary space (U+0020) is a character; a blank line is a line with nothing on it or only ordinary spaces or tabs. A line can look empty and still contain a character the cleaner keeps, such as a zero-width space (U+200B).",
+  "examples": [
+    {
+      "heading": "Ordinary spaces and tabs",
+      "operation": "Trim spaces and tabs at line edges + Merge repeated spaces",
+      "options": ["ascii_line_edge_trim", "collapse_ascii_space"],
+      "input": "  A  B\tC \t",
+      "output": "A B\tC",
+      "explanation": "The leading and trailing spaces and the trailing tab are removed. The two spaces between A and B become one U+0020 space. The U+0009 tab between B and C stays."
+    },
+    {
+      "heading": "Empty and whitespace-only lines",
+      "operation": "Remove blank lines",
+      "options": ["remove_blank_lines"],
+      "input": "A\n\n \t\nB\n",
+      "output": "A\nB\n",
+      "explanation": "The empty line and the line containing only U+0020 and U+0009 are removed. The U+000A line break after B stays."
+    },
+    {
+      "heading": "Lines that only look blank",
+      "operation": "All four cleaning options",
+      "options": ["ascii_line_edge_trim", "collapse_ascii_space", "remove_blank_lines", "normalize_line_breaks"],
+      "input": "A\n\u00a0\n\u200b\nB",
+      "output": "A\n\u00a0\n\u200b\nB",
+      "explanation": "The U+00A0 non-breaking space and U+200B zero-width space both stay. Neither line counts as blank, and the LF line breaks are already consistent, so the result is unchanged."
+    }
+  ],
+  "faq": [
+    ["What is the difference between an ordinary space and a blank line?", "An ordinary space (U+0020) is a single character. Remove blank lines drops a whole line if it is empty or contains only ordinary spaces (U+0020) or tabs (U+0009). It does not remove spaces between words on a nonblank line."],
+    ["Does Text Cleaner remove invisible characters?", "Not generally. For example, it keeps zero-width spaces (U+200B) and non-breaking spaces (U+00A0), even on lines that appear empty. The options target ordinary spaces, tabs at line edges or on blank lines, and CR, CRLF, or LF line breaks as described beside each option."],
+    ["What happens if I leave every option off?", "The result matches the text in your input field."],
+    ["Can I check the result before copying?", "Yes. Clean text shows the result without copying. Compare it with your original, then use Copy result. To see the code points in the result, use the paste check linked below."]
+  ]
+}
