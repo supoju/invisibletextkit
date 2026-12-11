@@ -24,7 +24,14 @@ def build(mode='preview',origin=ORIGIN):
     if origin!=ORIGIN:raise ValueError('REJECT_ORIGIN')
     config=json.loads((P/'wrangler.jsonc').read_text())
     expected={'name':'invisible-character-dev-preview','main':'worker.mjs','compatibility_date':'2026-12-04','workers_dev':True,'preview_urls':False,'routes':[],'assets':{'directory':'./dist','binding':'ASSETS','run_worker_first':True,'html_handling':'none','not_found_handling':'none'},'observability':{'enabled':False,'logs':{'enabled':False,'invocation_logs':False}},'logpush':False,'build':{'command':'PYTHONDONTWRITEBYTECODE=1 python3 build.py preview'}}
-    if json.dumps(config,sort_keys=True)!=json.dumps(expected,sort_keys=True):raise ValueError('REJECT_CONFIG')
+    # The preview release command fills database_id before building. Keep the
+    # historical settings check and admit only the repository's preview binding.
+    databases=config.pop('d1_databases',[])
+    if len(databases)!=1 or not isinstance(databases[0],dict):raise ValueError('REJECT_CONFIG')
+    database=databases[0]
+    database_id=database.pop('database_id',None)
+    if database_id is not None and (not isinstance(database_id,str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',database_id,re.I)):raise ValueError('REJECT_CONFIG')
+    if database!={'binding':'DB','database_name':'invisibletextkit-events-preview','migrations_dir':'migrations'} or config!=expected:raise ValueError('REJECT_CONFIG')
     data=load_content();routes=json.loads((P/'routes.json').read_text())
     implementation=json.loads((P/'content/implementation-lock.json').read_text())
     expected_sources={'app/src/core.mjs','app/src/controller.mjs','app/src/ui.mjs','app/style.css','contracts/schemas.json','contracts/qa-fixtures.json','contracts/v4-contract.json','contracts/v4-journeys.json'}
