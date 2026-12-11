@@ -30,6 +30,6 @@
   },
   "logpush": false,
   "build": {
-    "command": "PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
+    "command": "node tools/build.mjs production"
   }
 }
