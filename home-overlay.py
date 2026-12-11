@@ -43,7 +43,9 @@ def apply(dist):
                         'Paste into this field yourself and compare the U+3164 count with the quantity you copied. The check runs in your browser without reading the clipboard on its own or sending your text anywhere.')
     definition = section(page, 'definition')
     how = section(page, 'how-it-works')
-    page = replace_once(page, definition + how,
+    # Move the checking guidance before the definition without assuming adjacency.
+    page = replace_once(page, how, '')
+    page = replace_once(page, definition,
                         '<section id="how-it-works"><h2>How to check blank text before you paste elsewhere</h2>'
                         '<p>For blank text copy and paste, a blank-looking field is not enough to tell whether the copy worked. '
                         'If the checker shows the expected number of U+3164 characters and no extra text, '

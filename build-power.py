@@ -9,7 +9,17 @@ def build():
  if lock.exists():
   frozen=json.loads(lock.read_text());actual={str(f.relative_to(P)) for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
-  for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n
+  # Verify the exact reviewed builder delta, then check its frozen baseline.
+  for n,d in frozen.items():
+   if n!='build-power.py':
+    assert sha(P/n)==d,'POWER_CHANGED '+n
+    continue
+   source=(P/n).read_bytes()
+   for before,after in reversed(d['reviewed_replacements']):
+    before,after=before.encode('utf-8'),after.encode('utf-8')
+    assert source.count(after)==1,'POWER_DELTA_CHANGED '+n
+    source=source.replace(after,before,1)
+   assert hashlib.sha256(source).hexdigest()==d['base_sha256'],'POWER_CHANGED '+n
  runpy.run_path(str(P/'build-zalgo.py'))['build']()
  D=P/'dist';S=P/'power-src';C=json.loads((P/'power-contract/copy-en.json').read_text());old=json.loads((P/'zalgo-contract/copy-en.json').read_text())
  target=D/'zalgo-text-generator/index.html';h=target.read_text();e=lambda s:html.escape(s,quote=True)

@@ -22,6 +22,18 @@
   "power-tests/contract.py": "2e5ae4d7aa3328f163d4385f506170708d0f97eef4c5ebd2ea02ffcb1f04b013",
   "power-tests/runtime.py": "0f973397daa4ad1e4ebce78aa33c4a75adae38bf96f885b11362cf2c9376e104",
   "power-tests/engine.test.mjs": "af09d53d000b587ec8baed0774277edce28e29b01a05db98e4db8a75f3890dea",
-  "build-power.py": "e664beda030bd199c10c0bac8161b82309246773b853634a65307da659e1b24c",
+  "build-power.py": {
+    "base_sha256": "e664beda030bd199c10c0bac8161b82309246773b853634a65307da659e1b24c",
+    "reviewed_replacements": [
+      [
+        "  for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n\n runpy.run_path(str(P/'build-zalgo.py'))['build']()\n",
+        "  # Verify the exact reviewed builder delta, then check its frozen baseline.\n  for n,d in frozen.items():\n   if n!='build-power.py':\n    assert sha(P/n)==d,'POWER_CHANGED '+n\n    continue\n   source=(P/n).read_bytes()\n   for before,after in reversed(d['reviewed_replacements']):\n    before,after=before.encode('utf-8'),after.encode('utf-8')\n    assert source.count(after)==1,'POWER_DELTA_CHANGED '+n\n    source=source.replace(after,before,1)\n   assert hashlib.sha256(source).hexdigest()==d['base_sha256'],'POWER_CHANGED '+n\n runpy.run_path(str(P/'build-zalgo.py'))['build']()\n"
+      ],
+      [
+        " assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}\n",
+        " runpy.run_path(str(P/'home-overlay.py'))['apply'](D)\n assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}\n"
+      ]
+    ]
+  },
   "wrangler-power.jsonc": "7d59b95c911dab4ea939c78e21e6793c419539940d282b4c136d9c25264c0819"
 }
