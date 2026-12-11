@@ -41,6 +41,7 @@ def build():
   if f.name=='engine.mjs':text=text.replace("import {pools,levels,stackingPools} from './marks.mjs';",(S/'marks.mjs').read_text())
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
+ runpy.run_path(str(P/'home-overlay.py'))['apply'](D)
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
  assert len(assets)==66
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
