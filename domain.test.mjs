@@ -9,3 +9,46 @@ test('method rejected',async()=>{assert.equal((await worker.fetch(new Request('h
 test('HEAD body empty',async()=>{const r=await worker.fetch(new Request('https://'+DOMAIN+'/zalgo-text-generator',{method:'HEAD'}),env);assert.equal(r.status,200);assert.equal(await r.text(),'')});
 test('asset exact',async()=>{const r=await worker.fetch(new Request('https://'+DOMAIN+'/zalgo/engine.mjs'),env);assert.equal(r.status,200);assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync(new URL('./dist/zalgo/engine.mjs',import.meta.url)))});
 test('query and slashes',async()=>{const r=await worker.fetch(new Request('https://'+DOMAIN+'/text-cleaner/?a=1'),env);assert.equal(r.status,308);assert.equal(r.headers.get('location'),'/text-cleaner?a=1')});
+for(const host of [DOMAIN,DEV])test('Brazilian Portuguese home and aliases on '+host,async()=>{
+ for(const method of ['GET','HEAD']){
+  for(const alias of ['/pt-br/','/pt-BR/','/pt-BR']){
+   const redirect=await worker.fetch(new Request(`https://${host}${alias}?from=test`,{method}),env);
+   assert.equal(redirect.status,308);
+   assert.equal(redirect.headers.get('location'),'/pt-br?from=test');
+  }
+  const result=await worker.fetch(new Request(`https://${host}/pt-br`,{method}),env);
+  assert.equal(result.status,200);
+  const robots=host===DOMAIN?'index, follow':'noindex, nofollow';
+  assert.equal(result.headers.get('x-robots-tag'),robots);
+  const body=await result.text();
+  if(method==='HEAD'){assert.equal(body,'');continue;}
+  assert.ok(body.includes(`<meta name="robots" content="${robots}">`));
+  assert.ok(body.includes(`<link rel="canonical" href="https://${host}/pt-br">`));
+  assert.ok(body.includes(`<meta property="og:url" content="https://${host}/pt-br">`));
+  assert.ok(body.includes(`<link rel="alternate" hreflang="pt-BR" href="https://${host}/pt-br">`));
+  assert.ok(body.includes(`<link rel="alternate" hreflang="en" href="https://${host}/">`));
+  assert.match(body,/<html lang="pt-BR">/);
+  assert.match(body,/<title>Caractere Invisível.*Copiar e Colar.*<\/title>/);
+  assert.match(body,/<h1\b[^>]*>Caractere invisível para copiar e colar<\/h1>/);
+  for(const marker of ['id="copy-form"','id="inspection"','src="/ui.mjs"'])assert.ok(body.includes(marker),marker);
+  for(const target of ['/','/#inspect','/text-cleaner','/text-repeater']){
+   assert.ok(body.includes(`href="${target}" hreflang="en">`),target);
+   const linked=await worker.fetch(new Request(new URL(target,`https://${host}`)),env);
+   assert.equal(linked.status,200,target);
+   if(target==='/#inspect')assert.match(await linked.text(),/id="inspect"/);
+  }
+ }
+});
+test('existing pages link to the canonical Portuguese home',async()=>{
+ for(const path of ['/','/text-repeater','/text-cleaner']){
+  const result=await worker.fetch(new Request(`https://${DOMAIN}${path}`),env);
+  assert.equal(result.status,200);
+  const body=await result.text();
+  assert.match(body,/<a href="\/pt-br" lang="pt-BR" hreflang="pt-BR">Português \(Brasil\)/,path);
+  assert.doesNotMatch(body,/\/pt-BR\/(?=["#?])/);
+  if(path==='/'){
+   assert.ok(body.includes('<a lang="pt-BR" hreflang="pt-BR" href="/pt-br">'));
+   assert.ok(body.includes(`<link rel="alternate" hreflang="pt-BR" href="https://${DOMAIN}/pt-br">`));
+  }
+ }
+});

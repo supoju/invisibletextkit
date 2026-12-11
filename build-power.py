@@ -1,8 +1,51 @@
 """Power-v1 overlay. Original source/locks/tests remain immutable baselines."""
 from pathlib import Path
-import sys,runpy,json,hashlib,html,shutil,subprocess
+import sys,runpy,json,hashlib,html,shutil,subprocess,re
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def pt_content_date():
+ # A shallow boundary can make an unchanged file look newly added. Omit the
+ # date if provenance is unavailable rather than substituting the build day.
+ try:
+  git=lambda *args:subprocess.check_output(['git','-C',str(P),*args],text=True,stderr=subprocess.DEVNULL).strip()
+  if git('rev-parse','--is-shallow-repository')=='false':
+   date=git('log','-1','--format=%as','-G','"(heading|returnLinks)"','--','pt-br-release-overlay.json')
+   if re.fullmatch(r'\d{4}-\d{2}-\d{2}',date):return date
+ except (OSError,subprocess.CalledProcessError):
+  pass
+ return None
+
+def apply_pt_release(dist):
+ overlay=json.loads((P/'pt-br-release-overlay.json').read_text(encoding='utf-8'))
+ routes=json.loads((P/'routes-zalgo.json').read_text(encoding='utf-8'))
+ home,=(r for r in routes if r['locale']=='pt-BR' and r['page']=='home')
+ assert home['path']==overlay['inheritedPath']
+ assert not any(r['path']==overlay['canonicalPath'] for r in routes)
+ legacy,canonical=home['path'],overlay['canonicalPath']
+ esc=lambda value:html.escape(value,quote=True)
+ copy=json.loads((P/'content/pt-BR.json').read_text(encoding='utf-8'))
+ old_heading='>'+esc(copy['blocks']['home.h1'])+'</h1>'
+ home_file=dist/home['file']
+ entries={dist/name for name in overlay['entryPages']}
+ assert home_file.is_file() and all(f.is_file() for f in entries)
+ entry='<p><a href="'+esc(canonical)+'" lang="pt-BR" hreflang="pt-BR">'+esc(copy['name'])+' — caractere invisível</a></p>'
+ links='<p>'+ ' · '.join('<a href="'+esc(path)+'" hreflang="en">'+esc(label)+'</a>' for path,label in overlay['returnLinks'])+'</p>'
+ date=pt_content_date()
+ if date:links+='<p>Atualizado em <time datetime="'+date+'">'+date+'</time>.</p>'
+ # Rewrite only the home path in HTML URLs; localized support routes, tools
+ # and the inherited physical asset path remain unchanged.
+ home_url=re.compile(re.escape(legacy)+r'(?=["#?])')
+ for f in dist.rglob('*.html'):
+  original=f.read_text(encoding='utf-8')
+  page=home_url.sub(canonical,original)
+  if f==home_file:
+   assert page.count(old_heading)==1
+   page=page.replace(old_heading,'>'+esc(overlay['heading'])+'</h1>',1)
+  if f==home_file or f in entries:
+   assert page.count('</footer>')==1, f
+   page=page.replace('</footer>',(links if f==home_file else entry)+'</footer>',1)
+  if page!=original:f.write_text(page,encoding='utf-8')
+
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
@@ -41,6 +84,7 @@ def build():
   if f.name=='engine.mjs':text=text.replace("import {pools,levels,stackingPools} from './marks.mjs';",(S/'marks.mjs').read_text())
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
+ apply_pt_release(D)
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
  assert len(assets)==66
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
