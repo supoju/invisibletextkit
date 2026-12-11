@@ -37,6 +37,24 @@
     }
   ],
   "build": {
-    "command": "NEXT_PUBLIC_BUILD_ENV=production PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
+    "command": "NEXT_PUBLIC_BUILD_ENV=production npm run build"
+  },
+  "env": {
+    "preview": {
+      "name": "invisible-character-measurement-preview",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "invisibletextkit-events-preview",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "build": {
+        "command": "NEXT_PUBLIC_BUILD_ENV=preview npm run build"
+      }
+    }
   }
 }

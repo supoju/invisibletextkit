@@ -7,6 +7,7 @@ import {handleSiteEvents} from './site-events-handler.mjs';
 const publicPaths=new Set(routes.map(r=>r.path));
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
+const MEASUREMENT_PREVIEW='invisible-character-measurement-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const eventModule='/site-events.mjs',analyticsModule='/site-analytics.mjs';
 const productionEntry='<!-- site-analytics:production --><script type="module" src="'+eventModule+'"></script>';
@@ -63,7 +64,7 @@ function fetchMeasurementAsset(env,url,path,method){
 
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
- if(!formal&&![DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
+ if(!formal&&![DEV,MEASUREMENT_PREVIEW,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
  if(formal&&(url.hostname!==DOMAIN||url.protocol!=='https:'))return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
  if(request.method==='POST'&&url.pathname==='/api/_site/events'){
   return handleSiteEvents(request,env,{analyticsMode:siteConfig.runtimePrivacy?.analytics});
@@ -77,7 +78,9 @@ export default {async fetch(request,env,ctx){
   await asset.body?.cancel();
  }
  if(!formal){
-  const response=await accepted.fetch(request,env,ctx);
+  const internal=new URL(url);
+  if(internal.hostname===MEASUREMENT_PREVIEW)internal.hostname=DEV;
+  const response=await accepted.fetch(internal.hostname===url.hostname?request:new Request(internal,request),env,ctx);
   if(!response.headers.get('Content-Type')?.includes('text/html'))return response;
   const headers=new Headers(response.headers);
   measurementCsp(headers,false);

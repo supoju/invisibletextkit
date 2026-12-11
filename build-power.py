@@ -1,6 +1,6 @@
 """Power-v1 overlay. Original source/locks/tests remain immutable baselines."""
 from pathlib import Path
-import sys,runpy,json,hashlib,html,shutil,subprocess,os
+import sys,runpy,json,hashlib,html,shutil,subprocess
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def build():
@@ -42,24 +42,6 @@ def build():
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
  assert sum(f.is_file() for f in D.rglob('*'))==66
- # Apply measurement after every HTML-producing layer, including the standalone tools.
- source=P/'app/src'
- shutil.copyfile(source/'site-events.mjs',D/'site-events.mjs')
- production=os.environ.get('NEXT_PUBLIC_BUILD_ENV')=='production'
- if production:
-  config=json.loads((P/'lib/site-config.json').read_text())
-  loader=(source/'site-analytics.mjs').read_text()
-  config_import="import siteConfig from '../../lib/site-config.json' with { type: 'json' };"
-  assert loader.count(config_import)==1
-  browser_config={'analyticsTags':config.get('analyticsTags',{})}
-  (D/'site-analytics.mjs').write_text(loader.replace(config_import,'const siteConfig = '+json.dumps(browser_config,ensure_ascii=True)+';',1))
- # Only the formal Worker activates this production marker. Preview HTML stays inert
- # even if the preview hostname is serving the same artifact.
- entry=('<!-- site-analytics:production -->' if production else '')+'<script type="module" src="/site-events.mjs"></script>'
- for f in D.rglob('*.html'):
-  page=f.read_text()
-  assert page.count('</head>')==1
-  f.write_text(page.replace('</head>',entry+'</head>',1))
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
  print('POWER_BUILD_OK 28 routes',len(assets),'assets; LOCAL_ONLY')
