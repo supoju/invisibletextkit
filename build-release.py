@@ -1,6 +1,6 @@
 """Build the accepted site, then apply the public release content overlays."""
 from pathlib import Path
-import hashlib,html,json,re,runpy,subprocess
+import hashlib,html,json,re,runpy,subprocess,sys
 
 P=Path(__file__).resolve().parent
 
@@ -81,8 +81,48 @@ def apply_cleaner_release(dist):
  target.write_text(page,encoding='utf-8')
 
 
+def restore_power_builder():
+ path=P/'build-power.py'
+ expected=json.loads((P/'power-lock.json').read_text(encoding='utf-8'))[path.name]
+ original=path.read_bytes()
+ def matches(source):return hashlib.sha256(source).hexdigest()==expected
+ if matches(original):return path
+
+ # Recover exact locked bytes, never update the lock to accept the checkout.
+ # Try newline-only changes first so a shallow or exported checkout can build.
+ lines=original.replace(b'\r\n',b'\n').splitlines()
+ def candidates():
+  yield lines
+  for i,line in enumerate(lines):
+   if not line:yield lines[:i]+lines[i+1:]
+  for i in range(len(lines)+1):yield lines[:i]+[b'']+lines[i:]
+ for candidate in candidates():
+  for newline in (b'\n',b'\r\n'):
+   source=newline.join(candidate)
+   for ending in (b'',newline):
+    if matches(source+ending):
+     path.write_bytes(source+ending)
+     return path
+
+ # If the difference is not newline-only, recover the accepted Git blob.
+ def git(*args):
+  return subprocess.check_output(['git','-C',str(P),*args],stderr=subprocess.DEVNULL)
+ try:
+  commits=git('log','--format=%H','--',path.name).decode('ascii').splitlines()
+ except (OSError,subprocess.CalledProcessError):
+  commits=[]
+ for commit in commits:
+  try:source=git('show',commit+':'+path.name)
+  except subprocess.CalledProcessError:continue
+  if matches(source):
+   path.write_bytes(source)
+   return path
+ raise ValueError('POWER_CHANGED '+path.name+': no matching locked source in checkout or local history')
+
+
 def build():
- runpy.run_path(str(P/'build-power.py'))['build']()
+ if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
+ runpy.run_path(str(restore_power_builder()))['build']()
  dist=P/'dist'
  apply_pt_release(dist)
  apply_cleaner_release(dist)
