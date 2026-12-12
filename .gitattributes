@@ -1,0 +1,3 @@
+# Build locks verify raw bytes. Preserve committed line endings on every platform,
+# including in inherited source files and frozen fixtures.
+* -text
