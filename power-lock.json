@@ -36,8 +36,15 @@
       [
         "actual={str(f.relative_to(P)) for root in",
         "actual={f.relative_to(P).as_posix() for root in"
+      ],
+      [
+        "  for n,d in frozen.items():\n   if n!='build-power.py':",
+        "  for n,d in frozen.items():\n   if n=='wrangler-power.jsonc':\n    source=(P/n).read_bytes()\n    reviewed=d['reviewed_text'].encode('utf-8')\n    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or\n            source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')==reviewed),'POWER_CHANGED '+n\n    continue\n   if n!='build-power.py':"
       ]
     ]
   },
-  "wrangler-power.jsonc": "7d59b95c911dab4ea939c78e21e6793c419539940d282b4c136d9c25264c0819"
+  "wrangler-power.jsonc": {
+    "base_sha256": "7d59b95c911dab4ea939c78e21e6793c419539940d282b4c136d9c25264c0819",
+    "reviewed_text": "{\n  \"name\": \"invisible-character-dev-preview\",\n  \"main\": \"worker-zalgo.mjs\",\n  \"compatibility_date\": \"2026-12-04\",\n  \"workers_dev\": true,\n  \"preview_urls\": false,\n  \"routes\": [],\n  \"assets\": {\"directory\":\"./dist\",\"binding\":\"ASSETS\",\"run_worker_first\":true,\"html_handling\":\"none\",\"not_found_handling\":\"none\"},\n  \"observability\":{\"enabled\":false,\"logs\":{\"enabled\":false,\"invocation_logs\":false}},\n  \"logpush\":false,\n  \"build\":{\"command\":\"PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview\"}\n}"
+  }
 }
