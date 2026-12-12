@@ -31,7 +31,11 @@
       ],
       [
         " assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}\n",
-        " runpy.run_path(str(P/'home-overlay.py'))['apply'](D)\n assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}\n"
+        " runpy.run_path(str(P/'home-overlay.py'))['apply'](D)\n assets={f.relative_to(D).as_posix():sha(f) for f in D.rglob('*') if f.is_file()}\n"
+      ],
+      [
+        "actual={str(f.relative_to(P)) for root in",
+        "actual={f.relative_to(P).as_posix() for root in"
       ]
     ]
   },
