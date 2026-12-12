@@ -1,6 +1,6 @@
 """Build the accepted site, then apply the public release content overlays."""
 from pathlib import Path
-import hashlib,html,json,re,runpy,subprocess,sys
+import hashlib,html,json,os,re,runpy,subprocess,sys
 
 P=Path(__file__).resolve().parent
 
@@ -104,20 +104,38 @@ def restore_power_builder():
      path.write_bytes(source+ending)
      return path
 
- # If the difference is not newline-only, recover the accepted Git blob.
+ # The preview can have a detached HEAD and only one shallow commit. Check
+ # the local release refs first, then fetch the authoritative release history
+ # without switching branches or using an unverified builder.
  def git(*args):
-  return subprocess.check_output(['git','-C',str(P),*args],stderr=subprocess.DEVNULL)
- try:
-  commits=git('log','--format=%H','--',path.name).decode('ascii').splitlines()
- except (OSError,subprocess.CalledProcessError):
-  commits=[]
- for commit in commits:
-  try:source=git('show',commit+':'+path.name)
-  except subprocess.CalledProcessError:continue
-  if matches(source):
-   path.write_bytes(source)
-   return path
- raise ValueError('POWER_CHANGED '+path.name+': no matching locked source in checkout or local history')
+  return subprocess.check_output(['git','-C',str(P),*args],stderr=subprocess.DEVNULL,
+                                 env={**os.environ,'GIT_TERMINAL_PROMPT':'0'},timeout=60)
+ errors=(OSError,subprocess.SubprocessError)
+ seen=set()
+ def locked_source(*revisions):
+  try:commits=git('log','--format=%H',*revisions,'--',path.name).decode('ascii').splitlines()
+  except errors:return None
+  for commit in commits:
+   if commit in seen:continue
+   seen.add(commit)
+   try:source=git('show',commit+':'+path.name)
+   except errors:continue
+   if matches(source):return source
+  return None
+
+ source=locked_source('HEAD','--all')
+ if source is None:
+  try:
+   shallow=git('rev-parse','--is-shallow-repository').strip()==b'true'
+   depth=['--depth=64'] if shallow else []
+   git('fetch','--no-tags','--refmap=',*depth,'origin','refs/heads/main')
+  except errors as error:
+   raise ValueError('POWER_CHANGED '+path.name+': no local match and could not fetch release history from origin/main') from error
+  source=locked_source('FETCH_HEAD')
+ if source is None:
+  raise ValueError('POWER_CHANGED '+path.name+': no matching locked source in checkout or fetched release history')
+ path.write_bytes(source)
+ return path
 
 
 def build():
