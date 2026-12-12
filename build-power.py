@@ -1,4 +1,4 @@
-"""Power-v1 overlay. Original source/locks/tests remain immutable baselines."""
+"""Checked-in Power builder; verify the frozen tool sources, contracts, and tests."""
 from pathlib import Path
 import sys,runpy,json,hashlib,html,shutil,subprocess
 P=Path(__file__).resolve().parent
