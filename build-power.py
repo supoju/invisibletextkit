@@ -7,7 +7,7 @@ def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
  if lock.exists():
-  frozen=json.loads(lock.read_text());actual={str(f.relative_to(P)) for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+  frozen=json.loads(lock.read_text());actual={f.relative_to(P).as_posix() for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
   for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n
  runpy.run_path(str(P/'build-zalgo.py'))['build']()
