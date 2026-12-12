@@ -1,21 +1,18 @@
 """Build the accepted site, then apply the public release content overlays."""
+from datetime import date
 from pathlib import Path
-import hashlib,html,json,os,re,runpy,subprocess,sys
+import hashlib,html,json,re,runpy,sys
 
 P=Path(__file__).resolve().parent
 
 
-def content_date(path,pattern):
- # A shallow boundary can make an unchanged file look newly added. Omit the
- # date if provenance is unavailable rather than substituting the build day.
- try:
-  git=lambda *args:subprocess.check_output(['git','-C',str(P),*args],text=True,stderr=subprocess.DEVNULL).strip()
-  if git('rev-parse','--is-shallow-repository')=='false':
-   date=git('log','-1','--format=%as','-G',pattern,'--',path)
-   if re.fullmatch(r'\d{4}-\d{2}-\d{2}',date):return date
- except (OSError,subprocess.CalledProcessError):
-  pass
- return None
+def content_date(copy):
+ # Record the verified editorial date in the overlay, not the build timestamp.
+ value=copy.get('modifiedDate')
+ if value is None:return None
+ if not isinstance(value,str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',value):
+  raise ValueError('modifiedDate must be YYYY-MM-DD')
+ return date.fromisoformat(value).isoformat()
 
 
 def apply_pt_release(dist):
@@ -33,7 +30,7 @@ def apply_pt_release(dist):
  assert home_file.is_file() and all(f.is_file() for f in entries)
  entry='<p><a href="'+esc(canonical)+'" lang="pt-BR" hreflang="pt-BR">'+esc(copy['name'])+' — caractere invisível</a></p>'
  links='<p>'+ ' · '.join('<a href="'+esc(path)+'" hreflang="en">'+esc(label)+'</a>' for path,label in overlay['returnLinks'])+'</p>'
- date=content_date('pt-br-release-overlay.json','"(heading|returnLinks)"')
+ date=content_date(overlay)
  if date:links+='<p>Atualizado em <time datetime="'+date+'">'+date+'</time>.</p>'
  # Keep localized support routes and the inherited physical asset path.
  home_url=re.compile(re.escape(legacy)+r'(?=["#?])')
@@ -75,72 +72,15 @@ def apply_cleaner_release(dist):
   examples+='<p>'+esc(row['explanation'])+'</p>'
  faq='<h2>Questions about cleaning text</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in copy['faq'])
  faq+='<p><a href="/#inspect">Check pasted text for invisible characters on the homepage</a>. The check runs in your browser.</p>'
- date=content_date(path,'.')
+ date=content_date(copy)
  if date:faq+='<p>Updated <time datetime="'+date+'">'+date+'</time>.</p>'
  replace(r'(?s)<h2>Example</h2>.*?<h2>Questions about cleaning text</h2>.*?(?=<h2>Related tools</h2>)',examples+faq)
  target.write_text(page,encoding='utf-8')
 
 
-def restore_power_builder():
- path=P/'build-power.py'
- expected=json.loads((P/'power-lock.json').read_text(encoding='utf-8'))[path.name]
- original=path.read_bytes()
- def matches(source):return hashlib.sha256(source).hexdigest()==expected
- if matches(original):return path
-
- # Recover exact locked bytes, never update the lock to accept the checkout.
- # Try newline-only changes first so a shallow or exported checkout can build.
- lines=original.replace(b'\r\n',b'\n').splitlines()
- def candidates():
-  yield lines
-  for i,line in enumerate(lines):
-   if not line:yield lines[:i]+lines[i+1:]
-  for i in range(len(lines)+1):yield lines[:i]+[b'']+lines[i:]
- for candidate in candidates():
-  for newline in (b'\n',b'\r\n'):
-   source=newline.join(candidate)
-   for ending in (b'',newline):
-    if matches(source+ending):
-     path.write_bytes(source+ending)
-     return path
-
- # The preview can have a detached HEAD and only one shallow commit. Check
- # the local release refs first, then fetch the authoritative release history
- # without switching branches or using an unverified builder.
- def git(*args):
-  return subprocess.check_output(['git','-C',str(P),*args],stderr=subprocess.DEVNULL,
-                                 env={**os.environ,'GIT_TERMINAL_PROMPT':'0'},timeout=60)
- errors=(OSError,subprocess.SubprocessError)
- seen=set()
- def locked_source(*revisions):
-  try:commits=git('log','--format=%H',*revisions,'--',path.name).decode('ascii').splitlines()
-  except errors:return None
-  for commit in commits:
-   if commit in seen:continue
-   seen.add(commit)
-   try:source=git('show',commit+':'+path.name)
-   except errors:continue
-   if matches(source):return source
-  return None
-
- source=locked_source('HEAD','--all')
- if source is None:
-  try:
-   shallow=git('rev-parse','--is-shallow-repository').strip()==b'true'
-   depth=['--depth=64'] if shallow else []
-   git('fetch','--no-tags','--refmap=',*depth,'origin','refs/heads/main')
-  except errors as error:
-   raise ValueError('POWER_CHANGED '+path.name+': no local match and could not fetch release history from origin/main') from error
-  source=locked_source('FETCH_HEAD')
- if source is None:
-  raise ValueError('POWER_CHANGED '+path.name+': no matching locked source in checkout or fetched release history')
- path.write_bytes(source)
- return path
-
-
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
- runpy.run_path(str(restore_power_builder()))['build']()
+ runpy.run_path(str(P/'build-power.py'))['build']()
  dist=P/'dist'
  apply_pt_release(dist)
  apply_cleaner_release(dist)

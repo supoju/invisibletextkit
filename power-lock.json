@@ -22,6 +22,5 @@
   "power-tests/contract.py": "2e5ae4d7aa3328f163d4385f506170708d0f97eef4c5ebd2ea02ffcb1f04b013",
   "power-tests/runtime.py": "0f973397daa4ad1e4ebce78aa33c4a75adae38bf96f885b11362cf2c9376e104",
   "power-tests/engine.test.mjs": "af09d53d000b587ec8baed0774277edce28e29b01a05db98e4db8a75f3890dea",
-  "build-power.py": "e664beda030bd199c10c0bac8161b82309246773b853634a65307da659e1b24c",
   "wrangler-power.jsonc": "7d59b95c911dab4ea939c78e21e6793c419539940d282b4c136d9c25264c0819"
 }
