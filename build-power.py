@@ -11,6 +11,12 @@ def build():
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
   # Verify the exact reviewed builder delta, then check its frozen baseline.
   for n,d in frozen.items():
+   if n=='wrangler-power.jsonc':
+    source=(P/n).read_bytes()
+    reviewed=d['reviewed_text'].encode('utf-8')
+    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or
+            source.replace(b'\r\n',b'\n').removesuffix(b'\n')==reviewed),'POWER_CHANGED '+n
+    continue
    if n!='build-power.py':
     assert sha(P/n)==d,'POWER_CHANGED '+n
     continue
