@@ -1,4 +1,8 @@
-"""Power-v1 overlay. Original source/locks/tests remain immutable baselines."""
+"""Compose the frozen Power tool with the site's measurement overlay.
+
+power-lock.json pins the Power inputs, not this site build entrypoint.
+The measurement overlay changes generated output, not the locked tool sources.
+"""
 from pathlib import Path
 import sys,runpy,json,hashlib,html,shutil,subprocess,os,re
 from urllib.parse import urlsplit
@@ -38,33 +42,13 @@ def build_measurement(dist):
  tags=tags if isinstance(tags,dict) else {}
  active={k:tags[k].strip() for k in ('ga4','clarity','gtm','cloudflare')
          if isinstance(tags.get(k),str) and tags[k].strip()}
- csp={}
- def allow(directive,*sources):
-  csp.setdefault(directive,set()).update(sources)
- if 'ga4' in active or 'gtm' in active:
-  tag_host='https://www.googletagmanager.com'
-  for directive in ('script-src','connect-src','img-src'):allow(directive,tag_host)
- if 'ga4' in active:
-  google=('https://www.google-analytics.com','https://region1.google-analytics.com',
-          'https://analytics.google.com','https://region1.analytics.google.com')
-  for directive in ('connect-src','img-src'):allow(directive,*google)
- if 'clarity' in active:
-  allow('script-src','https://www.clarity.ms','https://scripts.clarity.ms')
-  allow('connect-src','https://*.clarity.ms')
-  allow('img-src','https://*.clarity.ms','https://c.bing.com')
- if 'cloudflare' in active:
-  allow('script-src','https://static.cloudflareinsights.com')
-  allow('connect-src','https://cloudflareinsights.com')
  plausible=tags.get('plausible')
  if isinstance(plausible,dict) and all(isinstance(plausible.get(k),str) and plausible[k].strip() for k in ('src','domain')):
   src=plausible['src'].strip()
   url=urlsplit(src)
   if url.scheme!='https' or not re.fullmatch(r'[a-zA-Z0-9.-]+(?::[0-9]+)?',url.netloc):
    raise ValueError('Plausible src must use an HTTPS host')
-  origin='https://'+url.netloc.lower()
   active['plausible']={'src':src,'domain':plausible['domain'].strip()}
-  allow('script-src',origin)
-  allow('connect-src',origin)
 
  vendor='const initializeVendors = () => {};\n'
  if active:
@@ -82,11 +66,6 @@ def build_measurement(dist):
   text=page.read_text(encoding='utf-8')
   assert text.count('</head>')==1,page
   page.write_text(text.replace('</head>',tag+'</head>',1),encoding='utf-8')
-
- # This generated module is already shared by the build and formal-domain Worker.
- # Values are additive CSP sources, not a replacement policy.
- with (P/'routes-zalgo.mjs').open('a',encoding='utf-8') as routes:
-  routes.write('\nexport const productionAnalyticsCsp = '+json.dumps({k:sorted(v) for k,v in csp.items()})+';\n')
 
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
