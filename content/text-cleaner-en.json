@@ -1,0 +1,67 @@
+{
+  "intro": "Use this text cleaner to remove extra spaces or remove blank lines without changing the rest of your text.",
+  "howTo": {
+    "title": "How to clean text",
+    "steps": [
+      "Paste your text into Original text.",
+      "Turn on only the options you need. Use Merge repeated spaces to reduce runs of ordinary spaces to one, and Remove blank lines to delete empty lines or lines containing only ordinary spaces or tabs.",
+      "Select Clean text and compare the result with your original. When it looks right, select Copy result."
+    ]
+  },
+  "example": {
+    "title": "Compare the same text with three sets of options",
+    "source": {
+      "author": "William Shakespeare",
+      "work": "Sonnet 18, lines 2–3",
+      "linkText": "Shakespeare’s Sonnets at Project Gutenberg",
+      "href": "https://www.gutenberg.org/ebooks/1041",
+      "original": "Thou art more lovely and more temperate:\nRough winds do shake the darling buds of May,"
+    },
+    "sourceNote": "The English verse is in the public domain. The input below adds whitespace to the quoted lines without changing the words or punctuation.",
+    "instructions": "Copy the example input, then enable only the options named above the result you want to reproduce. Keep the original example in the input field for all three comparisons.",
+    "inputLabel": "Example input",
+    "input": "Thou art more   lovely and\u00a0more temperate:\n\nRough\twinds do shake the darling buds of May,",
+    "whitespaceGuide": [
+      "Between the first “more” and “lovely” there are three ordinary spaces (U+0020) instead of one.",
+      "Between the two verse lines there is one empty line, shown by two consecutive line feeds (U+000A).",
+      "Between “and” and the second “more” there is a non-breaking space (U+00A0) instead of an ordinary space.",
+      "Between “Rough” and “winds” there is an inline tab (U+0009) instead of an ordinary space, to show whether the selected options change it."
+    ],
+    "results": [
+      {
+        "label": "Merge repeated spaces only",
+        "options": ["collapse_ascii_space"],
+        "output": "Thou art more lovely and\u00a0more temperate:\n\nRough\twinds do shake the darling buds of May,",
+        "note": "The three ordinary spaces become one. The empty line stays."
+      },
+      {
+        "label": "Remove blank lines only",
+        "options": ["remove_blank_lines"],
+        "output": "Thou art more   lovely and\u00a0more temperate:\nRough\twinds do shake the darling buds of May,",
+        "note": "The empty line is deleted. The three ordinary spaces stay."
+      },
+      {
+        "label": "Merge repeated spaces and Remove blank lines",
+        "options": ["collapse_ascii_space", "remove_blank_lines"],
+        "output": "Thou art more lovely and\u00a0more temperate:\nRough\twinds do shake the darling buds of May,",
+        "note": "The three ordinary spaces become one, and the empty line is deleted."
+      }
+    ],
+    "preservationNote": "Neither option removes the non-breaking space or changes the inline tab, whether enabled alone or together. A line containing a non-breaking space is not treated as blank."
+  },
+  "faqTitle": "Questions about cleaning text",
+  "faq": [
+    {
+      "q": "What if I leave every option off?",
+      "a": "The result matches the text in the input field."
+    },
+    {
+      "q": "Can I get back to my previous result?",
+      "a": "Use Undo last clean to restore the previous result. If there was no previous result, Undo clears the result and leaves your original text in the input field."
+    }
+  ],
+  "returnLink": {
+    "text": "Back to the text cleaner",
+    "href": "#clean-input"
+  }
+}
