@@ -1,0 +1,2 @@
+# Frozen source manifests hash exact repository bytes. Do not convert line endings on checkout.
+* -text
