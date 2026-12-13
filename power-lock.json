@@ -41,6 +41,10 @@
         "  for n,d in frozen.items():\n   if n!='build-power.py':",
         "  for n,d in frozen.items():\n   if n=='wrangler-power.jsonc':\n    source=(P/n).read_bytes()\n    reviewed=d['reviewed_text'].encode('utf-8')\n    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or\n            source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')==reviewed),'POWER_CHANGED '+n\n    continue\n   if n!='build-power.py':"
       ]
+      ,[
+        "    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or\n            source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')==reviewed),'POWER_CHANGED '+n",
+        "    normalized=source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')\n    # Shipsite enables preview URLs in its working copy only.\n    preview=reviewed.replace(b'\\n  \"preview_urls\": false,\\n',b'\\n  \"preview_urls\": true,\\n',1)\n    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or normalized==reviewed or\n            (sys.argv[1:]==['preview'] and normalized==preview)),'POWER_CHANGED '+n"
+      ]
     ]
   },
   "wrangler-power.jsonc": {
