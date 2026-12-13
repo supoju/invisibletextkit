@@ -4,7 +4,7 @@ import sys,runpy,json,hashlib,html,shutil,subprocess
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def build():
- if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
+ if sys.argv[1:]!=['preview']:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
  if lock.exists():
   frozen=json.loads(lock.read_text());actual={f.relative_to(P).as_posix() for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
