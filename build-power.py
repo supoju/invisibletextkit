@@ -1,8 +1,69 @@
 """Power-v1 overlay. Original source/locks/tests remain immutable baselines."""
 from pathlib import Path
-import sys,runpy,json,hashlib,html,shutil,subprocess
+import sys,runpy,json,hashlib,html,shutil,subprocess,os,re
+from urllib.parse import urlsplit
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+
+def build_measurement(dist):
+ production=os.environ.get('NEXT_PUBLIC_BUILD_ENV')=='production'
+ site_config=json.loads((P/'site-settings.json').read_text(encoding='utf-8'))
+ tags=site_config.get('analyticsTags',{}) if production else {}
+ tags=tags if isinstance(tags,dict) else {}
+ active={k:tags[k].strip() for k in ('ga4','clarity','gtm','cloudflare')
+         if isinstance(tags.get(k),str) and tags[k].strip()}
+ csp={}
+ def allow(directive,*sources):
+  csp.setdefault(directive,set()).update(sources)
+ if 'ga4' in active or 'gtm' in active:
+  tag_host='https://www.googletagmanager.com'
+  for directive in ('script-src','connect-src','img-src'):allow(directive,tag_host)
+ if 'ga4' in active:
+  google=('https://www.google-analytics.com','https://region1.google-analytics.com',
+          'https://analytics.google.com','https://region1.analytics.google.com')
+  for directive in ('connect-src','img-src'):allow(directive,*google)
+ if 'clarity' in active:
+  allow('script-src','https://www.clarity.ms','https://scripts.clarity.ms')
+  allow('connect-src','https://*.clarity.ms')
+  allow('img-src','https://*.clarity.ms','https://c.bing.com')
+ if 'cloudflare' in active:
+  allow('script-src','https://static.cloudflareinsights.com')
+  allow('connect-src','https://cloudflareinsights.com')
+ plausible=tags.get('plausible')
+ if isinstance(plausible,dict) and all(isinstance(plausible.get(k),str) and plausible[k].strip() for k in ('src','domain')):
+  src=plausible['src'].strip()
+  url=urlsplit(src)
+  if url.scheme!='https' or not re.fullmatch(r'[a-zA-Z0-9.-]+(?::[0-9]+)?',url.netloc):
+   raise ValueError('Plausible src must use an HTTPS host')
+  origin='https://'+url.netloc.lower()
+  active['plausible']={'src':src,'domain':plausible['domain'].strip()}
+  allow('script-src',origin)
+  allow('connect-src',origin)
+
+ imports=[]
+ if active:
+  source=(P/'app/src/site-analytics.mjs').read_text(encoding='utf-8')
+  config=json.dumps({'analyticsTags':active},separators=(',',':'))
+  (dist/'site-analytics.mjs').write_text(source+'\ninitializeAnalytics("production", '+config+');\n',encoding='utf-8')
+  imports.append('import "./site-analytics.mjs";\n')
+ # The event instrumentation task can supply a browser module for the same entrypoint.
+ # Its side effects run after vendor bootstrapping, including on builds with no vendors.
+ events=P/'app/src/site-events.mjs'
+ if events.is_file():
+  shutil.copyfile(events,dist/'site-events.mjs')
+  imports.append('import "./site-events.mjs";\n')
+ (dist/'site-measurement.mjs').write_text(''.join(imports),encoding='utf-8')
+ tag='<script type="module" src="/site-measurement.mjs"></script>'
+ for page in dist.rglob('*.html'):
+  text=page.read_text(encoding='utf-8')
+  assert text.count('</head>')==1,page
+  page.write_text(text.replace('</head>',tag+'</head>',1),encoding='utf-8')
+
+ # This generated module is already shared by the build and formal-domain Worker.
+ # Values are additive CSP sources, not a replacement policy.
+ with (P/'routes-zalgo.mjs').open('a',encoding='utf-8') as routes:
+  routes.write('\nexport const productionAnalyticsCsp = '+json.dumps({k:sorted(v) for k,v in csp.items()})+';\n')
+
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
@@ -41,8 +102,9 @@ def build():
   if f.name=='engine.mjs':text=text.replace("import {pools,levels,stackingPools} from './marks.mjs';",(S/'marks.mjs').read_text())
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
+ assert sum(f.is_file() for f in D.rglob('*'))==66
+ build_measurement(D)
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
- assert len(assets)==66
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
  print('POWER_BUILD_OK 28 routes',len(assets),'assets; LOCAL_ONLY')
 if __name__=='__main__':build()
