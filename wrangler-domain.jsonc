@@ -30,6 +30,6 @@
   },
   "logpush": false,
   "build": {
-    "command": "PYTHONDONTWRITEBYTECODE=1 python3 build-text-articles.py preview"
+    "command": "python3 -B -X utf8 build-text-articles.py preview"
   }
 }
