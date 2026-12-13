@@ -44,6 +44,10 @@
       ,[
         "    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or\n            source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')==reviewed),'POWER_CHANGED '+n",
         "    normalized=source.replace(b'\\r\\n',b'\\n').removesuffix(b'\\n')\n    # Shipsite enables preview URLs in its working copy only.\n    preview=reviewed.replace(b'\\n  \"preview_urls\": false,\\n',b'\\n  \"preview_urls\": true,\\n',1)\n    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or normalized==reviewed or\n            (sys.argv[1:]==['preview'] and normalized==preview)),'POWER_CHANGED '+n"
+      ],
+      [
+        " runpy.run_path(str(P/'build-zalgo.py'))['build']()\n",
+        " # Run all inherited checks against the locked config, not Shipsite's preview edit.\n inherited_config=P/'wrangler.jsonc'\n source=inherited_config.read_bytes()\n expected=json.loads((P/'zalgo-inherited-lock.json').read_text())['wrangler.jsonc']\n if hashlib.sha256(source).hexdigest()==expected:\n  runpy.run_path(str(P/'build-zalgo.py'))['build']()\n else:\n  normalized=source.replace(b'\\r\\n',b'\\n')\n  restored=normalized.replace(b'\\n  \"preview_urls\":true,',b'\\n  \"preview_urls\":false,',1)\n  restored=restored.replace(b'\\n  \"preview_urls\": true,',b'\\n  \"preview_urls\":false,',1)\n  baseline=next((candidate for candidate in (restored,restored.removesuffix(b'\\n'),restored+b'\\n')\n                 if hashlib.sha256(candidate).hexdigest()==expected),None)\n  if sys.argv[1:]!=['preview'] or baseline is None:\n   raise ValueError('INHERITED_CHANGED wrangler.jsonc')\n  try:\n   inherited_config.write_bytes(baseline)\n   runpy.run_path(str(P/'build-zalgo.py'))['build']()\n  finally:\n   inherited_config.write_bytes(source)\n"
       ]
     ]
   },
