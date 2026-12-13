@@ -1,0 +1,3 @@
+# Frozen build inputs are verified byte-for-byte. Preserve the bytes stored in Git,
+# including any intentional line endings, regardless of core.autocrlf.
+* -text

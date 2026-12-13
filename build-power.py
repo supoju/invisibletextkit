@@ -120,4 +120,8 @@ def build():
  assert len(assets)==66+(2 if production else 0)
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
  print('POWER_BUILD_OK 28 routes',len(assets),'assets; LOCAL_ONLY')
-if __name__=='__main__':build()
+if __name__=='__main__':
+ # The inherited builders also use default text I/O for UTF-8 site content.
+ if sys.platform=='win32' and not sys.flags.utf8_mode:
+  raise SystemExit(subprocess.call([sys.executable,'-X','utf8',str(P/'build-power.py'),*sys.argv[1:]]))
+ build()
