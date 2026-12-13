@@ -80,7 +80,8 @@ def apply_cleaner_release(dist):
 
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
- runpy.run_path(str(P/'build-power.py'))['build']()
+ # This release uses wrangler-domain.jsonc, not the frozen standalone Power config.
+ runpy.run_path(str(P/'build-power.py'))['build'](verify_legacy_preview_config=False)
  dist=P/'dist'
  apply_pt_release(dist)
  apply_cleaner_release(dist)
