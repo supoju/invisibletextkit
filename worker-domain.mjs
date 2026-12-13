@@ -7,6 +7,8 @@ export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const eventPath='/api/_site/events';
+// The inherited Worker only serves its frozen asset inventory.
+const measurementAssets=new Set(['/site-measurement.mjs','/site-events.mjs','/site-analytics.mjs']);
 const mode=siteConfig.runtimePrivacy?.analytics??'aggregate';
 const bodyLimit=4096, retentionMs=90*24*60*60*1000;
 const workerOnly=new Set(['purchase','refund','checkout_started','checkout_completed']);
@@ -169,9 +171,11 @@ function measurementCsp(headers,production){
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
  const eventPost=url.pathname===eventPath&&request.method==='POST';
+ const measurementAsset=measurementAssets.has(url.pathname)&&['GET','HEAD'].includes(request.method);
  if(!formal){
   if([DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname)){
    if(eventPost)return persistEvent(request,env,url);
+   if(measurementAsset)return env.ASSETS.fetch(request);
    const response=await accepted.fetch(request,env,ctx);
    if(response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
    const headers=new Headers(response.headers);
@@ -182,6 +186,7 @@ export default {async fetch(request,env,ctx){
  }
  if(url.hostname!==DOMAIN||url.protocol!=='https:')return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
  if(eventPost)return persistEvent(request,env,url);
+ if(measurementAsset)return env.ASSETS.fetch(request);
  if(['GET','HEAD'].includes(request.method)&&['/robots.txt','/sitemap.xml'].includes(url.pathname)){
   const sitemap=url.pathname==='/sitemap.xml';
   const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>https://'+DOMAIN+r.path+'</loc></url>').join('')+'</urlset>':'User-agent: *\nAllow: /\nSitemap: https://'+DOMAIN+'/sitemap.xml\n';
