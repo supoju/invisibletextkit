@@ -1,0 +1,28 @@
+{
+  "how_title": "How to use the text repeater",
+  "how": "Paste your text into Your text. Set Number of copies, then choose Repeat & Copy. Check the repeated text in the result box. To copy it again, choose Copy result.",
+  "example": {
+    "title": "Example: Repeat a two-line workshop reminder",
+    "instructions": "Paste the two lines below without a line break after the last line. Set Number of copies to 3 and leave Between copies at None.",
+    "input_label": "Text to paste",
+    "input": "Workshop reminder\nDoors open at 6 PM.",
+    "output_label": "Result: 3 copies",
+    "output": "Workshop reminder\nDoors open at 6 PM.Workshop reminder\nDoors open at 6 PM.Workshop reminder\nDoors open at 6 PM.",
+    "explanation": "Each copy keeps the line break inside the reminder. With None, the next copy starts immediately after the previous one, even if that puts both on the same line. The result ends at the final period, with no trailing line break."
+  },
+  "faq_title": "Text repeater FAQ",
+  "faq": [
+    {
+      "q": "How do I start each copy on a new line?",
+      "a": "Choose New line under Between copies. It adds one line break between copies, in addition to any line breaks already in your text. It does not add a line break after the last copy."
+    },
+    {
+      "q": "What are the length limits, and what happens if I go over?",
+      "a": "The input and the full result must each fit within 5,000 UTF-16 units, 10,000 UTF-8 bytes and 100 lines. A trailing line break counts toward the line limit by creating a final empty line. Separators count toward the result limits, and some characters, such as emoji, use more than one UTF-16 unit. If a paste would put the input over a limit, the tool rejects the paste and asks for shorter input. If the repeated text would go over a limit, the tool shows an error instead of generating a new result. Try fewer copies, shorter text or a shorter separator."
+    }
+  ],
+  "return_link": {
+    "href": "#repeat-input",
+    "text": "Back to the text repeater to generate and copy your chosen number of copies"
+  }
+}
