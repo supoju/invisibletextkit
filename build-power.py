@@ -7,7 +7,7 @@ def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
  if lock.exists():
-  frozen=json.loads(lock.read_text());actual={f.relative_to(P).as_posix() for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+  frozen=json.loads(lock.read_text());actual={str(f.relative_to(P)) for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
   for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n
  runpy.run_path(str(P/'build-zalgo.py'))['build']()
@@ -41,8 +41,8 @@ def build():
   if f.name=='engine.mjs':text=text.replace("import {pools,levels,stackingPools} from './marks.mjs';",(S/'marks.mjs').read_text())
   (D/'zalgo'/f.name).write_text(text)
  (D/'zalgo/copy.mjs').write_text('export const copy = '+json.dumps(C,ensure_ascii=True,separators=(',',':'))+';\n')
- assert sum(f.is_file() for f in D.rglob('*'))==66
  assets={str(f.relative_to(D)):sha(f) for f in D.rglob('*') if f.is_file()}
+ assert len(assets)==66
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets},indent=2))
  print('POWER_BUILD_OK 28 routes',len(assets),'assets; LOCAL_ONLY')
 if __name__=='__main__':build()
