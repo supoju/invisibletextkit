@@ -14,8 +14,11 @@ def build():
    if n=='wrangler-power.jsonc':
     source=(P/n).read_bytes()
     reviewed=d['reviewed_text'].encode('utf-8')
-    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or
-            source.replace(b'\r\n',b'\n').removesuffix(b'\n')==reviewed),'POWER_CHANGED '+n
+    normalized=source.replace(b'\r\n',b'\n').removesuffix(b'\n')
+    # Shipsite enables preview URLs in its working copy only.
+    preview=reviewed.replace(b'\n  "preview_urls": false,\n',b'\n  "preview_urls": true,\n',1)
+    assert (hashlib.sha256(source).hexdigest()==d['base_sha256'] or normalized==reviewed or
+            (sys.argv[1:]==['preview'] and normalized==preview)),'POWER_CHANGED '+n
     continue
    if n!='build-power.py':
     assert sha(P/n)==d,'POWER_CHANGED '+n
