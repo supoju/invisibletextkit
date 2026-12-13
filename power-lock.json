@@ -47,7 +47,15 @@
       ],
       [
         " runpy.run_path(str(P/'build-zalgo.py'))['build']()\n",
-        " # Run all inherited checks against the locked config, not Shipsite's preview edit.\n inherited_config=P/'wrangler.jsonc'\n source=inherited_config.read_bytes()\n expected=json.loads((P/'zalgo-inherited-lock.json').read_text())['wrangler.jsonc']\n if hashlib.sha256(source).hexdigest()==expected:\n  runpy.run_path(str(P/'build-zalgo.py'))['build']()\n else:\n  normalized=source.replace(b'\\r\\n',b'\\n')\n  restored=normalized.replace(b'\\n  \"preview_urls\":true,',b'\\n  \"preview_urls\":false,',1)\n  restored=restored.replace(b'\\n  \"preview_urls\": true,',b'\\n  \"preview_urls\":false,',1)\n  baseline=next((candidate for candidate in (restored,restored.removesuffix(b'\\n'),restored+b'\\n')\n                 if hashlib.sha256(candidate).hexdigest()==expected),None)\n  if sys.argv[1:]!=['preview'] or baseline is None:\n   raise ValueError('INHERITED_CHANGED wrangler.jsonc')\n  try:\n   inherited_config.write_bytes(baseline)\n   runpy.run_path(str(P/'build-zalgo.py'))['build']()\n  finally:\n   inherited_config.write_bytes(source)\n"
+        " # Run the inherited builders against their exact locked config bytes.\n originals={}\n try:\n  if sys.argv[1:]==['preview']:\n   import re\n   local_lock=P/'zalgo-lock.json'\n   locked=json.loads(local_lock.read_text()) if local_lock.exists() else {}\n   locked.update(json.loads((P/'zalgo-inherited-lock.json').read_text()))\n   for name in ('wrangler.jsonc','wrangler-fancy.jsonc','wrangler-zalgo.jsonc'):\n    if name not in locked:continue\n    config=P/name\n    source=config.read_bytes()\n    expected=locked[name]\n    if hashlib.sha256(source).hexdigest()==expected:continue\n    normalized=source.replace(b'\\r\\n',b'\\n')\n    # The historical configs use both compact and spaced key/value syntax.\n    restored=(re.sub(rb'(?m)^  \"preview_urls\"[ \\t]*:[ \\t]*(?:true|false),
+      ]
+    ]
+  },
+  "wrangler-power.jsonc": {
+    "base_sha256": "7d59b95c911dab4ea939c78e21e6793c419539940d282b4c136d9c25264c0819",
+    "reviewed_text": "{\n  \"name\": \"invisible-character-dev-preview\",\n  \"main\": \"worker-zalgo.mjs\",\n  \"compatibility_date\": \"2026-12-04\",\n  \"workers_dev\": true,\n  \"preview_urls\": false,\n  \"routes\": [],\n  \"assets\": {\"directory\":\"./dist\",\"binding\":\"ASSETS\",\"run_worker_first\":true,\"html_handling\":\"none\",\"not_found_handling\":\"none\"},\n  \"observability\":{\"enabled\":false,\"logs\":{\"enabled\":false,\"invocation_logs\":false}},\n  \"logpush\":false,\n  \"build\":{\"command\":\"PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview\"}\n}"
+  }
+},\n                     b'  \"preview_urls\":'+space+b'false,',normalized,count=1)\n              for space in (b'',b' '))\n    baseline=next((candidate for text in restored\n                   for candidate in (text,text.removesuffix(b'\\n'),text+b'\\n')\n                   if hashlib.sha256(candidate).hexdigest()==expected),None)\n    if baseline is None:raise ValueError('INHERITED_CHANGED '+name)\n    originals[config]=source\n    config.write_bytes(baseline)\n  runpy.run_path(str(P/'build-zalgo.py'))['build']()\n finally:\n  for config,source in originals.items():config.write_bytes(source)\n"
       ]
     ]
   },
