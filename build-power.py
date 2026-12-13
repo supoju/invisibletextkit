@@ -29,7 +29,25 @@ def build():
     assert source.count(after)==1,'POWER_DELTA_CHANGED '+n
     source=source.replace(after,before,1)
    assert hashlib.sha256(source).hexdigest()==d['base_sha256'],'POWER_CHANGED '+n
- runpy.run_path(str(P/'build-zalgo.py'))['build']()
+ # Run all inherited checks against the locked config, not Shipsite's preview edit.
+ inherited_config=P/'wrangler.jsonc'
+ source=inherited_config.read_bytes()
+ expected=json.loads((P/'zalgo-inherited-lock.json').read_text())['wrangler.jsonc']
+ if hashlib.sha256(source).hexdigest()==expected:
+  runpy.run_path(str(P/'build-zalgo.py'))['build']()
+ else:
+  normalized=source.replace(b'\r\n',b'\n')
+  restored=normalized.replace(b'\n  "preview_urls":true,',b'\n  "preview_urls":false,',1)
+  restored=restored.replace(b'\n  "preview_urls": true,',b'\n  "preview_urls":false,',1)
+  baseline=next((candidate for candidate in (restored,restored.removesuffix(b'\n'),restored+b'\n')
+                 if hashlib.sha256(candidate).hexdigest()==expected),None)
+  if sys.argv[1:]!=['preview'] or baseline is None:
+   raise ValueError('INHERITED_CHANGED wrangler.jsonc')
+  try:
+   inherited_config.write_bytes(baseline)
+   runpy.run_path(str(P/'build-zalgo.py'))['build']()
+  finally:
+   inherited_config.write_bytes(source)
  D=P/'dist';S=P/'power-src';C=json.loads((P/'power-contract/copy-en.json').read_text());old=json.loads((P/'zalgo-contract/copy-en.json').read_text())
  target=D/'zalgo-text-generator/index.html';h=target.read_text();e=lambda s:html.escape(s,quote=True)
  # Original metadata, routes, schema/FAQ semantics stay intact. Replace only frozen strings.
