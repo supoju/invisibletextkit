@@ -40,6 +40,9 @@ function initializeAnalytics(buildEnv, siteConfig) {
     });
   }
   if (plausible?.src && plausible?.domain) {
+    window.plausible = window.plausible || function () {
+      (window.plausible.q = window.plausible.q || []).push(arguments);
+    };
     appendTag(plausible.src, {
       defer: true,
       attributes: { 'data-domain': plausible.domain }
