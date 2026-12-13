@@ -92,7 +92,7 @@ def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
  if lock.exists():
-  frozen=json.loads(lock.read_text());actual={str(f.relative_to(P)) for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
+  frozen=json.loads(lock.read_text());actual={f.relative_to(P).as_posix() for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
   for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n
  runpy.run_path(str(P/'build-zalgo.py'))['build']()
@@ -132,8 +132,8 @@ def build():
  # Preserve the Power inventory contract and also hash the added overlay assets.
  emitted={f for f in D.rglob('*') if f.is_file()}
  assert baseline<=emitted
- assets={str(f.relative_to(D)):sha(f) for f in sorted(baseline)}
- measurement={str(f.relative_to(D)):sha(f) for f in sorted(emitted-baseline)}
+ assets={f.relative_to(D).as_posix():sha(f) for f in sorted(baseline)}
+ measurement={f.relative_to(D).as_posix():sha(f) for f in sorted(emitted-baseline)}
  (P/'build-manifest-zalgo.json').write_text(json.dumps({'status':'CANDIDATE_FOR_DEFAULT_QA','power_version':'power-v2','noindex':True,'deployed':False,'files':assets,'measurement_files':measurement},indent=2))
  print('POWER_BUILD_OK 28 routes',len(emitted),'assets; LOCAL_ONLY')
 if __name__=='__main__':build()
