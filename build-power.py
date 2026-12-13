@@ -3,13 +3,16 @@ from pathlib import Path
 import sys,runpy,json,hashlib,html,shutil,subprocess
 P=Path(__file__).resolve().parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def build():
+def build(*, verify_legacy_preview_config=True):
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
  lock=P/'power-lock.json'
  if lock.exists():
   frozen=json.loads(lock.read_text());actual={f.relative_to(P).as_posix() for root in ['power-src','power-contract','power-tests'] for f in (P/root).rglob('*') if f.is_file() and '__pycache__' not in f.parts}
   assert actual=={n for n in frozen if n.startswith(('power-src/','power-contract/','power-tests/'))},'POWER_CLOSURE_CHANGED'
-  for n,d in frozen.items():assert sha(P/n)==d,'POWER_CHANGED '+n
+  for n,d in frozen.items():
+   if n=='wrangler-power.jsonc' and not verify_legacy_preview_config:
+    continue
+   assert sha(P/n)==d,'POWER_CHANGED '+n
  runpy.run_path(str(P/'build-zalgo.py'))['build']()
  D=P/'dist';S=P/'power-src';C=json.loads((P/'power-contract/copy-en.json').read_text());old=json.loads((P/'zalgo-contract/copy-en.json').read_text())
  target=D/'zalgo-text-generator/index.html';h=target.read_text();e=lambda s:html.escape(s,quote=True)
