@@ -1,9 +1,85 @@
 """Build the accepted site, then apply the public release content overlays."""
 from datetime import date
 from pathlib import Path
-import hashlib,html,json,re,runpy,sys
+import hashlib,html,json,re,runpy,shutil,sys,tempfile
 
 P=Path(__file__).resolve().parent
+
+
+# Frozen standalone configs are build inputs, not Shipsite's upload config.
+# Keep their original formatting: the inherited builders verify exact bytes.
+_BASE_PREVIEW_CONFIG='''{
+  "name":"invisible-character-dev-preview",
+  "main":"worker.mjs",
+  "compatibility_date":"2026-12-04",
+  "workers_dev":true,
+  "preview_urls":false,
+  "routes":[],
+  "assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":true,"html_handling":"none","not_found_handling":"none"},
+  "observability":{"enabled":false,"logs":{"enabled":false,"invocation_logs":false}},
+  "logpush":false,
+  "build":{"command":"PYTHONDONTWRITEBYTECODE=1 python3 build.py preview"}
+}'''
+_ZALGO_PREVIEW_CONFIG='''{
+  "name": "invisible-character-dev-preview",
+  "main": "worker-zalgo.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [],
+  "assets": {"directory":"./dist","binding":"ASSETS","run_worker_first":true,"html_handling":"none","not_found_handling":"none"},
+  "observability":{"enabled":false,"logs":{"enabled":false,"invocation_logs":false}},
+  "logpush":false,
+  "build":{"command":"PYTHONDONTWRITEBYTECODE=1 python3 build-zalgo.py preview"}
+}'''
+
+
+def frozen_config_inputs():
+ fancy=json.loads(_BASE_PREVIEW_CONFIG)
+ fancy['main']='worker-fancy.mjs'
+ fancy['build']['command']='PYTHONDONTWRITEBYTECODE=1 python3 build-fancy.py preview'
+ configs={
+  'wrangler.jsonc':_BASE_PREVIEW_CONFIG,
+  'wrangler-fancy.jsonc':json.dumps(fancy,indent=2),
+  'wrangler-zalgo.jsonc':_ZALGO_PREVIEW_CONFIG,
+  'wrangler-power.jsonc':_ZALGO_PREVIEW_CONFIG.replace('build-zalgo.py','build-power.py'),
+ }
+ locks=[json.loads(p.read_text(encoding='utf-8')) for p in P.glob('*-lock.json')]
+ replacements={}
+ for name,text in configs.items():
+  expected={lock[name] for lock in locks if isinstance(lock,dict) and isinstance(lock.get(name),str)}
+  if not expected or hashlib.sha256((P/name).read_bytes()).hexdigest() in expected:
+   continue
+  for candidate in (text.encode('utf-8'),(text+'\n').encode('utf-8')):
+   if hashlib.sha256(candidate).hexdigest() in expected:
+    replacements[name]=candidate
+    break
+  else:raise ValueError('FROZEN_CONFIG_UNAVAILABLE '+name)
+ return replacements
+
+
+def build_accepted_site():
+ replacements=frozen_config_inputs()
+ if not replacements:
+  runpy.run_path(str(P/'build-power.py'))['build']()
+  return
+ # Never write the historical bytes over the deploy agent's working configs.
+ with tempfile.TemporaryDirectory(prefix='invisibletextkit-build-') as temp:
+  stage=Path(temp)/'site'
+  shutil.copytree(P,stage,ignore=shutil.ignore_patterns('.git','node_modules','.wrangler','dist','__pycache__'))
+  if (P/'node_modules').is_dir():
+   (stage/'node_modules').symlink_to(P/'node_modules',target_is_directory=True)
+  for name,data in replacements.items():
+   (stage/name).write_bytes(data)
+  runpy.run_path(str(stage/'build-power.py'))['build']()
+  dist=P/'dist'
+  if dist.exists():shutil.rmtree(dist)
+  shutil.move(str(stage/'dist'),str(dist))
+  for pattern in ('build-manifest*.json','routes-*.json','routes-*.mjs','route-data.mjs'):
+   for generated in stage.glob(pattern):
+    target=P/generated.name
+    if not target.exists() or target.read_bytes()!=generated.read_bytes():
+     shutil.copyfile(generated,target)
 
 
 def content_date(copy):
@@ -80,8 +156,7 @@ def apply_cleaner_release(dist):
 
 def build():
  if sys.argv[1:] not in [[],['preview']]:raise ValueError('REJECT_ARGS')
- # This release uses wrangler-domain.jsonc, not the frozen standalone Power config.
- runpy.run_path(str(P/'build-power.py'))['build'](verify_legacy_preview_config=False)
+ build_accepted_site()
  dist=P/'dist'
  apply_pt_release(dist)
  apply_cleaner_release(dist)
