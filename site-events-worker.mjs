@@ -4,7 +4,6 @@ const visitWindow = 60_000;
 const visitLimit = 120;
 const maxVisits = 8192;
 const visits = new Map();
-const retention = 90 * 24 * 60 * 60 * 1000;
 const eventHeaders = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow',
@@ -127,14 +126,11 @@ export async function handleSiteEvent(request, db) {
   if (!event) return reply(400, 'invalid_event');
   try {
     const id = 'evt_' + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
-    const cutoff = new Date(now - retention).toISOString();
     // This site uses the plan's default aggregate mode: never persist a supplied sid.
-    const results = await db.batch([
-      db.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(cutoff),
-      db.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)')
-        .bind(id, event.name, event.path, event.props, new Date(now).toISOString(), '')
-    ]);
-    if (!results[0]?.success || !results[1]?.success || results[1].meta?.changes !== 1) return reply(503, 'events_unavailable');
+    const result = await db.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(id, event.name, event.path, event.props, new Date(now).toISOString(), '')
+      .run();
+    if (!result?.success || result.meta?.changes !== 1) return reply(503, 'events_unavailable');
     return reply(204);
   } catch {
     return reply(503, 'events_unavailable');
