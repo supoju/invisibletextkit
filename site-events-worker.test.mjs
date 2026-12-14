@@ -10,16 +10,17 @@ const send = (env, body = payload, host = DOMAIN, visit = 'worker-event-tests') 
   body: typeof body === 'string' ? body : JSON.stringify(body)
 }), env);
 
-function fixture(batchResult) {
+function fixture(writeResult) {
   const writes = [];
   let assetCalls = 0;
   const env = {
     ASSETS: {fetch: async () => { assetCalls++; return new Response(null, {status: 405}); }},
     DB: {
-      prepare(sql) { return {bind: (...params) => ({sql, params})}; },
-      async batch(statements) {
-        writes.push(statements);
-        return batchResult ? batchResult() : [{success: true}, {success: true, meta: {changes: 1}}];
+      prepare(sql) {
+        return {bind: (...params) => ({async run() {
+          writes.push({sql, params});
+          return writeResult ? writeResult() : {success: true, meta: {changes: 1}};
+        }})};
       }
     }
   };
@@ -34,9 +35,8 @@ for (const host of [DOMAIN, DEV, 'localhost']) test(`event POST at ${host} reach
   assert.match(res.headers.get('x-robots-tag'), /noindex/);
   assert.equal(f.assetCalls, 0);
   assert.equal(f.writes.length, 1);
-  const [cleanup, insert] = f.writes[0];
-  assert.equal(cleanup.sql, 'DELETE FROM shipsite_events WHERE occurred_at < ?');
-  assert.match(insert.sql, /^INSERT INTO shipsite_events .* VALUES \(\?, \?, \?, \?, \?, \?\)$/);
+  const [insert] = f.writes;
+  assert.equal(insert.sql, 'INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)');
   const [id, name, path, props, at, sid] = insert.params;
   assert.match(id, /^evt_[0-9a-f]{16}$/);
   assert.equal(name, payload.name);
@@ -44,7 +44,6 @@ for (const host of [DOMAIN, DEV, 'localhost']) test(`event POST at ${host} reach
   assert.deepEqual(JSON.parse(props), payload.props);
   assert.equal(sid, '');
   assert.ok(Date.parse(at) >= before && Date.parse(at) <= Date.now());
-  assert.equal(Date.parse(at) - Date.parse(cleanup.params[0]), 90 * 86_400_000);
 });
 
 test('invalid or server-only events do not write', async () => {
@@ -67,7 +66,7 @@ test('aggregate events retain funnel tags but not identifiers or visitor content
     ...kept, attempt_id: 'attempt-123', ref: 'abcdef0123456789', checkout_reference: 'checkout-123', input: 'person@example.com'
   }};
   assert.equal((await send(f.env, event)).status, 204);
-  const params = f.writes[0][1].params;
+  const params = f.writes[0].params;
   assert.deepEqual(JSON.parse(params[3]), kept);
   assert.equal(params[5], '');
 });
@@ -77,13 +76,13 @@ test('tool_job drops unrecognized content and keeps at most four extra numeric m
   const kept = {outcome: 'ok', next: 'download', ms: 3, lane: 'device', a: 1, b: 2, c: 3, d: 4};
   const event = {...payload, name: 'tool_job', props: {...kept, e: 5, filename: 'private.txt', input_id: 123}};
   assert.equal((await send(f.env, event)).status, 204);
-  assert.deepEqual(JSON.parse(f.writes[0][1].params[3]), kept);
+  assert.deepEqual(JSON.parse(f.writes[0].params[3]), kept);
 });
 
 test('D1 failure or missing binding never returns success', async () => {
   const failed = fixture(() => { throw new Error('unavailable'); });
-  const refused = fixture(() => [{success: true}, {success: false}]);
-  const unchanged = fixture(() => [{success: true}, {success: true, meta: {changes: 0}}]);
+  const refused = fixture(() => ({success: false}));
+  const unchanged = fixture(() => ({success: true, meta: {changes: 0}}));
   for (const env of [failed.env, refused.env, unchanged.env, {}]) {
     assert.equal((await send(env)).status, 503);
   }
