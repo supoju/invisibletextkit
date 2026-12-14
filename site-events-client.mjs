@@ -1,7 +1,10 @@
 const endpoint = '/api/_site/events';
-const sourceCode = /^[a-z0-9][a-z0-9_.+-]{0,79}$/;
-const reasonCode = /^[a-z][a-z0-9_]{0,39}$/;
-const names = new Set(['page_view', 'task_start', 'task_complete', 'task_error', 'export', 'tool_job']);
+const reasons = new Set([
+  'invalid_quantity', 'id_exhausted', 'input_too_long', 'input_empty', 'count',
+  'invalid_unicode', 'input_limit', 'separator', 'output_limit', 'options',
+  'segmentation_unavailable', 'invalid_request', 'invalid_options', 'tool_error'
+]);
+const names = new Set(['task_start', 'task_complete', 'task_error', 'export', 'tool_job']);
 let enabled = false;
 let starts = 0;
 let pendingJob;
@@ -12,39 +15,31 @@ export function track(name, props = {}, leaving = false) {
   const probe = navigator.webdriver === true;
   if (probe) props = {...props, probe: 1};
   const path = location.pathname;
-  (window.__shipsiteEvents ||= []).push({name, path, at: new Date().toISOString()});
-  const body = JSON.stringify({name, path, props, sid: ''});
-  let queued = false;
-  if (leaving) {
-    try { queued = navigator.sendBeacon(endpoint, body); } catch {}
-  }
-  if (!queued) {
-    void fetch(endpoint, {
-      method: 'POST', credentials: 'omit', headers: {'Content-Type': 'application/json'}, body, keepalive: true
-    }).catch(() => {});
-  }
+  try {
+    (window.__shipsiteEvents ||= []).push({name, path, at: new Date().toISOString()});
+  } catch {}
+  try {
+    const body = JSON.stringify({name, path, props, sid: ''});
+    let queued = false;
+    if (leaving) {
+      try {
+        queued = navigator.sendBeacon(endpoint, new Blob([body], {type: 'application/json'}));
+      } catch {}
+    }
+    if (!queued) {
+      void fetch(endpoint, {
+        method: 'POST', credentials: 'omit', headers: {'Content-Type': 'application/json'}, body, keepalive: true
+      }).catch(() => {});
+    }
+  } catch {}
   if (probe) return;
   // One vendor failure must not block the other reporting destinations.
   try { window.gtag?.('event', name, props); } catch {}
-  // The standard Plausible tag already records its canonical pageview.
-  if (name !== 'page_view') {
-    try { window.plausible?.(name, {props}); } catch {}
-  }
+  try { window.plausible?.(name, {props}); } catch {}
   try {
     window.clarity?.('event', name);
     window.clarity?.('set', 'funnel_step', name);
   } catch {}
-}
-
-function pageProps() {
-  let referrer;
-  try { referrer = new URL(document.referrer).hostname; } catch {}
-  if ((referrer && referrer === location.hostname) || performance.getEntriesByType('navigation')[0]?.type === 'reload') return {};
-  const props = {entrance: true};
-  if (referrer && referrer.length <= 253 && /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(referrer)) props.referrer = referrer;
-  const utmSource = new URLSearchParams(location.search).get('utm_source');
-  if (utmSource && sourceCode.test(utmSource.toLowerCase())) props.utm_source = utmSource.toLowerCase();
-  return props;
 }
 
 export function startSiteEvents() {
@@ -54,7 +49,7 @@ export function startSiteEvents() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') finishPending('leave', true);
   });
-  track('page_view', pageProps());
+  // Initialization registers lifecycle hooks only; actions report their own events.
 }
 
 function finishPending(next, leaving = false) {
@@ -74,8 +69,8 @@ export function beginJob(next = 'another') {
   return error => {
     if (finished) return;
     finished = true;
-    const reason = error ? String(error).toLowerCase() : '';
-    const props = error ? {reason: reasonCode.test(reason) ? reason : 'tool_error'} : {};
+    const reason = typeof error === 'string' ? error.toLowerCase() : '';
+    const props = error ? {reason: reasons.has(reason) ? reason : 'tool_error'} : {};
     pendingJob = {outcome: error ? 'error' : 'ok', lane: 'device', ms: Math.round(performance.now() - start), ...props};
     track(error ? 'task_error' : 'task_complete', props);
   };
