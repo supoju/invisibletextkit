@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import worker, {DOMAIN, DEV} from './worker-domain.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
 import settings from './site-settings.json' with {type: 'json'};
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
-const production = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
+const production = existsSync(new URL('./dist/site-analytics.mjs', import.meta.url));
 const previewEntry = '<script type="module" src="/site-events-preview.mjs"></script>';
 const encoded = JSON.stringify(settings.analyticsTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
 const productionEntry = '<script type="module" src="/site-analytics.mjs" data-analytics-tags="' + encoded + '"></script>';
@@ -59,10 +60,35 @@ test('formal release target, D1 binding and product build remain authoritative',
   assert.match(db.database_id, /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
   assert.equal(db.migrations_dir, 'migrations');
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler-domain.jsonc');
-  assert.match(pkg.scripts.build, /^python3 -B build-power\.py preview && node build-measurement\.mjs$/);
+  assert.equal(pkg.scripts.build, 'NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs');
+  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs');
+  assert.match(pkg.scripts.ci, /power-tests\/contract\.py && npm run build && npm test$/);
   assert.match(pkg.scripts.ci, /python3 power-tests\/contract\.py/);
   assert.match(release.build.command, /NEXT_PUBLIC_BUILD_ENV=production/);
   assert.match(release.build.command, /npm run build/);
+});
+
+test('final inventory publishes the shared client and only the selected entry', () => {
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== undefined) {
+    assert.equal(production, process.env.NEXT_PUBLIC_BUILD_ENV === 'production');
+  }
+  const manifest = JSON.parse(read('./build-manifest-zalgo.json'));
+  const selected = production ? 'site-analytics.mjs' : 'site-events-preview.mjs';
+  const excluded = production ? 'site-events-preview.mjs' : 'site-analytics.mjs';
+  assert.equal(existsSync(new URL('./dist/' + excluded, import.meta.url)), false);
+  assert.equal(Object.hasOwn(manifest.files, excluded), false);
+  for (const file of [selected, 'site-events-client.mjs', ...routes.map(route => route.file), guidePath.slice(1) + '.html']) {
+    const source = read('./dist/' + file);
+    assert.equal(manifest.files[file], createHash('sha256').update(source).digest('hex'), file);
+    if (!production) {
+      for (const value of [settings.analyticsTags.ga4, settings.analyticsTags.clarity, settings.analyticsTags.plausible.src]) {
+        assert.equal(source.includes(value), false, file);
+      }
+    }
+  }
+  assert.equal(read('./dist/site-events-client.mjs'), read('./site-events-client.mjs'));
+  if (production) assert.equal(read('./dist/site-analytics.mjs'), read('./site-analytics.mjs'));
+  else assert.match(read('./dist/site-events-preview.mjs'), /startSiteEvents\(\)/);
 });
 
 test('built public documents expose one matching entry and usable modules', async () => {
