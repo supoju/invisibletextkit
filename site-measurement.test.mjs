@@ -76,7 +76,7 @@ test('vendor setup fails closed outside production and for missing or incomplete
 });
 
 test('all public pages and the Worker agree on production gating and CSP', async () => {
-  const production = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
+  const production = existsSync(asset('site-analytics.mjs'));
   for (const route of routes) {
     const html = readFileSync(asset(route.file), 'utf8');
     assert.equal((html.match(/src="\/site-analytics\.mjs"/g) || []).length, Number(production), route.path);
@@ -194,6 +194,125 @@ test('production reporter sends configured vendor events once and never forwards
   client.track('task_start');
   assert.deepEqual(posts.at(-1).props, {probe: 1});
   assert.equal(ga.length, names.length);
+});
+
+function browserFixture(t, options = {}) {
+  const posts = [], scripts = [], listeners = new Map();
+  const listen = (type, fn) => {
+    assert.equal(listeners.has(type), false, 'duplicate listener: ' + type);
+    listeners.set(type, fn);
+  };
+  const nav = {webdriver: true, ...options.navigator};
+  const win = {navigator: nav, __shipsiteAnalyticsConsent: options.consent};
+  const doc = {
+    referrer: options.referrer ?? '', addEventListener: listen,
+    querySelector: () => null,
+    createElement(tag) {
+      assert.equal(tag, 'script');
+      return {attrs: {}, setAttribute(key, value) { this.attrs[key] = value; }};
+    },
+    head: {appendChild: script => scripts.push(script)}
+  };
+  const globals = {
+    window: win, document: doc, navigator: nav, addEventListener: listen,
+    location: {pathname: '/', hostname: DOMAIN, search: options.search ?? ''},
+    performance: {now: () => 10, getEntriesByType: () => [{type: options.navigation ?? 'navigate'}]},
+    fetch: async (url, request) => {
+      assert.equal(url, '/api/_site/events');
+      posts.push(JSON.parse(request.body));
+    }
+  };
+  for (const [key, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, {value, configurable: true});
+    t.after(() => original ? Object.defineProperty(globalThis, key, original) : delete globalThis[key]);
+  }
+  return {posts, scripts, win, doc, nav, consent: detail => listeners.get('shipsite:analytics-consent')({detail})};
+}
+
+for (const [label, navigator] of [['DNT', {doNotTrack: '1'}], ['GPC', {globalPrivacyControl: true}]]) {
+  test(label + ' blocks vendors and every first-party action even after a consent signal', async t => {
+    const b = browserFixture(t, {navigator});
+    const client = await import('./site-events-client.mjs?privacy=' + label);
+    const init = () => initializeAnalytics(settings, b.win, b.doc, 'production');
+    client.startSiteEvents(settings.analyticsTags, init);
+    client.startSiteEvents(settings.analyticsTags, init);
+    b.consent(true);
+    init();
+    client.beginJob()();
+    client.exportResult();
+    await Promise.resolve();
+    assert.deepEqual(b.posts, []);
+    assert.deepEqual(b.scripts, []);
+    assert.equal(b.win.__shipsiteEvents, undefined);
+  });
+}
+
+test('consent starts once, cancels pending outcomes on withdrawal and never replays a visit', async t => {
+  const b = browserFixture(t, {consent: false});
+  const client = await import('./site-events-client.mjs?consent-cycle');
+  const init = () => initializeAnalytics(settings, b.win, b.doc, 'production');
+  client.startSiteEvents(settings.analyticsTags, init);
+  client.startSiteEvents(settings.analyticsTags, init);
+  client.beginJob()();
+  assert.deepEqual(b.posts, []);
+  assert.deepEqual(b.scripts, []);
+  b.consent(true);
+  b.consent(true);
+  assert.equal(b.scripts.length, 3);
+  assert.deepEqual(b.posts.map(row => row.name), ['page_view']);
+  const finish = client.beginJob();
+  client.exportResult();
+  b.consent(false);
+  client.track('export');
+  b.consent(true);
+  finish(null);
+  await Promise.resolve();
+  assert.deepEqual(b.posts.map(row => row.name), ['page_view', 'task_start']);
+  assert.equal(b.scripts.length, 3);
+  client.beginJob()();
+  client.viewResult();
+  client.viewResult();
+  assert.deepEqual(b.posts.map(row => row.name), ['page_view', 'task_start', 'task_start', 'task_complete', 'tool_job']);
+  assert.ok(b.posts.every(row => row.props.probe === 1 && row.sid === ''));
+});
+
+for (const [label, options, expected] of [
+  ['external', {referrer: 'https://example.org/private?token=secret', search: '?utm_source=ChatGPT.com&utm_medium=Referral&utm_campaign=launch-1&utm_content=shipsite:sidebar&input=secret'}, {entrance: true, referrer: 'example.org', utm_source: 'chatgpt.com', utm_medium: 'referral', utm_campaign: 'launch-1', utm_content: 'shipsite:sidebar'}],
+  ['internal', {referrer: 'https://' + DOMAIN + '/about', search: '?utm_source=internal'}, {}],
+  ['reload', {navigation: 'reload', search: '?utm_source=reload'}, {}],
+  ['invalid', {search: '?utm_source=https%3A%2F%2Fsecret.example&utm_medium=a%40b.com&utm_campaign=' + 'x'.repeat(81) + '&utm_content=arbitrary-text'}, {entrance: true}],
+  ['ambiguous', {search: '?utm_source=one&utm_source=two&utm_content=shipsite%3Ahttps%3A%2F%2Fsecret.example'}, {entrance: true}]
+]) test('anonymous entrance attribution: ' + label, async t => {
+  const b = browserFixture(t, options);
+  const client = await import('./site-events-client.mjs?entrance=' + label);
+  client.startSiteEvents();
+  assert.deepEqual(b.posts, [{name: 'page_view', path: '/', props: {...expected, probe: 1}, sid: ''}]);
+  assert.doesNotMatch(JSON.stringify(b.posts), /secret|private|input=|https:|\?/);
+});
+
+test('the final built entry executes once with the shared action module', async t => {
+  const production = existsSync(asset('site-analytics.mjs'));
+  const b = browserFixture(t);
+  const html = readFileSync(asset('index.html'), 'utf8');
+  const entry = html.match(/<script type="module" src="\/(site-(?:analytics|events-preview)\.mjs)"(?: data-analytics-tags="([^"]*)")?><\/script>/);
+  assert.ok(entry);
+  if (production) {
+    const analyticsTags = entry[2].replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    assert.deepEqual(JSON.parse(analyticsTags), settings.analyticsTags);
+    b.doc.querySelector = selector => selector === 'script[src="/site-analytics.mjs"]' ? {dataset: {analyticsTags}} : null;
+  }
+  await import(asset(entry[1]).href);
+  await import(asset(entry[1]).href);
+  const client = await import(asset('site-events-client.mjs').href);
+  assert.equal(b.scripts.length, production ? 3 : 0);
+  assert.deepEqual(b.posts.map(row => row.name), ['page_view']);
+  client.beginJob()();
+  client.exportResult();
+  await Promise.resolve();
+  assert.deepEqual(b.posts.map(row => row.name), ['page_view', 'task_start', 'task_complete', 'tool_job', 'export']);
+  assert.ok(b.posts.every(row => row.props.probe === 1));
+  assert.equal(b.posts[3].props.next, 'download');
 });
 
 test('event POST reaches the existing D1 binding on both hosts and refuses server-only events', async () => {

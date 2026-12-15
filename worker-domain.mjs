@@ -2,7 +2,7 @@
 import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
-import {handleSiteEvent} from './site-events-worker.mjs';
+import {handleEventRequest} from './worker.js';
 import siteConfig from './site-settings.json' with {type:'json'};
 
 const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs','/site-events-preview.mjs']);
@@ -33,13 +33,17 @@ async function guideDocument(request,env){
 
 function measurementCsp(headers,html){
  const csp=headers.get('Content-Security-Policy');
- const production=html.includes(measurementMarker);
- if(!csp||(!production&&!html.includes(previewEntry)))return;
+ const entry=measurementEntry(html);
+ const production=entry.startsWith(measurementMarker);
+ if(!csp||!entry)return;
  const {ga4,gtm,clarity,cloudflare,plausible}=production?(siteConfig.analyticsTags||{}):{};
  const script=[],connect=["'self'"],img=[];
- if(ga4||gtm)script.push('https://www.googletagmanager.com');
+ if(ga4||gtm){
+  const manager='https://www.googletagmanager.com';
+  script.push(manager);connect.push(manager);img.push(manager);
+ }
  if(ga4){
-  const reporting=['https://*.google-analytics.com','https://*.analytics.google.com','https://www.googletagmanager.com'];
+  const reporting=['https://*.google-analytics.com','https://*.analytics.google.com'];
   connect.push(...reporting);img.push(...reporting);
  }
  if(clarity){
@@ -86,9 +90,11 @@ function readPage(request,env,ctx){
 }
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
+ if(!formal&&![DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
+ if(formal&&(url.hostname!==DOMAIN||url.protocol!=='https:'))return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
+ const eventResponse=handleEventRequest(request,env,publicPaths);
+ if(eventResponse)return eventResponse;
  if(!formal){
-  if([DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname)){
-   if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
    if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
@@ -96,11 +102,7 @@ export default {async fetch(request,env,ctx){
    const headers=new Headers(page.headers),body=await page.arrayBuffer();
    if(page.ok&&headers.get('Content-Type')?.includes('text/html'))measurementCsp(headers,new TextDecoder().decode(body));
    return new Response(request.method==='HEAD'?null:body,{status:page.status,headers});
-  }
-  return new Response('Unknown host',{status:403,headers:held});
  }
- if(url.hostname!==DOMAIN||url.protocol!=='https:')return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
- if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
  if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
  if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
  if(['GET','HEAD'].includes(request.method)&&['/robots.txt','/sitemap.xml'].includes(url.pathname)){
