@@ -1,10 +1,9 @@
-const serverOnly = new Set(['purchase', 'refund', 'checkout_started', 'checkout_completed']);
+const serverOnly = new Set(['purchase', 'refund', 'checkout_started', 'checkout_completed', 'checkout_error']);
 const bodyLimit = 8192;
 const visitWindow = 60_000;
 const visitLimit = 120;
 const maxVisits = 8192;
 const visits = new Map();
-const retention = 90 * 24 * 60 * 60 * 1000;
 const eventHeaders = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow',
@@ -86,9 +85,10 @@ function cleanProps(name, props) {
   const checks = name === 'tool_job' ? jobProps : name === 'page_view' ? {...genericProps, ...pageProps} : genericProps;
   let metrics = 0;
   for (const [key, value] of Object.entries(props)) {
+    if (!boolean(value) && !number(value) && !(typeof value === 'string' && value.length <= 253)) return null;
     if (Object.hasOwn(checks, key)) {
-      if (checks[key](value)) clean[key] = value;
-      else if (name !== 'tool_job') return null;
+      if (!checks[key](value)) return null;
+      clean[key] = value;
     } else if (name === 'tool_job') {
       // The plan permits up to four additional numeric measurements, not identifiers.
       if (metrics < 4 && number(value) && /^[a-z][a-z0-9_]{0,39}$/.test(key) &&
@@ -97,10 +97,11 @@ function cleanProps(name, props) {
         clean[key] = value;
         metrics++;
       }
-    } else if (value !== null && !boolean(value) && !number(value) && !(typeof value === 'string' && value.length <= 253)) {
-      return null;
     }
   }
+  if (name === 'task_error' && !clean.reason) return null;
+  if (name === 'tool_job' && (!clean.next || !clean.outcome || !clean.lane || clean.ms === undefined ||
+      (clean.outcome === 'error' && !clean.reason))) return null;
   return clean;
 }
 
@@ -115,7 +116,9 @@ function validate(body) {
   return clean && {name, path, props: JSON.stringify(clean)};
 }
 
+// The host adapter passes its configured D1 binding before dispatching static assets.
 export async function handleSiteEvent(request, db) {
+  if (request.method !== 'POST') return reply(405, 'method_not_allowed', {Allow: 'POST'});
   const now = Date.now();
   if (!withinVisitLimit(request, now)) return reply(429, 'rate_limited', {'Retry-After': '60'});
   let event;
@@ -127,14 +130,11 @@ export async function handleSiteEvent(request, db) {
   if (!event) return reply(400, 'invalid_event');
   try {
     const id = 'evt_' + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
-    const cutoff = new Date(now - retention).toISOString();
     // This site uses the plan's default aggregate mode: never persist a supplied sid.
-    const results = await db.batch([
-      db.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(cutoff),
-      db.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)')
-        .bind(id, event.name, event.path, event.props, new Date(now).toISOString(), '')
-    ]);
-    if (!results[0]?.success || !results[1]?.success || results[1].meta?.changes !== 1) return reply(503, 'events_unavailable');
+    const result = await db.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(id, event.name, event.path, event.props, new Date(now).toISOString(), '')
+      .run();
+    if (result?.success !== true || result.meta?.changes !== 1) return reply(503, 'events_unavailable');
     return reply(204);
   } catch {
     return reply(503, 'events_unavailable');
