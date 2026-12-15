@@ -2,7 +2,7 @@ export const guidePath='/narrow-no-break-space';
 
 const narrow='\u202F';
 const examples=[
- ['0020','Ordinary space',' ','The browser may put kg on the next line.'],
+ ['0020','Ordinary space',' ','The ordinary space allows a line break after 25, so kg can start the next line on its own.'],
  ['00A0','No-break space','\u00A0','The number and unit move together with regular spacing.'],
  ['202F','Narrow no-break space',narrow,'The number and unit move together with a narrower gap.']
 ];
@@ -27,12 +27,18 @@ export function renderGuide(origin){
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${origin}${guidePath}">
 <link rel="stylesheet" href="/style.css">
+<script type="module" src="/narrow-no-break-space-client.mjs"></script>
 <style>
 .space-guide{margin:0;background:#f6f8fc;color:#17243b;font:1rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
 .space-guide *{box-sizing:border-box}
 .space-guide .wrap{width:min(100% - 2rem,60rem);max-width:60rem;margin-inline:auto;padding-inline:0}
 .space-guide a{color:#174eb1;text-decoration:underline;text-underline-offset:.18em}
-.space-guide a:focus-visible,.space-guide textarea:focus-visible{outline:3px solid #205ec9;outline-offset:4px}
+.space-guide a:focus-visible,.space-guide textarea:focus-visible,.space-guide button:focus-visible{outline:3px solid #205ec9;outline-offset:4px}
+.space-guide #copy-narrow-space{max-width:100%;min-height:44px;margin-top:.85rem;padding:.65rem 1rem;border:0;border-radius:.6rem;background:#174eb1;color:white;font:inherit;font-weight:650;white-space:normal;cursor:pointer}
+.space-guide #copy-narrow-space[hidden]{display:none}
+.space-guide #copy-narrow-space:hover{background:#123e8d}
+.space-guide #copy-narrow-space[aria-disabled="true"]{cursor:wait}
+.space-guide #copy-status{font-weight:600;color:#214786}
 .space-guide nav,.space-guide footer{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;padding-block:1.25rem}
 .space-guide nav a:first-child{font-weight:750;margin-right:auto;text-decoration:none}
 .space-guide main{display:block;padding-block:1rem 2rem}
@@ -49,7 +55,7 @@ export function renderGuide(origin){
 .space-guide .space-card{min-width:0;padding:1rem;background:#f6f8fc;border:1px solid #dee6f1;border-radius:.75rem}
 .space-guide .space-card h3{margin-bottom:.3rem}
 .space-guide code{font:600 .96em/1.5 ui-monospace,monospace;color:#214786;background:#edf3ff;border-radius:.25rem;padding:.1em .25em}
-.space-guide .space-column{box-sizing:content-box;width:8.4ch;padding:.45em;margin:1rem 0;background:white;border:1px dashed #8095b6;border-radius:.35rem;font:20px/1.45 Arial,sans-serif;color:#14233e;letter-spacing:normal;word-spacing:normal;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
+.space-guide .space-column{box-sizing:content-box;width:8ch;max-width:calc(100% - .9em - 2px);padding:.45em;margin:1rem 0;background:white;border:1px dashed #8095b6;border-radius:.35rem;font:20px/1.45 Arial,sans-serif;color:#14233e;letter-spacing:normal;word-spacing:normal;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
 .space-guide .space-column span{display:inline;white-space:normal;word-break:normal;overflow-wrap:normal}
 .space-guide dl{margin:.75rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem}
 .space-guide dt{font-weight:600}
@@ -66,12 +72,14 @@ export function renderGuide(origin){
 <h2 id="copy-heading">Copy one narrow no-break space</h2>
 <label for="copy-space">One character · U+202F</label>
 <textarea id="copy-space" rows="1" readonly spellcheck="false" aria-describedby="copy-help">${narrow}</textarea>
-<p id="copy-help">The field looks blank, but it contains exactly one space. Click inside it, press Ctrl+A or Cmd+A, then copy with Ctrl+C or Cmd+C. On a phone, touch and hold inside the field, choose Select All, then Copy.</p>
+<button id="copy-narrow-space" type="button" hidden aria-describedby="copy-help">Copy U+202F</button>
+<p id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p id="copy-help">The field looks blank, but it contains exactly one narrow no-break space. To copy manually, click inside the field, press Ctrl+A or Cmd+A, then Ctrl+C or Cmd+C. On a phone, touch and hold inside the field, choose Select All, then Copy.</p>
 <p>Paste it between a number and a unit in place of the ordinary space. The field contains the character itself, not an escape sequence.</p>
 </section>
 <section class="panel" aria-labelledby="compare-heading">
 <h2 id="compare-heading">What happens at the end of a line?</h2>
-<p>Each narrow box contains the same label, number and unit. Only the space between 25 and kg changes. Your browser decides where to wrap the text.</p>
+<p>Each box uses the same width, font, label, number and unit. Only the space between 25 and kg changes. Watch where your browser wraps the text: an ordinary space (U+0020) lets kg move to the next line alone, while a no-break space keeps the whole measurement together.</p>
 <div class="cards">${cards}</div>
 <p>Both no-break spaces normally keep 25 and kg together. U+202F is intended to be narrower than U+00A0, but the exact gap depends on the font. Some fonts make them look almost identical. Font metrics and the app’s line-breaking rules can also change where the text wraps.</p>
 </section>
