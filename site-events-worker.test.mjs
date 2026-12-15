@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import worker, {DEV, DOMAIN} from './worker-domain.mjs';
+import {handleSiteEvent} from './site-events-worker.mjs';
 
 const route = '/api/_site/events';
 const payload = {name: 'page_view', path: '/', props: {entrance: true, probe: 1}, sid: ''};
@@ -10,16 +13,19 @@ const send = (env, body = payload, host = DOMAIN, visit = 'worker-event-tests') 
   body: typeof body === 'string' ? body : JSON.stringify(body)
 }), env);
 
-function fixture(batchResult) {
+function fixture(runResult) {
   const writes = [];
   let assetCalls = 0;
   const env = {
     ASSETS: {fetch: async () => { assetCalls++; return new Response(null, {status: 405}); }},
     DB: {
-      prepare(sql) { return {bind: (...params) => ({sql, params})}; },
-      async batch(statements) {
-        writes.push(statements);
-        return batchResult ? batchResult() : [{success: true}, {success: true, meta: {changes: 1}}];
+      prepare(sql) {
+        return {bind: (...params) => ({
+          async run() {
+            writes.push({sql, params});
+            return runResult ? runResult() : {success: true, meta: {changes: 1}};
+          }
+        })};
       }
     }
   };
@@ -34,9 +40,9 @@ for (const host of [DOMAIN, DEV, 'localhost']) test(`event POST at ${host} reach
   assert.match(res.headers.get('x-robots-tag'), /noindex/);
   assert.equal(f.assetCalls, 0);
   assert.equal(f.writes.length, 1);
-  const [cleanup, insert] = f.writes[0];
-  assert.equal(cleanup.sql, 'DELETE FROM shipsite_events WHERE occurred_at < ?');
-  assert.match(insert.sql, /^INSERT INTO shipsite_events .* VALUES \(\?, \?, \?, \?, \?, \?\)$/);
+  const insert = f.writes[0];
+  assert.equal(insert.sql, 'INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)');
+  assert.equal(insert.params.length, 6);
   const [id, name, path, props, at, sid] = insert.params;
   assert.match(id, /^evt_[0-9a-f]{16}$/);
   assert.equal(name, payload.name);
@@ -44,7 +50,8 @@ for (const host of [DOMAIN, DEV, 'localhost']) test(`event POST at ${host} reach
   assert.deepEqual(JSON.parse(props), payload.props);
   assert.equal(sid, '');
   assert.ok(Date.parse(at) >= before && Date.parse(at) <= Date.now());
-  assert.equal(Date.parse(at) - Date.parse(cleanup.params[0]), 90 * 86_400_000);
+  assert.equal(new Date(at).toISOString(), at);
+  assert.equal(await res.text(), '');
 });
 
 test('invalid or server-only events do not write', async () => {
@@ -52,8 +59,18 @@ test('invalid or server-only events do not write', async () => {
   const invalid = [
     '{', ' '.repeat(8193), [], {...payload, name: 'BAD'}, {...payload, path: '//other.example'},
     {...payload, path: '/?secret=yes'}, {...payload, props: []}, {...payload, props: {entrance: {value: true}}},
-    {...payload, sid: 'invalid'},
-    ...['purchase', 'refund', 'checkout_started', 'checkout_completed'].map(name => ({...payload, name}))
+    {...payload, sid: 'invalid'}, {...payload, sid: null}, {...payload, name: 'a'},
+    {...payload, name: 'a'.repeat(41)}, {...payload, path: '/bad#fragment'},
+    {...payload, path: 'https://other.example/'}, {...payload, path: '/' + 'a'.repeat(512)},
+    {...payload, props: null}, {...payload, props: {entrance: 'true'}},
+    {...payload, props: {unknown: [1]}}, {...payload, props: {unknown: 'a'.repeat(254)}},
+    {...payload, props: Object.fromEntries(Array.from({length: 25}, (_, i) => [`p${i}`, i]))},
+    {...payload, name: 'task_error', props: {}},
+    {...payload, name: 'task_error', props: {reason: 'visitor supplied text'}},
+    {...payload, name: 'tool_job', props: {outcome: 'ok', next: 'leave', ms: -1, lane: 'device'}},
+    {...payload, name: 'tool_job', props: {outcome: 'error', next: 'leave', ms: 1, lane: 'device'}},
+    {...payload, name: 'tool_job', props: {outcome: 'ok', next: 'leave', ms: 1, lane: 'device', extra: {}}},
+    ...['purchase', 'refund', 'checkout_started', 'checkout_completed', 'checkout_error'].map(name => ({...payload, name}))
   ];
   for (const body of invalid) assert.equal((await send(f.env, body)).status, 400);
   assert.equal(f.writes.length, 0);
@@ -67,7 +84,7 @@ test('aggregate events retain funnel tags but not identifiers or visitor content
     ...kept, attempt_id: 'attempt-123', ref: 'abcdef0123456789', checkout_reference: 'checkout-123', input: 'person@example.com'
   }};
   assert.equal((await send(f.env, event)).status, 204);
-  const params = f.writes[0][1].params;
+  const params = f.writes[0].params;
   assert.deepEqual(JSON.parse(params[3]), kept);
   assert.equal(params[5], '');
 });
@@ -77,16 +94,92 @@ test('tool_job drops unrecognized content and keeps at most four extra numeric m
   const kept = {outcome: 'ok', next: 'download', ms: 3, lane: 'device', a: 1, b: 2, c: 3, d: 4};
   const event = {...payload, name: 'tool_job', props: {...kept, e: 5, filename: 'private.txt', input_id: 123}};
   assert.equal((await send(f.env, event)).status, 204);
-  assert.deepEqual(JSON.parse(f.writes[0][1].params[3]), kept);
+  assert.deepEqual(JSON.parse(f.writes[0].params[3]), kept);
 });
 
 test('D1 failure or missing binding never returns success', async () => {
   const failed = fixture(() => { throw new Error('unavailable'); });
-  const refused = fixture(() => [{success: true}, {success: false}]);
-  const unchanged = fixture(() => [{success: true}, {success: true, meta: {changes: 0}}]);
-  for (const env of [failed.env, refused.env, unchanged.env, {}]) {
-    assert.equal((await send(env)).status, 503);
+  const refused = fixture(() => ({success: false, meta: {changes: 1}}));
+  const unchanged = fixture(() => ({success: true, meta: {changes: 0}}));
+  const unconfirmed = fixture(() => ({success: true}));
+  const missing = fixture(() => undefined);
+  for (const env of [failed.env, refused.env, unchanged.env, unconfirmed.env, missing.env, {}, {DB: {}}]) {
+    const res = await send(env);
+    assert.equal(res.status, 503);
+    assert.deepEqual(await res.json(), {error: 'events_unavailable'});
   }
+});
+
+test('handler accepts the bound database independently of its environment key', async () => {
+  const f = fixture();
+  const env = {SITE_DATA: f.env.DB};
+  const url = `https://${DOMAIN}${route}`;
+  const get = await handleSiteEvent(new Request(url), env.SITE_DATA);
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get('allow'), 'POST');
+  assert.equal(f.writes.length, 0);
+  for (const [name, props] of [
+    ['page_view', {entrance: true, referrer: 'example.org', utm_source: 'chatgpt.com'}],
+    ['task_start', {retry: true, probe: 1}], ['task_complete', {}],
+    ['task_error', {reason: 'tool_error'}], ['export', {format: 'text'}],
+    ['tool_job', {outcome: 'error', reason: 'tool_error', next: 'leave', ms: 0, lane: 'device', probe: 1}]
+  ]) {
+    const request = new Request(url, {method: 'POST', headers: {'Content-Type': name === 'tool_job' ? 'text/plain;charset=UTF-8' : 'application/json'}, body: JSON.stringify({name, path: '/', props, sid: ''})});
+    const response = await handleSiteEvent(request, env.SITE_DATA);
+    assert.equal(response.status, 204);
+    const {params} = f.writes.at(-1);
+    assert.equal(params[1], name);
+    assert.deepEqual(JSON.parse(params[3]), props);
+  }
+  assert.equal(f.writes.length, 6);
+  assert.equal(new Set(f.writes.map(write => write.params[0])).size, 6);
+});
+
+test('rejects missing, malformed UTF-8 and oversized JSON bodies before writing', async () => {
+  const f = fixture();
+  const json = JSON.stringify(payload);
+  for (const body of [undefined, new Uint8Array([0xff, 0xfe]), json + ' '.repeat(8193), JSON.stringify({...payload, extra: '界'.repeat(3000)})]) {
+    const request = new Request(`https://${DOMAIN}${route}`, {method: 'POST', body});
+    assert.equal((await handleSiteEvent(request, f.env.DB)).status, 400);
+  }
+  assert.equal(f.writes.length, 0);
+});
+
+test('existing additive migration supports the parameterized insert and preserves older rows', async () => {
+  const migration = readFileSync(new URL('./migrations/0001_shipsite_events.sql', import.meta.url), 'utf8');
+  const handler = readFileSync(new URL('./site-events-worker.mjs', import.meta.url), 'utf8');
+  const statements = migration.split(';').map(sql => sql.trim()).filter(Boolean);
+  assert.equal(statements.length, 2);
+  assert.match(statements[0], /^CREATE TABLE (?:IF NOT EXISTS )?shipsite_events\s*\(/i);
+  assert.match(statements[1], /^CREATE INDEX (?:IF NOT EXISTS )?shipsite_events_occurred_at_idx ON shipsite_events\s*\(occurred_at\)$/i);
+  assert.doesNotMatch(migration, /\b(?:DELETE|DROP|TRIGGER|ALTER|UPDATE|REPLACE)\b/i);
+  assert.doesNotMatch(handler, /\b(?:DELETE\s+FROM|CREATE\s+TRIGGER|DROP\s+TABLE|retention|cutoff|scheduled)\b/i);
+  const f = fixture();
+  const path = "/guide/it's-text";
+  assert.equal((await send(f.env, {...payload, path})).status, 204);
+  assert.equal(f.writes.length, 1);
+  const {sql, params} = f.writes[0];
+  assert.ok(!sql.includes(path));
+  assert.match(params[0], /^evt_[0-9a-f]{16}$/);
+  const result = execFileSync('python3', ['-c', `
+import json, sqlite3, sys
+args = json.load(sys.stdin)
+db = sqlite3.connect(':memory:')
+db.executescript(args['migration'])
+columns = db.execute('PRAGMA table_info(shipsite_events)').fetchall()
+assert [c[1] for c in columns] == ['id', 'name', 'path', 'props', 'occurred_at', 'sid']
+assert all(c[2].upper() == 'TEXT' for c in columns)
+assert columns[0][5] == 1
+assert [c[2] for c in db.execute('PRAGMA index_info(shipsite_events_occurred_at_idx)')] == ['occurred_at']
+assert not db.execute("SELECT 1 FROM sqlite_master WHERE type = 'trigger'").fetchall()
+old = ['evt_0000000000000000', 'page_view', '/', '{}', '2000-01-01T00:00:00.000Z', '']
+db.execute(args['sql'], old)
+assert db.execute(args['sql'], args['params']).rowcount == 1
+assert db.execute('SELECT COUNT(*) FROM shipsite_events').fetchone()[0] == 2
+assert list(db.execute('SELECT * FROM shipsite_events WHERE id = ?', [old[0]]).fetchone()) == old
+print(json.dumps(db.execute('SELECT * FROM shipsite_events WHERE id = ?', [args['params'][0]]).fetchone()))
+`], {input: JSON.stringify({migration, sql, params}), encoding: 'utf8'});
+  assert.deepEqual(JSON.parse(result), params);
 });
 
 test('a saturated QA visitor does not block another visitor', async () => {
