@@ -5,13 +5,28 @@ import {guidePath,renderGuide,addGuideLink} from './narrow-no-break-space.mjs';
 import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
 
-const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs']);
+const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs','/site-events-preview.mjs']);
 const measurementMarker='<script type="module" src="/site-analytics.mjs" data-analytics-tags=';
+const previewEntry='<script type="module" src="/site-events-preview.mjs"></script>';
 
-function measurementCsp(headers){
+// The generated home document carries the build decision. The guide is the
+// only public page rendered dynamically instead of coming from that build.
+async function guideDocument(request,env){
+ const html=renderGuide('https://'+DEV);
+ const home=await env.ASSETS.fetch(new Request(new URL('/index.html',request.url)));
+ if(!home.ok)return html;
+ const source=await home.text();
+ const entry=source.match(/<script type="module" src="\/site-analytics\.mjs" data-analytics-tags="[^"]*"><\/script>/)?.[0]
+  ||(source.includes(previewEntry)?previewEntry:'');
+ if(!entry)return html;
+ return html.replace(/<main(?=[\s>])/,'<main data-clarity-mask="true"').replace('</head>',()=>entry+'</head>');
+}
+
+function measurementCsp(headers,html){
  const csp=headers.get('Content-Security-Policy');
- if(!csp)return;
- const {ga4,gtm,clarity,cloudflare,plausible}=siteConfig.analyticsTags;
+ const production=html.includes(measurementMarker);
+ if(!csp||(!production&&!html.includes(previewEntry)))return;
+ const {ga4,gtm,clarity,cloudflare,plausible}=production?(siteConfig.analyticsTags||{}):{};
  const script=[],connect=["'self'"],img=[];
  if(ga4||gtm)script.push('https://www.googletagmanager.com');
  if(ga4){
@@ -20,7 +35,7 @@ function measurementCsp(headers){
  }
  if(clarity){
   script.push('https://www.clarity.ms','https://scripts.clarity.ms');
-  connect.push('https://*.clarity.ms');img.push('https://*.clarity.ms');
+  connect.push('https://*.clarity.ms','https://c.bing.com');img.push('https://*.clarity.ms','https://c.bing.com');
  }
  if(cloudflare){
   script.push('https://static.cloudflareinsights.com');connect.push('https://cloudflareinsights.com');
@@ -57,7 +72,7 @@ const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Con
 async function readPage(request,env,ctx){
  const url=new URL(request.url);
  if(request.method==='GET'&&url.pathname===guidePath){
-  return new Response(renderGuide('https://'+DEV),{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
+  return new Response(await guideDocument(request,env),{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
  }
  const response=await accepted.fetch(request,env,ctx);
  if(request.method!=='GET'||url.pathname!=='/about'||response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
@@ -75,7 +90,7 @@ export default {async fetch(request,env,ctx){
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
    const page=await readPage(new Request(url,{method:'GET'}),env,ctx);
    const headers=new Headers(page.headers),body=await page.arrayBuffer();
-   if(page.ok&&headers.get('Content-Type')?.includes('text/html')&&new TextDecoder().decode(body).includes(measurementMarker))measurementCsp(headers);
+   if(page.ok&&headers.get('Content-Type')?.includes('text/html'))measurementCsp(headers,new TextDecoder().decode(body));
    return new Response(request.method==='HEAD'?null:body,{status:page.status,headers});
   }
   return new Response('Unknown host',{status:403,headers:held});
@@ -101,7 +116,7 @@ export default {async fetch(request,env,ctx){
  // Formal origin replacement is isolated to HTML. No stale content validators survive transformed bytes.
  if(headers.get('Content-Type')?.includes('text/html')&&(request.method!=='HEAD'||readDocument)){
   let html=(await response.text()).replaceAll('https://'+DEV,'https://'+DOMAIN);
-  if(indexable&&html.includes(measurementMarker))measurementCsp(headers);
+  if(indexable)measurementCsp(headers,html);
   if(indexable)html=html.replace('<meta name="robots" content="noindex, nofollow">','<meta name="robots" content="index, follow">');
   for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
   return new Response(request.method==='HEAD'?null:html,{status:response.status,headers});
