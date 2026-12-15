@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath, renderGuide, addGuideLink} from './narrow-no-break-space.mjs';
 import {DEV, measurementEntry} from './worker-domain.mjs';
+import {applyReleaseOverlay} from './build-release-overlay.mjs';
 
 // Run after the accepted product and measurement builds. Only generated
 // documents are overlaid; the inherited route tables and locks stay intact.
@@ -36,6 +37,9 @@ for (const path of ['/', '/text-repeater', '/text-cleaner', '/about']) {
   writeFileSync(asset(route.file), linked);
   changed.push(route.file);
 }
+
+// Apply product overlays after the guide, before hashing final document bytes.
+changed.push(...applyReleaseOverlay());
 
 // Keep the final asset inventory truthful, including the two new files.
 const manifestPath = new URL('./build-manifest-zalgo.json', import.meta.url);
