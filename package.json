@@ -9,7 +9,7 @@
     "build": "node tools/build.mjs preview",
     "test": "node --test app/tests/*.test.mjs batch-tests/copy.test.mjs batch-tests/negative.test.mjs batch-tests/session.test.mjs fancy-tests/*.test.mjs fancy-r7-regression/*.test.mjs zalgo-tests/*.test.mjs power-tests/*.test.mjs domain.test.mjs indexing.test.mjs",
     "ci": "npm run check && npm run build && npm test && python3 power-tests/contract.py",
-    "deploy": "wrangler deploy --config wrangler-domain.jsonc"
+    "deploy": "wrangler deploy --config wrangler-domain.jsonc --define SITE_BUILD_MODE:\\\"production\\\""
   },
   "devDependencies": {"wrangler": "4.173.0"}
 }

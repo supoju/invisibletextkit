@@ -30,6 +30,6 @@
   },
   "logpush": false,
   "build": {
-    "command": "node tools/build.mjs production"
+    "command": "node tools/build.mjs preview"
   }
 }
