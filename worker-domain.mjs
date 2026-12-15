@@ -127,18 +127,49 @@ async function ingestEvent(request,env,url,formal){
   return eventReply(204);
  }catch{return eventReply(503);}
 }
+const legacyPreviewHosts=new Set([DEV,'127.0.0.1','localhost','[::1]']);
+function isolatedPreviewHost(url,env){
+ const host=env.SITE_PREVIEW_HOST;
+ if(env.SITE_EVENTS_PREVIEW!=='1'||typeof host!=='string'||host.length>253)return false;
+ if(url.protocol!=='https:'||url.port||url.hostname!==host)return false;
+ if(host===DOMAIN||host==='www.'+DOMAIN||legacyPreviewHosts.has(host))return false;
+ // A single DNS hostname from the deployment binding, never a request override or pattern.
+ return /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host);
+}
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
  if(!formal){
-  if(![DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
-  if(url.pathname===eventsPath)return ingestEvent(request,env,url,false);
-  const preview=await accepted.fetch(request,env,ctx);
-  if(env.SITE_EVENTS_PREVIEW!=='1'||!preview.headers.get('Content-Type')?.includes('text/html'))return preview;
+  const isolated=isolatedPreviewHost(url,env);
+  if(!isolated&&!legacyPreviewHosts.has(url.hostname))return new Response('Unknown host',{status:403,headers:held});
+  if(url.pathname===eventsPath){
+   if(!isolated&&env.SITE_PREVIEW_HOST&&env.SITE_EVENTS_PREVIEW==='1')return eventReply(503);
+   return ingestEvent(request,env,url,false);
+  }
+  // The frozen router accepts only its original hosts. Adapt internally without
+  // forwarding request headers or changing the origin used for event validation.
+  let routed=request;
+  if(isolated){
+   const internal=new URL(url);
+   internal.hostname=DEV;
+   routed=new Request(internal,{method:request.method});
+  }
+  const preview=await accepted.fetch(routed,env,ctx);
+  const htmlResponse=preview.headers.get('Content-Type')?.includes('text/html');
+  if(!isolated&&(env.SITE_EVENTS_PREVIEW!=='1'||env.SITE_PREVIEW_HOST||!htmlResponse))return preview;
   const headers=new Headers(preview.headers);
+  if(isolated){
+   headers.set('X-Robots-Tag',held['X-Robots-Tag']);
+   const location=headers.get('Location');
+   if(location&&new URL(location,url).origin==='https://'+DEV)headers.set('Location',location.replace('https://'+DEV,url.origin));
+  }
   const csp=headers.get('Content-Security-Policy');
-  if(!csp)return preview;
-  headers.set('Content-Security-Policy',csp.replace(/(^|;\s*)connect-src 'none'(?=;|$)/,'$1connect-src '+url.origin+eventsPath));
-  return new Response(preview.body,{status:preview.status,headers});
+  if(htmlResponse&&csp)headers.set('Content-Security-Policy',csp.replace(/(^|;\s*)connect-src 'none'(?=;|$)/,'$1connect-src '+url.origin+eventsPath));
+  if(isolated&&htmlResponse&&request.method!=='HEAD'){
+   const html=(await preview.text()).replaceAll('https://'+DEV,url.origin);
+   for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
+   return new Response(html,{status:preview.status,headers});
+  }
+  return new Response(request.method==='HEAD'?null:preview.body,{status:preview.status,headers});
  }
  if(url.hostname!==DOMAIN||url.protocol!=='https:')return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
  if(url.pathname===eventsPath)return ingestEvent(request,env,url,true);
