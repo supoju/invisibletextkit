@@ -6,8 +6,8 @@
   "engines": {"node": ">=22 <25"},
   "scripts": {
     "check": "python3 tools/check-source.py",
-    "build": "python3 -B build-power.py preview",
-    "test": "node --test app/tests/*.test.mjs batch-tests/copy.test.mjs batch-tests/negative.test.mjs batch-tests/session.test.mjs fancy-tests/*.test.mjs fancy-r7-regression/*.test.mjs zalgo-tests/*.test.mjs power-tests/*.test.mjs domain.test.mjs indexing.test.mjs",
+    "build": "python3 -B build-power.py preview && node build-measurement.mjs",
+    "test": "node --test app/tests/*.test.mjs batch-tests/copy.test.mjs batch-tests/negative.test.mjs batch-tests/session.test.mjs fancy-tests/*.test.mjs fancy-r7-regression/*.test.mjs zalgo-tests/*.test.mjs power-tests/*.test.mjs domain.test.mjs indexing.test.mjs site-measurement.test.mjs site-events-worker.test.mjs site-measurement-integration.test.mjs",
     "ci": "npm run check && npm run build && npm test && python3 power-tests/contract.py",
     "deploy": "wrangler deploy --config wrangler-domain.jsonc"
   },
