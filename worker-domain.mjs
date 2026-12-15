@@ -1,7 +1,7 @@
 // Authorized domain adapter. Underlying accepted tool implementation is unchanged.
 import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
-import {guidePath,renderGuide,addGuideLink} from './narrow-no-break-space.mjs';
+import {guidePath} from './narrow-no-break-space.mjs';
 import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
 
@@ -9,17 +9,26 @@ const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs'
 const measurementMarker='<script type="module" src="/site-analytics.mjs" data-analytics-tags=';
 const previewEntry='<script type="module" src="/site-events-preview.mjs"></script>';
 
-// The generated home document carries the build decision. The guide is the
-// only public page rendered dynamically instead of coming from that build.
-async function guideDocument(request,env){
- const html=renderGuide('https://'+DEV);
- const home=await env.ASSETS.fetch(new Request(new URL('/index.html',request.url)));
- if(!home.ok)return html;
- const source=await home.text();
- const entry=source.match(/<script type="module" src="\/site-analytics\.mjs" data-analytics-tags="[^"]*"><\/script>/)?.[0]
+// The generated home document remains authoritative for measurement, including
+// when the same preview artifact is served through the formal host adapter.
+export function measurementEntry(source){
+ return source.match(/<script type="module" src="\/site-analytics\.mjs" data-analytics-tags="[^"]*"><\/script>/)?.[0]
   ||(source.includes(previewEntry)?previewEntry:'');
- if(!entry)return html;
- return html.replace(/<main(?=[\s>])/,'<main data-clarity-mask="true"').replace('</head>',()=>entry+'</head>');
+}
+const guideClient='/narrow-no-break-space-client.mjs';
+async function guideDocument(request,env){
+ const asset=path=>env.ASSETS.fetch(new Request(new URL(path,request.url)));
+ try{
+  const [page,home]=await Promise.all([asset(guidePath+'.html'),asset('/index.html')]);
+  if(page.status!==200)throw new Error('Guide unavailable');
+  const html=await page.text();
+  const builtEntry=measurementEntry(html);
+  const entry=home.status===200?measurementEntry(await home.text()):'';
+  if(!builtEntry||!html.includes('id="copy-space"'))throw new Error('Invalid guide document');
+  return new Response(html.replace(builtEntry,()=>entry),{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
+ }catch{
+  return new Response('Page temporarily unavailable',{status:503,headers:{...securityHeaders,'Content-Type':'text/plain; charset=utf-8'}});
+ }
 }
 
 function measurementCsp(headers,html){
@@ -60,8 +69,10 @@ function measurementCsp(headers,html){
  headers.set('Content-Security-Policy',directives.join('; '));
 }
 
-async function measurementAsset(request,env){
- const asset=await env.ASSETS.fetch(new Request(request.url,{method:request.method}));
+async function scriptAsset(request,env){
+ const url=new URL(request.url);
+ if(url.pathname===guideClient)url.search='';
+ const asset=await env.ASSETS.fetch(new Request(url,{method:request.method}));
  if(!asset.ok)return new Response(null,{status:asset.status,headers:held});
  return new Response(request.method==='HEAD'?null:asset.body,{headers:{...held,'Content-Type':'text/javascript; charset=utf-8'}});
 }
@@ -69,23 +80,16 @@ const publicPaths=new Set([...routes.map(r=>r.path),guidePath]);
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-async function readPage(request,env,ctx){
- const url=new URL(request.url);
- if(request.method==='GET'&&url.pathname===guidePath){
-  return new Response(await guideDocument(request,env),{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
- }
- const response=await accepted.fetch(request,env,ctx);
- if(request.method!=='GET'||url.pathname!=='/about'||response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
- const headers=new Headers(response.headers);
- for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
- return new Response(addGuideLink(await response.text()),{headers});
+function readPage(request,env,ctx){
+ if(request.method==='GET'&&new URL(request.url).pathname===guidePath)return guideDocument(request,env);
+ return accepted.fetch(request,env,ctx);
 }
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
  if(!formal){
   if([DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname)){
    if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
-   if(['GET','HEAD'].includes(request.method)&&measurementAssets.has(url.pathname))return measurementAsset(request,env);
+   if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
    const page=await readPage(new Request(url,{method:'GET'}),env,ctx);
@@ -97,7 +101,7 @@ export default {async fetch(request,env,ctx){
  }
  if(url.hostname!==DOMAIN||url.protocol!=='https:')return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
  if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
- if(['GET','HEAD'].includes(request.method)&&measurementAssets.has(url.pathname))return measurementAsset(request,env);
+ if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
  if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
  if(['GET','HEAD'].includes(request.method)&&['/robots.txt','/sitemap.xml'].includes(url.pathname)){
   const sitemap=url.pathname==='/sitemap.xml';
