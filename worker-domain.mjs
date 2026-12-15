@@ -1,6 +1,7 @@
 // Authorized domain adapter. Underlying accepted tool implementation is unchanged.
-import accepted from './worker-zalgo.mjs';
+import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
+import {guidePath,renderGuide,addGuideLink} from './narrow-no-break-space.mjs';
 import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
 
@@ -49,18 +50,30 @@ async function measurementAsset(request,env){
  if(!asset.ok)return new Response(null,{status:asset.status,headers:held});
  return new Response(request.method==='HEAD'?null:asset.body,{headers:{...held,'Content-Type':'text/javascript; charset=utf-8'}});
 }
-const publicPaths=new Set(routes.map(r=>r.path));
+const publicPaths=new Set([...routes.map(r=>r.path),guidePath]);
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+async function readPage(request,env,ctx){
+ const url=new URL(request.url);
+ if(request.method==='GET'&&url.pathname===guidePath){
+  return new Response(renderGuide('https://'+DEV),{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
+ }
+ const response=await accepted.fetch(request,env,ctx);
+ if(request.method!=='GET'||url.pathname!=='/about'||response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
+ const headers=new Headers(response.headers);
+ for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
+ return new Response(addGuideLink(await response.text()),{headers});
+}
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
  if(!formal){
   if([DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname)){
    if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
    if(['GET','HEAD'].includes(request.method)&&measurementAssets.has(url.pathname))return measurementAsset(request,env);
+   if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
-   const page=await accepted.fetch(new Request(url,{method:'GET'}),env,ctx);
+   const page=await readPage(new Request(url,{method:'GET'}),env,ctx);
    const headers=new Headers(page.headers),body=await page.arrayBuffer();
    if(page.ok&&headers.get('Content-Type')?.includes('text/html')&&new TextDecoder().decode(body).includes(measurementMarker))measurementCsp(headers);
    return new Response(request.method==='HEAD'?null:body,{status:page.status,headers});
@@ -70,15 +83,16 @@ export default {async fetch(request,env,ctx){
  if(url.hostname!==DOMAIN||url.protocol!=='https:')return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
  if(request.method==='POST'&&url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB);
  if(['GET','HEAD'].includes(request.method)&&measurementAssets.has(url.pathname))return measurementAsset(request,env);
+ if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
  if(['GET','HEAD'].includes(request.method)&&['/robots.txt','/sitemap.xml'].includes(url.pathname)){
   const sitemap=url.pathname==='/sitemap.xml';
-  const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>https://'+DOMAIN+r.path+'</loc></url>').join('')+'</urlset>':'User-agent: *\nAllow: /\nSitemap: https://'+DOMAIN+'/sitemap.xml\n';
+  const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...publicPaths].map(path=>'<url><loc>https://'+DOMAIN+path+'</loc></url>').join('')+'</urlset>':'User-agent: *\nAllow: /\nSitemap: https://'+DOMAIN+'/sitemap.xml\n';
   return new Response(request.method==='HEAD'?null:body,{status:200,headers:{...held,'X-Robots-Tag':'index, follow','Content-Type':sitemap?'application/xml; charset=utf-8':'text/plain; charset=utf-8'}});
  }
  const internal=new URL(url);internal.hostname=DEV;internal.port='';
  // Read the shared document for public HEAD as well, so its CSP matches GET.
  const readDocument=request.method==='HEAD'&&publicPaths.has(url.pathname);
- const response=await accepted.fetch(new Request(internal,{method:readDocument?'GET':request.method}),env,ctx);
+ const response=await readPage(new Request(internal,{method:readDocument?'GET':request.method}),env,ctx);
  const headers=new Headers(response.headers);
  const indexable=response.status===200&&publicPaths.has(url.pathname);
  if(indexable)headers.set('X-Robots-Tag','index, follow');
