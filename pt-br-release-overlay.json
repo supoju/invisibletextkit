@@ -1,0 +1,7 @@
+{
+  "canonicalPath": "/pt-br",
+  "inheritedPath": "/pt-BR/",
+  "heading": "Caractere invisível para copiar e colar",
+  "entryPages": ["index.html", "text-repeater.html", "text-cleaner.html"],
+  "returnLinks": [["/", "Página inicial em inglês"], ["/#inspect", "Conferir texto na página inicial"], ["/text-cleaner", "Limpar texto (em inglês)"], ["/text-repeater", "Repetir texto (em inglês)"]]
+}

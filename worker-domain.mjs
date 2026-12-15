@@ -2,6 +2,7 @@
 import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
+import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
 import {handleEventRequest} from './worker.js';
 import siteConfig from './site-settings.json' with {type:'json'};
 
@@ -80,20 +81,32 @@ async function scriptAsset(request,env){
  if(!asset.ok)return new Response(null,{status:asset.status,headers:held});
  return new Response(request.method==='HEAD'?null:asset.body,{headers:{...held,'Content-Type':'text/javascript; charset=utf-8'}});
 }
-const publicPaths=new Set([...routes.map(r=>r.path),guidePath]);
+const {canonicalPath:ptHome,inheritedPath:ptInherited}=ptRelease;
+const ptRedirects=new Set([ptHome+'/',ptInherited.slice(0,-1)]);
+// Keep the existing sitemap inventory until canonical entry publication.
+const sitemapPaths=[...routes.map(r=>r.path),guidePath];
+const publicPaths=new Set([...sitemapPaths,ptHome]);
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 function readPage(request,env,ctx){
- if(request.method==='GET'&&new URL(request.url).pathname===guidePath)return guideDocument(request,env);
+ const url=new URL(request.url);
+ if(request.method==='GET'&&url.pathname===guidePath)return guideDocument(request,env);
+ if(['GET','HEAD'].includes(request.method)&&url.pathname===ptHome){
+  // Both host adapters use the inherited tool document and its security headers.
+  url.pathname=ptInherited;
+  return accepted.fetch(new Request(url,{method:request.method}),env,ctx);
+ }
  return accepted.fetch(request,env,ctx);
 }
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url),formal=[DOMAIN,'www.'+DOMAIN].includes(url.hostname);
  if(!formal&&![DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
- if(formal&&(url.hostname!==DOMAIN||url.protocol!=='https:'))return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+url.pathname+url.search}});
+ const redirectPt=['GET','HEAD'].includes(request.method)&&ptRedirects.has(url.pathname);
+ if(formal&&(url.hostname!==DOMAIN||url.protocol!=='https:'))return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+(redirectPt?ptHome:url.pathname)+url.search}});
  const eventResponse=handleEventRequest(request,env,publicPaths);
  if(eventResponse)return eventResponse;
+ if(redirectPt)return new Response(null,{status:308,headers:{...held,Location:ptHome+url.search}});
  if(!formal){
    if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
@@ -107,7 +120,7 @@ export default {async fetch(request,env,ctx){
  if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
  if(['GET','HEAD'].includes(request.method)&&['/robots.txt','/sitemap.xml'].includes(url.pathname)){
   const sitemap=url.pathname==='/sitemap.xml';
-  const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...publicPaths].map(path=>'<url><loc>https://'+DOMAIN+path+'</loc></url>').join('')+'</urlset>':'User-agent: *\nAllow: /\nSitemap: https://'+DOMAIN+'/sitemap.xml\n';
+  const body=sitemap?'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapPaths.map(path=>'<url><loc>https://'+DOMAIN+path+'</loc></url>').join('')+'</urlset>':'User-agent: *\nAllow: /\nSitemap: https://'+DOMAIN+'/sitemap.xml\n';
   return new Response(request.method==='HEAD'?null:body,{status:200,headers:{...held,'X-Robots-Tag':'index, follow','Content-Type':sitemap?'application/xml; charset=utf-8':'text/plain; charset=utf-8'}});
  }
  const internal=new URL(url);internal.hostname=DEV;internal.port='';
