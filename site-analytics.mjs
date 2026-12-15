@@ -1,11 +1,16 @@
 import {startSiteEvents} from './site-events-client.mjs';
 
-let initialized = false;
+const initialized = new WeakSet();
 
-export function initializeAnalytics(siteConfig, win = window, doc = document) {
-  if (initialized) return;
-  initialized = true;
-  const {ga4, clarity, gtm, cloudflare: token, plausible} = siteConfig.analyticsTags || {};
+// The static build supplies the environment through its production-only entry.
+// A Worker rendering the entry directly can pass the same build environment.
+export function initializeAnalytics(siteConfig, win = window, doc = document, buildEnv = '') {
+  if (buildEnv !== 'production' || initialized.has(doc)) return;
+  const tags = siteConfig?.analyticsTags;
+  if (!tags || typeof tags !== 'object' || Array.isArray(tags)) return;
+  const {ga4, clarity, gtm, cloudflare: token, plausible} = tags;
+  if (!ga4 && !clarity && !gtm && !token && !(plausible?.src && plausible?.domain)) return;
+  initialized.add(doc);
   function append(src, attrs = {}) {
     const script = doc.createElement('script');
     script.src = src;
@@ -40,10 +45,24 @@ export function initializeAnalytics(siteConfig, win = window, doc = document) {
   }
 }
 
-// Only the production overlay emits this entrypoint and its settings attribute.
-const entry = globalThis.document?.querySelector('script[data-analytics-tags][src="/site-analytics.mjs"]');
+// Shared entry for the static overlay and the formal Worker's page adapter.
+export function startMeasurement(siteConfig, buildEnv = '') {
+  try {
+    initializeAnalytics(siteConfig, window, document, buildEnv);
+  } finally {
+    startSiteEvents(buildEnv === 'production' ? siteConfig?.analyticsTags : undefined);
+  }
+}
+
+// build-power.py emits data-analytics-tags only under NEXT_PUBLIC_BUILD_ENV=production.
+// An explicit build marker also allows a preview entry without any vendor tags.
+const entry = globalThis.document?.querySelector('script[src="/site-analytics.mjs"]');
 if (entry) {
-  const siteConfig = {analyticsTags: JSON.parse(entry.dataset.analyticsTags)};
-  initializeAnalytics(siteConfig);
-  startSiteEvents();
+  const {analyticsTags, buildEnv} = entry.dataset;
+  const environment = buildEnv ?? (analyticsTags !== undefined ? 'production' : '');
+  let tags;
+  if (environment === 'production' && analyticsTags) {
+    try { tags = JSON.parse(analyticsTags); } catch { /* Site events remain available. */ }
+  }
+  startMeasurement({analyticsTags: tags}, environment);
 }

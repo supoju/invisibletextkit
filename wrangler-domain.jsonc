@@ -39,6 +39,6 @@
     }
   ],
   "build": {
-    "command": "NEXT_PUBLIC_BUILD_ENV=production PYTHONDONTWRITEBYTECODE=1 python3 build-power.py preview"
+    "command": "NEXT_PUBLIC_BUILD_ENV=production PYTHONDONTWRITEBYTECODE=1 npm run build"
   }
 }
