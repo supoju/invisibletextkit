@@ -7,9 +7,9 @@ import {handleSiteEvent} from './site-events-worker.mjs';
 
 const route = '/api/_site/events';
 const payload = {name: 'page_view', path: '/', props: {entrance: true, probe: 1}, sid: ''};
-const send = (env, body = payload, host = DOMAIN, visit = 'worker-event-tests') => worker.fetch(new Request(`https://${host}${route}`, {
+const send = (env, body = payload, host = DOMAIN, visit, headers = {}) => worker.fetch(new Request(`https://${host}${route}`, {
   method: 'POST',
-  headers: {'x-shipsite-qa-visit': visit},
+  headers: {...headers, ...(visit ? {'x-shipsite-qa-visit': visit} : {})},
   body: typeof body === 'string' ? body : JSON.stringify(body)
 }), env);
 
@@ -155,7 +155,7 @@ test('existing additive migration supports the parameterized insert and preserve
   assert.doesNotMatch(migration, /\b(?:DELETE|DROP|TRIGGER|ALTER|UPDATE|REPLACE)\b/i);
   assert.doesNotMatch(handler, /\b(?:DELETE\s+FROM|CREATE\s+TRIGGER|DROP\s+TABLE|retention|cutoff|scheduled)\b/i);
   const f = fixture();
-  const path = "/guide/it's-text";
+  const path = '/text-cleaner';
   assert.equal((await send(f.env, {...payload, path})).status, 204);
   assert.equal(f.writes.length, 1);
   const {sql, params} = f.writes[0];
@@ -180,6 +180,78 @@ assert list(db.execute('SELECT * FROM shipsite_events WHERE id = ?', [old[0]]).f
 print(json.dumps(db.execute('SELECT * FROM shipsite_events WHERE id = ?', [args['params'][0]]).fetchone()))
 `], {input: JSON.stringify({migration, sql, params}), encoding: 'utf8'});
   assert.deepEqual(JSON.parse(result), params);
+});
+
+test('formal handler marks header and automation probes without marking ordinary visits', async () => {
+  const f = fixture();
+  for (const [headers, props, expected] of [
+    [{'x-shipsite-probe': '1'}, {probe: false}, {probe: 1}],
+    [{'x-shipsite-qa-visit': 'automation'}, {}, {probe: 1}],
+    [{}, {probe: 1}, {probe: 1}],
+    [{}, {probe: true}, {probe: 1}],
+    [{}, {}, {}]
+  ]) {
+    const response = await send(f.env, {...payload, props}, DOMAIN, undefined, headers);
+    assert.equal(response.status, 204);
+    assert.deepEqual(JSON.parse(f.writes.at(-1).params[3]), expected);
+  }
+  assert.equal(f.writes.length, 5);
+  assert.equal(f.assetCalls, 0);
+});
+
+test('privacy signals, cross-site requests and noncanonical paths never reach D1', async () => {
+  const f = fixture();
+  for (const headers of [{DNT: '1'}, {'Sec-GPC': '1'}, {'x-shipsite-consent': 'denied'},
+    {'x-shipsite-analytics-consent': '0'}, {Origin: 'https://other.example'}, {'Sec-Fetch-Site': 'cross-site'}]) {
+    assert.equal((await send(f.env, payload, DOMAIN, undefined, headers)).status, 403);
+  }
+  for (const patch of [{consent: false}, {consent: 'denied'}, {consent: {analytics: false}},
+    {analyticsConsent: false}, {props: {consent: false}}]) {
+    assert.equal((await send(f.env, {...payload, ...patch})).status, 403);
+  }
+  for (const path of ['/../privacy', '/%2fsecret', '/a//b', '/text-cleaner/', '/visitor-123', '/?q=secret']) {
+    assert.equal((await send(f.env, {...payload, path})).status, 400);
+  }
+  assert.equal((await send(f.env, {...payload, name: 'visitor_secret'})).status, 400);
+  assert.equal((await send(f.env, {...payload, name: 'tool_job', props: {next: 'leave', outcome: 'ok', lane: 'device', ms: 86400001}})).status, 400);
+  assert.equal(f.writes.length, 0);
+  assert.equal(f.assetCalls, 0);
+});
+
+test('only safe entrance attribution survives; aggregate identifiers and client times do not', async () => {
+  const f = fixture();
+  const safe = {entrance: true, referrer: 'example.org', utm_source: 'chatgpt.com', utm_medium: 'referral', utm_campaign: 'spring-launch', utm_content: 'hero'};
+  const unsafe = {email: 'private@example.org', user_id: '123', input: 'private', attempt_id: 'abcdef0123456789', url: 'https://example.org/?secret=1'};
+  for (const [props, expected] of [
+    [{...safe, ...unsafe}, safe],
+    [{...safe, entrance: false}, {entrance: false}],
+    [{entrance: true, referrer: 'https://example.org/private', utm_source: 'person@example.org', utm_medium: 'email?key=1', utm_campaign: 'user-12345678', utm_content: 'visitor-secret'}, {entrance: true}]
+  ]) {
+    const body = {...payload, props, sid: '0123456789abcdef', occurred_at: '2000-01-01T00:00:00.000Z'};
+    assert.equal((await send(f.env, body)).status, 204);
+    const params = f.writes.at(-1).params;
+    assert.deepEqual(JSON.parse(params[3]), expected);
+    assert.equal(params[5], '');
+    assert.notEqual(params[4], body.occurred_at);
+  }
+});
+
+test('production config resolves to the tested entry and existing D1 migration directory', async () => {
+  const release = JSON.parse(readFileSync(new URL('./wrangler-domain.jsonc', import.meta.url), 'utf8'));
+  const entry = await import(new URL('./' + release.main, import.meta.url));
+  assert.equal(entry.default, worker);
+  const binding = release.d1_databases.find(item => item.database_name === 'invisibletextkit-events');
+  assert.equal(binding.binding, 'DB');
+  assert.equal(binding.migrations_dir, 'migrations');
+  assert.ok(binding.database_id && binding.preview_database_id);
+  const f = fixture();
+  const response = await entry.default.fetch(new Request(`https://${DOMAIN}${route}`, {
+    method: 'POST', headers: {'x-shipsite-probe': '1'}, body: JSON.stringify({...payload, props: {}})
+  }), {[binding.binding]: f.env.DB, ASSETS: f.env.ASSETS});
+  assert.equal(response.status, 204);
+  assert.equal(f.writes.length, 1);
+  assert.equal(f.assetCalls, 0);
+  assert.deepEqual(JSON.parse(f.writes[0].params[3]), {probe: 1});
 });
 
 test('a saturated QA visitor does not block another visitor', async () => {
