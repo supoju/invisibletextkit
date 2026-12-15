@@ -1,11 +1,11 @@
-import {startSiteEvents} from './site-events-client.mjs';
+import {startSiteEvents, measurementAllowed} from './site-events-client.mjs';
 
 const initialized = new WeakSet();
 
 // The static build supplies the environment through its production-only entry.
 // A Worker rendering the entry directly can pass the same build environment.
 export function initializeAnalytics(siteConfig, win = window, doc = document, buildEnv = '') {
-  if (buildEnv !== 'production' || initialized.has(doc)) return;
+  if (buildEnv !== 'production' || initialized.has(doc) || !measurementAllowed(win)) return;
   const tags = siteConfig?.analyticsTags;
   if (!tags || typeof tags !== 'object' || Array.isArray(tags)) return;
   const {ga4, clarity, gtm, cloudflare: token, plausible} = tags;
@@ -47,15 +47,12 @@ export function initializeAnalytics(siteConfig, win = window, doc = document, bu
 
 // Shared entry for the static overlay and the formal Worker's page adapter.
 export function startMeasurement(siteConfig, buildEnv = '') {
-  try {
-    initializeAnalytics(siteConfig, window, document, buildEnv);
-  } finally {
-    startSiteEvents(buildEnv === 'production' ? siteConfig?.analyticsTags : undefined);
-  }
+  const tags = buildEnv === 'production' ? siteConfig?.analyticsTags : undefined;
+  startSiteEvents(tags, () => initializeAnalytics(siteConfig, window, document, buildEnv));
 }
 
-// build-power.py emits data-analytics-tags only under NEXT_PUBLIC_BUILD_ENV=production.
-// An explicit build marker also allows a preview entry without any vendor tags.
+// The measurement postbuild publishes this entry and its settings only for
+// NEXT_PUBLIC_BUILD_ENV=production. Preview imports the event client directly.
 const entry = globalThis.document?.querySelector('script[src="/site-analytics.mjs"]');
 if (entry) {
   const {analyticsTags, buildEnv} = entry.dataset;
