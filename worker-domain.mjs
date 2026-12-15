@@ -83,9 +83,9 @@ async function scriptAsset(request,env){
 }
 const {canonicalPath:ptHome,inheritedPath:ptInherited}=ptRelease;
 const ptRedirects=new Set([ptHome+'/',ptInherited.slice(0,-1)]);
-// Keep the existing sitemap inventory until canonical entry publication.
-const sitemapPaths=[...routes.map(r=>r.path),guidePath];
-const publicPaths=new Set([...sitemapPaths,ptHome]);
+// Project only the public inventory. The inherited home remains a working 200.
+const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath])];
+const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome]);
 export const DOMAIN='invisibletextkit.com';
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};

@@ -80,6 +80,45 @@ for(const host of [DOMAIN,DEV])test('Portuguese canonical tool and inherited com
  }
 });
 
+for(const host of [DOMAIN,DEV])test('built English entries lead to the real Portuguese tool on '+host,async()=>{
+ const origin='https://'+host;
+ const get=path=>worker.fetch(new Request(origin+path),env);
+ const target=await get('/pt-br');
+ assert.equal(target.status,200);
+ const pt=await target.text();
+ assert.match(pt,/<html lang="pt-BR"/);
+ assert.match(pt,/<form\b[^>]*id="copy-form"/);
+ assert.match(pt,/<textarea\b[^>]*id="inspection"/);
+ const entry='<a href="/pt-br" lang="pt-BR" hreflang="pt-BR">Português (Brasil) — caractere invisível</a>';
+ for(const [path,file] of [['/','index.html'],['/text-repeater','text-repeater.html'],['/text-cleaner','text-cleaner.html']]){
+  const built=fs.readFileSync(new URL('./dist/'+file,import.meta.url),'utf8');
+  const response=await get(path);
+  assert.equal(response.status,200,path);
+  assert.equal(response.headers.get('x-robots-tag'),host===DOMAIN?'index, follow':'noindex, nofollow');
+  const page=await response.text();
+  if(host===DEV)assert.equal(page,built,path);
+  for(const [html,hostname] of [[built,DEV],[page,host]]){
+   const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
+   assert.equal(main.split(entry).length,2,path);
+   assert.doesNotMatch(html,/href="(?:https:\/\/[^/]+)?\/pt-BR\/?(?=["?#])|href="(?:https:\/\/[^/]+)?\/pt-br\/(?=["?#])/);
+   assert.ok(html.includes('href="/narrow-no-break-space"'));
+   if(path==='/'){
+    assert.ok(html.includes('<a lang="pt-BR" hreflang="pt-BR" href="/pt-br">'));
+    const alternates=[...html.matchAll(/<link rel="alternate" hreflang="pt-BR" href="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(alternates,['https://'+hostname+'/pt-br']);
+   }
+  }
+  assert.ok(pt.includes('href="'+path+'" hreflang="en">'),path);
+ }
+ for(const path of ['/pt-BR/about','/pt-BR/privacy','/pt-BR/terms']){
+  const response=await get(path);
+  assert.equal(response.status,200,path);
+  const html=await response.text();
+  assert.match(html,/<html lang="pt-BR"/);
+  assert.ok(html.includes('<link rel="canonical" href="'+origin+path+'">'),path);
+ }
+});
+
 test('Portuguese routing preserves host boundaries and canonical upgrades',async()=>{
  for(const path of ['/pt-br','/pt-br/','/pt-BR/']){
   const denied=await worker.fetch(new Request('https://evil.example'+path),env);
