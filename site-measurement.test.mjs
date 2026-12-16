@@ -293,19 +293,39 @@ for (const [label, options, expected] of [
 
 test('the final built entry executes once with the shared action module', async t => {
   const production = existsSync(asset('site-analytics.mjs'));
+  if (process.env.NEXT_PUBLIC_BUILD_ENV !== undefined) {
+    assert.equal(production, process.env.NEXT_PUBLIC_BUILD_ENV === 'production');
+  }
   const b = browserFixture(t);
   const html = readFileSync(asset('index.html'), 'utf8');
+  const head = html.split('</head>')[0];
+  assert.equal((head.match(/src="\/site-(?:analytics|events-preview)\.mjs"/g) || []).length, 1);
+  assert.equal(head.includes('data-analytics-tags='), production);
+  assert.equal(existsSync(asset('site-events-preview.mjs')), !production);
   const entry = html.match(/<script type="module" src="\/(site-(?:analytics|events-preview)\.mjs)"(?: data-analytics-tags="([^"]*)")?><\/script>/);
   assert.ok(entry);
   if (production) {
     const analyticsTags = entry[2].replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-    assert.deepEqual(JSON.parse(analyticsTags), settings.analyticsTags);
+    assert.deepEqual(JSON.parse(analyticsTags), settings.analyticsTags ?? {});
     b.doc.querySelector = selector => selector === 'script[src="/site-analytics.mjs"]' ? {dataset: {analyticsTags}} : null;
   }
   await import(asset(entry[1]).href);
   await import(asset(entry[1]).href);
   const client = await import(asset('site-events-client.mjs').href);
-  assert.equal(b.scripts.length, production ? 3 : 0);
+  const {ga4, clarity, gtm, cloudflare, plausible} = production ? settings.analyticsTags ?? {} : {};
+  const expected = [];
+  if (ga4) expected.push('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4));
+  if (clarity) expected.push('https://www.clarity.ms/tag/' + encodeURIComponent(clarity));
+  if (gtm) expected.push('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm));
+  if (cloudflare) expected.push('https://static.cloudflareinsights.com/beacon.min.js');
+  if (plausible?.src && plausible?.domain) expected.push(plausible.src);
+  assert.deepEqual(b.scripts.map(script => script.src), expected);
+  assert.ok(b.scripts.every(script => script.async && !('text' in script) && !('textContent' in script)));
+  if (plausible?.src && plausible?.domain) assert.equal(b.scripts.at(-1).attrs['data-domain'], plausible.domain);
+  if (cloudflare) {
+    const beacon = b.scripts.find(script => script.attrs['data-cf-beacon']);
+    assert.deepEqual(JSON.parse(beacon.attrs['data-cf-beacon']), {token: cloudflare});
+  }
   assert.deepEqual(b.posts.map(row => row.name), ['page_view']);
   client.beginJob()();
   client.exportResult();

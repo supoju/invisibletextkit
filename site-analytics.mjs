@@ -56,10 +56,15 @@ export function startMeasurement(siteConfig, buildEnv = '') {
 const entry = globalThis.document?.querySelector('script[src="/site-analytics.mjs"]');
 if (entry) {
   const {analyticsTags, buildEnv} = entry.dataset;
+  // Only the production overlay publishes this module with a configuration
+  // attribute. An explicit environment from a page adapter always takes priority.
   const environment = buildEnv ?? (analyticsTags !== undefined ? 'production' : '');
-  let tags;
+  const siteConfig = {};
   if (environment === 'production' && analyticsTags) {
-    try { tags = JSON.parse(analyticsTags); } catch { /* Site events remain available. */ }
+    try {
+      const tags = JSON.parse(analyticsTags);
+      if (tags && typeof tags === 'object' && !Array.isArray(tags)) siteConfig.analyticsTags = tags;
+    } catch { /* Site events remain available without vendor configuration. */ }
   }
-  startMeasurement({analyticsTags: tags}, environment);
+  startMeasurement(siteConfig, environment);
 }
