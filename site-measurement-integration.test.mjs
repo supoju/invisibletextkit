@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, existsSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join, relative, sep} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import worker, {DOMAIN, DEV} from './worker-domain.mjs';
 import {routes} from './routes-zalgo.mjs';
@@ -12,13 +16,16 @@ const production = existsSync(new URL('./dist/site-analytics.mjs', import.meta.u
 const previewEntry = '<script type="module" src="/site-events-preview.mjs"></script>';
 const encoded = JSON.stringify(settings.analyticsTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
 const productionEntry = '<script type="module" src="/site-analytics.mjs" data-analytics-tags="' + encoded + '"></script>';
-const assets = {async fetch(request) {
-  const path = new URL(request.url).pathname;
-  try {
-    const body = read('./dist' + path);
-    return new Response(request.method === 'HEAD' ? null : body);
-  } catch { return new Response(null, {status: 404}); }
-}};
+function builtAssets(root) {
+  return {async fetch(request) {
+    const path = new URL(request.url).pathname;
+    try {
+      const body = readFileSync(new URL('./dist' + path, root));
+      return new Response(request.method === 'HEAD' ? null : body);
+    } catch { return new Response(null, {status: 404}); }
+  }};
+}
+const assets = builtAssets(import.meta.url);
 const get = (host, path, ASSETS = assets, method = 'GET') => worker.fetch(new Request('https://' + host + path, {method}), {ASSETS});
 const directive = (csp, name) => csp.split(';').map(value => value.trim()).find(value => value.startsWith(name + ' '))?.split(/\s+/).slice(1) || [];
 
@@ -149,7 +156,192 @@ for (const enabled of [false, true]) test('Worker follows explicit build artifac
   }
 });
 
-test('event POST precedes static dispatch and only accepts browser-owned events', async () => {
+// CI normally builds preview. Build the other environment in isolation so the
+// real npm postbuild chain runs without changing dist under parallel tests.
+function buildRoot(t, enabled) {
+  if (enabled === production) return new URL('./', import.meta.url);
+  const source = fileURLToPath(new URL('./', import.meta.url));
+  const directory = mkdtempSync(join(tmpdir(), 'site-measurement-'));
+  t.after(() => rmSync(directory, {recursive: true, force: true}));
+  const excluded = new Set(['.git', '.wrangler', 'node_modules', 'dist', '.venv', '__pycache__']);
+  cpSync(source, directory, {recursive: true, filter(path) {
+    const first = relative(source, path).split(sep)[0];
+    return !excluded.has(first) && !first.startsWith('.env') && !first.startsWith('.dev.vars');
+  }});
+  execFileSync('npm', ['run', 'build'], {
+    cwd: directory,
+    env: {...process.env, NEXT_PUBLIC_BUILD_ENV: enabled ? 'production' : 'preview', PYTHONDONTWRITEBYTECODE: '1'},
+    stdio: ['ignore', 'pipe', 'inherit']
+  });
+  return pathToFileURL(directory + sep);
+}
+
+function checkHomePolicy(response, html, enabled, formal) {
+  const policies = response.headers.get('content-security-policy').split(',').map(value => value.trim());
+  checkPolicy(policies[0], enabled);
+  // A second policy is enforced independently, not merged with the first.
+  // The formal build must never inherit the preview host's restrictive policy.
+  assert.equal(policies.length, !formal && enabled ? 2 : 1);
+  assert.doesNotMatch(html, /<meta\b[^>]*http-equiv\s*=\s*['"]?content-security-policy\b/i);
+  for (const policy of policies) {
+    const elementPolicy = policy.split(';').map(value => value.trim()).find(value => /^script-src-elem(?:\s|$)/.test(value));
+    const scripts = directive(policy, elementPolicy ? 'script-src-elem' : 'script-src');
+    assert.ok(scripts.includes("'self'"), 'local measurement modules must execute');
+    assert.ok(!scripts.includes("'strict-dynamic'"), 'the module entry has no nonce');
+    assert.ok(directive(policy, 'connect-src').includes("'self'"), 'local event POST must be allowed');
+    if (formal && enabled) {
+      const plausible = new URL(settings.analyticsTags.plausible.src);
+      for (const source of ['https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms', plausible.origin + plausible.pathname]) {
+        assert.ok(scripts.includes(source), 'effective script policy blocks ' + source);
+      }
+    } else if (!enabled || policy !== policies[0]) {
+      assert.deepEqual(scripts, ["'self'"]);
+      assert.deepEqual(directive(policy, 'connect-src'), ["'self'"]);
+      assert.ok(directive(policy, 'img-src').every(source => ["'self'", 'data:'].includes(source)));
+    }
+  }
+}
+
+function homeBrowser(t, entry, dataset) {
+  const scripts = [], requests = [], listeners = new Map();
+  const navigator = {webdriver: false};
+  const win = {navigator};
+  const listen = (name, fn) => {
+    assert.ok(!listeners.has(name), 'duplicate listener: ' + name);
+    listeners.set(name, fn);
+  };
+  const doc = {
+    referrer: '', addEventListener: listen,
+    querySelector: selector => selector === `script[src="/${entry}"]` ? {dataset} : null,
+    createElement(tag) {
+      assert.equal(tag, 'script');
+      return {attrs: {}, setAttribute(name, value) { this.attrs[name] = value; }};
+    },
+    // Record insertions only. No vendor script is downloaded or executed.
+    head: {appendChild(script) { scripts.push(script); }}
+  };
+  const globals = {
+    window: win, document: doc, navigator, addEventListener: listen,
+    location: new URL('https://' + DOMAIN + '/'),
+    performance: {getEntriesByType: () => [{type: 'navigate'}]},
+    fetch: async (url, init) => { requests.push({url, init}); return new Response(null, {status: 204}); }
+  };
+  for (const [key, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, {value, configurable: true});
+    t.after(() => original ? Object.defineProperty(globalThis, key, original) : delete globalThis[key]);
+  }
+  return {win, doc, scripts, requests, listeners};
+}
+
+for (const enabled of [false, true]) test('final formal home executes ' + (enabled ? 'production analytics' : 'preview events only'), async t => {
+  const root = buildRoot(t, enabled);
+  const built = builtAssets(root);
+  const home = readFileSync(new URL('./dist/index.html', root), 'utf8');
+  const inventory = JSON.parse(readFileSync(new URL('./build-manifest-zalgo.json', root), 'utf8'));
+  assert.equal(inventory.files['index.html'], createHash('sha256').update(home).digest('hex'));
+  assert.match(home, /<!-- home-empty-text:start -->/, 'last homepage overlay must have completed');
+  assert.ok(home.includes('href="' + guidePath + '"'), 'guide postbuild must have completed');
+  const response = await get(DOMAIN, '/', built);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^text\/html/);
+  const html = await response.text();
+  assert.match(html, /<!-- home-empty-text:start -->/);
+  assert.ok(!html.includes('https://' + DEV));
+  const expectedEntry = enabled ? productionEntry : previewEntry;
+  for (const page of [home, html]) {
+    assert.equal(page.split('</head>')[0].split(expectedEntry).length, 2);
+    assert.equal((page.match(/src="\/site-(?:analytics|events-preview)\.mjs"/g) || []).length, 1);
+    assert.equal(page.includes('data-analytics-tags='), enabled);
+    assert.doesNotMatch(page, /<script\b[^>]*\bsrc\s*=\s*['"](?:https?:)?\/\//i);
+  }
+  checkHomePolicy(response, html, enabled, true);
+  const preview = await get(DEV, '/', built);
+  assert.equal(preview.status, 200);
+  checkHomePolicy(preview, await preview.text(), enabled, false);
+  const match = html.split('</head>')[0].match(/<script type="module" src="\/(site-(?:analytics|events-preview)\.mjs)"(?: data-analytics-tags="([^"]*)")?><\/script>/);
+  assert.ok(match);
+  const [, entry, encodedTags] = match;
+  const dataset = {};
+  if (enabled) {
+    dataset.analyticsTags = encodedTags.replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    assert.deepEqual(JSON.parse(dataset.analyticsTags), settings.analyticsTags);
+  } else {
+    assert.equal(encodedTags, undefined);
+    for (const value of [settings.analyticsTags.ga4, settings.analyticsTags.clarity, settings.analyticsTags.plausible.src]) assert.ok(!html.includes(value));
+  }
+  for (const file of [entry, 'site-events-client.mjs']) {
+    const module = await get(DOMAIN, '/' + file, built);
+    assert.equal(module.status, 200);
+    assert.match(module.headers.get('content-type'), /^text\/javascript/);
+    const source = await module.text();
+    assert.equal(source, readFileSync(new URL('./dist/' + file, root), 'utf8'));
+    assert.equal(inventory.files[file], createHash('sha256').update(source).digest('hex'));
+  }
+  assert.equal((await get(DOMAIN, enabled ? '/site-events-preview.mjs' : '/site-analytics.mjs', built)).status, 404);
+  const b = homeBrowser(t, entry, dataset);
+  const moduleUrl = new URL('./dist/' + entry, root);
+  const loader = await import(moduleUrl.href);
+  // Re-evaluate the entry rather than relying on the ESM cache for deduplication.
+  await import(moduleUrl.href + '?repeat');
+  const {ga4, clarity, plausible} = settings.analyticsTags;
+  if (enabled) {
+    for (const value of [ga4, clarity, plausible.src, plausible.domain]) assert.ok(value?.trim());
+    const config = {analyticsTags: JSON.parse(dataset.analyticsTags)};
+    loader.startMeasurement(config, 'production');
+    loader.initializeAnalytics(config, b.win, b.doc, 'production');
+    assert.deepEqual(b.scripts.map(script => script.src), [
+      'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4),
+      'https://www.clarity.ms/tag/' + encodeURIComponent(clarity), plausible.src
+    ]);
+    assert.ok(b.scripts.every(script => (script.async || script.defer) && !('text' in script) && !('textContent' in script) && !('innerHTML' in script)));
+    assert.deepEqual(b.scripts[2].attrs, {'data-domain': plausible.domain});
+    assert.equal(typeof b.win.gtag, 'function');
+    const commands = b.win.dataLayer.filter(row => ['js', 'config'].includes(row[0]));
+    assert.deepEqual(commands.map(row => row[0]), ['js', 'config']);
+    assert.ok(commands[0][1] instanceof Date);
+    assert.equal(commands[1][1], ga4);
+    assert.equal(commands[1][2].send_page_view, false);
+    assert.equal(b.win.dataLayer.filter(row => row[0] === 'event' && row[1] === 'page_view').length, 1);
+    assert.equal(b.win.clarity.q.filter(row => row[0] === 'event' && row[1] === 'page_view').length, 1);
+    assert.equal(b.win.plausible.q.filter(row => row[0] === 'page_view').length, 1);
+    const skipped = [], isolated = {};
+    const doc = {...b.doc, head: {appendChild: script => skipped.push(script)}};
+    loader.initializeAnalytics(settings, isolated, doc, 'preview');
+    loader.initializeAnalytics({}, isolated, doc, 'production');
+    loader.initializeAnalytics({analyticsTags: {ga4: ' ', plausible: {src: plausible.src}}}, isolated, doc, 'production');
+    assert.deepEqual(skipped, []);
+    assert.deepEqual(isolated, {});
+    const partial = {analyticsTags: {plausible}};
+    loader.initializeAnalytics(partial, isolated, doc, 'production');
+    loader.initializeAnalytics(partial, isolated, doc, 'production');
+    assert.deepEqual(skipped.map(script => script.src), [plausible.src]);
+    assert.equal(skipped[0].attrs['data-domain'], plausible.domain);
+    assert.equal(isolated.dataLayer, undefined);
+    assert.equal(isolated.clarity, undefined);
+  } else {
+    assert.deepEqual(b.scripts, []);
+    for (const key of ['gtag', 'dataLayer', 'clarity', 'plausible']) assert.equal(b.win[key], undefined);
+  }
+  assert.equal(b.requests.length, 1);
+  const [{url, init}] = b.requests;
+  assert.equal(url, '/api/_site/events');
+  assert.equal(init.method, 'POST');
+  assert.deepEqual(JSON.parse(init.body), {name: 'page_view', path: '/', props: {entrance: true}, sid: ''});
+  const {env, rows} = eventFixture();
+  const request = new Request(new URL(url, 'https://' + DOMAIN), init);
+  request.headers.set('x-shipsite-probe', '1');
+  const result = await worker.fetch(request, env);
+  assert.equal(result.status, 204);
+  assert.equal(await result.text(), '');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0][1], 'page_view');
+  assert.equal(rows[0][2], '/');
+  assert.deepEqual(JSON.parse(rows[0][3]), {entrance: true, probe: 1});
+  assert.equal(rows[0][5], '');
+});
+
+function eventFixture() {
   const rows = [];
   const DB = {prepare(sql) {
     assert.match(sql, /^INSERT INTO shipsite_events /);
@@ -161,6 +353,11 @@ test('event POST precedes static dispatch and only accepts browser-owned events'
   const release = JSON.parse(read('./wrangler-domain.jsonc'));
   const binding = release.d1_databases.find(item => item.database_name === 'invisibletextkit-events').binding;
   const env = {[binding]: DB, ASSETS: {fetch() { throw new Error('events must not enter static dispatch'); }}};
+  return {env, rows};
+}
+
+test('event POST precedes static dispatch and only accepts browser-owned events', async () => {
+  const {env, rows} = eventFixture();
   for (const host of [DOMAIN, DEV]) {
     const post = name => worker.fetch(new Request('https://' + host + '/api/_site/events', {
       method: 'POST', headers: {'Content-Type': 'application/json', 'x-shipsite-qa-visit': 'integration-' + host},
