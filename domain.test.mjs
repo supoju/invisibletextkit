@@ -151,6 +151,30 @@ test('only exact event POST bypasses the normal method policy',async()=>{
  assert.equal(writes,0);
 });
 
+test('preview enforces same-origin measurement even when serving a production artifact',async()=>{
+ const tags=JSON.parse(fs.readFileSync(new URL('./site-settings.json',import.meta.url),'utf8')).analyticsTags;
+ const encoded=JSON.stringify(tags).replaceAll('&','&amp;').replaceAll('"','&quot;');
+ const entry='<script type="module" src="/site-analytics.mjs" data-analytics-tags="'+encoded+'"></script>';
+ const bindings={ASSETS:{fetch:async()=>new Response('<html><head>'+entry+'</head><body></body></html>')}};
+ for(const host of [DEV,'localhost','127.0.0.1']){
+  let policy;
+  for(const method of ['GET','HEAD']){
+   const response=await worker.fetch(new Request('https://'+host+'/',{method}),bindings);
+   assert.equal(response.status,200);
+   const csp=response.headers.get('content-security-policy');
+   if(method==='GET')policy=csp;
+   else assert.equal(csp,policy);
+   const policies=csp.split(',').map(value=>value.trim().split(';').map(d=>d.trim()).filter(Boolean));
+   // CSP policies are intersected, not unioned. One restrictive policy must
+   // independently prohibit every external script, fetch and tracking pixel.
+   assert.ok(policies.some(directives=>directives.includes("script-src 'self'")&&
+    directives.includes("connect-src 'self'")&&directives.includes("img-src 'self' data:")&&
+    !directives.some(d=>d.startsWith('script-src-elem '))),host);
+   assert.match(response.headers.get('x-robots-tag'),/noindex/);
+  }
+ }
+});
+
 test('formal production CSP follows configured scripts and reporting origins without relaxing other directives',async()=>{
  const tags=JSON.parse(fs.readFileSync(new URL('./site-settings.json',import.meta.url),'utf8')).analyticsTags;
  const encoded=JSON.stringify(tags).replaceAll('&','&amp;').replaceAll('"','&quot;');
@@ -171,10 +195,21 @@ test('formal production CSP follows configured scripts and reporting origins wit
   assert.ok(!connect.includes("'none'")&&!connect.includes('*'));
   for(const directive of ['object-src','frame-ancestors','form-action'])assert.deepEqual(sources(directive),["'none'"]);
   const enabled=entry===production;
+  assert.equal(csp.split(',').length,1,'formal pages must not inherit the preview restriction');
+  for(const host of ['https://region1.google-analytics.com','https://region1.analytics.google.com']){
+   assert.equal(connect.includes(host),enabled,host);
+   assert.equal(images.includes(host),enabled,host);
+   assert.ok(!scripts.includes(host),host);
+  }
+  for(const sources of [scripts,connect,images]){
+   assert.ok(!sources.includes('*')&&!sources.includes('https:'));
+  }
   const plausible=new URL(tags.plausible.src);
   for(const host of [plausible.origin+plausible.pathname,'https://www.googletagmanager.com','https://www.clarity.ms','https://scripts.clarity.ms'])assert.equal(scripts.includes(host),enabled,host);
   for(const host of [plausible.origin,'https://www.googletagmanager.com','https://*.google-analytics.com','https://*.analytics.google.com','https://*.clarity.ms','https://c.bing.com'])assert.equal(connect.includes(host),enabled,host);
   for(const host of ['https://*.google-analytics.com','https://*.clarity.ms','https://c.bing.com'])assert.equal(images.includes(host),enabled,host);
+  assert.ok(!scripts.includes(plausible.origin),'Plausible script permission is limited to its configured path');
+  assert.ok(!images.includes(plausible.origin));
   assert.equal(scripts.includes('https://static.cloudflareinsights.com'),enabled&&Boolean(tags.cloudflare));
   assert.equal(connect.includes('https://cloudflareinsights.com'),enabled&&Boolean(tags.cloudflare));
   assert.equal(response.headers.get('x-robots-tag'),'index, follow');
