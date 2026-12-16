@@ -54,6 +54,18 @@ test('the English home keeps its tools first and adds four ordered sections with
   assert.equal(JSON.parse(read('./build-manifest-zalgo.json')).files['index.html'], hash(built));
 });
 
+test('the blank versus empty comparison appears once and reuses the paste check link', () => {
+  const added = tutorial(built);
+  const comparison = added.match(/<section id="empty-text-meaning">([\s\S]*?)<\/section>/)[1];
+  const text = comparison.replace(/<[^>]+>/g, '');
+  assert.match(text, /A field that looks blank is not necessarily empty\./);
+  assert.match(text, /Copy 1.*manually paste once into the empty Your test text field.*one circle \(○\).*Detailed information.*1 code point: U\+3164.*Clear.*0 code points again/);
+  assert.equal(built.split('one circle (○)').length, 2);
+  assert.equal(added.split('href="#inspect"').length, 2);
+  assert.match(added, /<a href="#inspect">paste check<\/a>/);
+  assert.doesNotMatch(comparison, /<a\b/);
+});
+
 test('real Copy 1 payload, Unicode enumeration, local list and home summary agree with the examples', () => {
   const added = tutorial(built);
   const quick = reduceCopy(initialState(), event('quick', {quick_quantity: 1, modern_available: true}));
@@ -82,7 +94,10 @@ test('real Copy 1 payload, Unicode enumeration, local list and home summary agre
     assert.equal(homePasteMessage(text, summarizePaste({text})), `Target characters (U+3164): ${index}. Ordinary spaces (U+0020): 0. Other code points: 2.`);
   }
   assert.equal(inspect({text: ''}).code_point_count, 0);
+  assert.deepEqual(summarizePaste({text: ''}).sample, []);
   assert.equal(inspect({text: copied}).code_point_count, 1);
+  assert.deepEqual(inspect({text: copied}).displayed_code_points.map(row => row.code_point), ['U+3164']);
+  assert.deepEqual(summarizePaste({text: copied}).sample, ['known']);
   assert.ok(added.includes(english.blocks['inspector.row.known']));
   assert.ok(added.includes('1 target character, 0 ordinary spaces and 2 other code points'));
 });
