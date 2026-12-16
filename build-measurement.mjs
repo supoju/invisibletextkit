@@ -8,19 +8,30 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const asset = name => new URL('./dist/' + name, import.meta.url);
 const production = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
 const previewEntry = '<script type="module" src="/site-events-preview.mjs"></script>';
-const settings = JSON.parse(readFileSync(new URL('./site-settings.json', import.meta.url), 'utf8'));
-const encoded = JSON.stringify(settings.analyticsTags ?? {}).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
+const siteConfig = JSON.parse(readFileSync(new URL('./site-settings.json', import.meta.url), 'utf8'));
+const configured = siteConfig.analyticsTags;
+const analyticsTags = production && configured && typeof configured === 'object' && !Array.isArray(configured) ? configured : {};
+const encoded = JSON.stringify(analyticsTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
 const productionEntry = '<script type="module" src="/site-analytics.mjs" data-analytics-tags="' + encoded + '"></script>';
 const entry = production ? productionEntry : previewEntry;
 
 // The frozen builder always produces the uninstrumented product first. Apply its
 // existing action hooks exactly once to generated copies, never to frozen sources.
 const pages = new Map(routes.map(({file}) => [file, readFileSync(asset(file), 'utf8')]));
+// The frozen helper expects an analyticsTags object even when no vendors are
+// configured. Give it a temporary input tree, never rewrite the site's settings
+// or the locked builder. Preview passes no vendor settings to the helper.
 execFileSync('python3', ['-B', '-c', [
   'from pathlib import Path',
-  'import runpy',
-  'runpy.run_path("build-power.py")["add_measurement"](Path("dist"))'
-].join('\n')], {cwd: root, stdio: 'inherit'});
+  'from tempfile import TemporaryDirectory',
+  'import runpy, shutil, sys',
+  'with TemporaryDirectory() as directory:',
+  '    inputs = Path(directory)',
+  '    for name in ("build-power.py", "routes-zalgo.json", "site-analytics.mjs", "site-events-client.mjs"):',
+  '        shutil.copyfile(name, inputs / name)',
+  '    (inputs / "site-settings.json").write_bytes(sys.stdin.buffer.read())',
+  '    runpy.run_path(str(inputs / "build-power.py"))["add_measurement"](Path("dist"))'
+].join('\n')], {cwd: root, input: JSON.stringify({analyticsTags}), stdio: ['pipe', 'inherit', 'inherit']});
 
 const modules = ['site-events-client.mjs'];
 if (production) {
@@ -36,10 +47,17 @@ for (const [file, original] of pages) {
   if (original.split('</head>').length !== 2) throw new Error('Missing unique head: ' + file);
   // Keep the production privacy disclosure and Clarity masking from the overlay.
   // Preview publishes neither the vendor configuration nor the vendor module.
-  const html = production ? readFileSync(asset(file), 'utf8') : original.replace('</head>', () => entry + '</head>');
+  const instrumented = readFileSync(asset(file), 'utf8');
+  const helperEntry = /<script type="module" src="\/site-analytics\.mjs" data-analytics-tags="[^"]*"><\/script>/g;
+  if ((instrumented.match(helperEntry) || []).length !== 1) throw new Error('Invalid measurement overlay: ' + file);
+  const html = production
+    ? instrumented.replace(helperEntry, () => entry)
+    : original.replace('</head>', () => entry + '</head>');
   const entries = html.match(/<script type="module" src="\/site-(?:analytics|events-preview)\.mjs"[^>]*><\/script>/g) || [];
-  if (entries.length !== 1 || entries[0] !== entry) throw new Error('Invalid measurement entry: ' + file);
-  if (!production) writeFileSync(asset(file), html);
+  if (entries.length !== 1 || entries[0] !== entry || !html.split('</head>')[0].includes(entry)) {
+    throw new Error('Invalid measurement entry: ' + file);
+  }
+  writeFileSync(asset(file), html);
 }
 
 // The guide postbuild inherits the shared home entry and updates its own hashes.
