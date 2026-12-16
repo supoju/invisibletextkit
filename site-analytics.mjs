@@ -8,8 +8,13 @@ export function initializeAnalytics(siteConfig, win = window, doc = document, bu
   if (buildEnv !== 'production' || initialized.has(doc) || !measurementAllowed(win)) return;
   const tags = siteConfig?.analyticsTags;
   if (!tags || typeof tags !== 'object' || Array.isArray(tags)) return;
-  const {ga4, clarity, gtm, cloudflare: token, plausible} = tags;
-  if (!ga4 && !clarity && !gtm && !token && !(plausible?.src && plausible?.domain)) return;
+  const configured = value => typeof value === 'string' && value.trim() ? value : undefined;
+  const ga4 = configured(tags.ga4);
+  const clarity = configured(tags.clarity);
+  const gtm = configured(tags.gtm);
+  const token = configured(tags.cloudflare);
+  const plausible = configured(tags.plausible?.src) && configured(tags.plausible?.domain) ? tags.plausible : undefined;
+  if (!ga4 && !clarity && !gtm && !token && !plausible) return;
   initialized.add(doc);
   function append(src, attrs = {}) {
     const script = doc.createElement('script');
@@ -39,7 +44,7 @@ export function initializeAnalytics(siteConfig, win = window, doc = document, bu
     append('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm));
   }
   if (token) append('https://static.cloudflareinsights.com/beacon.min.js', {'data-cf-beacon': JSON.stringify({token})});
-  if (plausible?.src && plausible?.domain) {
+  if (plausible) {
     win.plausible = win.plausible || function () { (win.plausible.q = win.plausible.q || []).push(arguments); };
     append(plausible.src, {'data-domain': plausible.domain});
   }
