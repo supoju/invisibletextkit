@@ -55,7 +55,12 @@ test('vendor setup fails closed outside production and for missing or incomplete
     initializeAnalytics(settings, win, doc, env);
   }
   initializeAnalytics(settings, win, doc);
-  for (const config of [undefined, {}, {analyticsTags: null}, {analyticsTags: {}}, {analyticsTags: {plausible: {domain: 'example.test'}}}]) {
+  for (const config of [
+    undefined, {}, {analyticsTags: null}, {analyticsTags: {}}, {analyticsTags: []},
+    {analyticsTags: {plausible: {domain: 'example.test'}}},
+    {analyticsTags: {ga4: ' ', clarity: '\t', gtm: false, cloudflare: {}, plausible: {src: ' ', domain: 'example.test'}}},
+    {analyticsTags: {ga4: 1, clarity: [], gtm: {}, cloudflare: '\n', plausible: {src: settings.analyticsTags.plausible.src, domain: ' '}}}
+  ]) {
     initializeAnalytics(config, win, doc, 'production');
   }
   assert.deepEqual(scripts, []);
@@ -73,6 +78,72 @@ test('vendor setup fails closed outside production and for missing or incomplete
   assert.ok(!source.includes(settings.analyticsTags.plausible.src));
   assert.ok(!source.includes(settings.analyticsTags.ga4));
   assert.ok(!source.includes(settings.analyticsTags.clarity));
+});
+
+test('vendor loader contains only approved external addresses and no script text injection', () => {
+  const source = readFileSync(new URL('./site-analytics.mjs', import.meta.url), 'utf8');
+  const addresses = source.match(/https?:\/\/[^\s'"`]+/g) ?? [];
+  assert.deepEqual(addresses.sort(), [
+    'https://www.googletagmanager.com/gtag/js?id=',
+    'https://www.clarity.ms/tag/',
+    'https://www.googletagmanager.com/gtm.js?id=',
+    'https://static.cloudflareinsights.com/beacon.min.js'
+  ].sort());
+  assert.doesNotMatch(source, /\.(?:text|textContent|innerHTML|outerHTML|innerText)\s*=|\b(?:createTextNode|insertAdjacentHTML|eval)\s*\(|\bdocument\.write(?:ln)?\s*\(/);
+  assert.match(source, /doc\.createElement\('script'\)/);
+  assert.match(source, /doc\.head\.appendChild\(script\)/);
+});
+
+test('each vendor queue and external script attribute is ready before insertion', () => {
+  const tags = {...settings.analyticsTags, gtm: 'GTM-TEST', cloudflare: 'test'};
+  const win = {}, inserted = [];
+  const doc = {
+    createElement(tag) {
+      assert.equal(tag, 'script');
+      return {attrs: {}, setAttribute(name, value) { this.attrs[name] = value; }};
+    },
+    head: {appendChild(script) {
+      assert.equal(script.async, true);
+      assert.ok(!('text' in script) && !('textContent' in script) && !('innerHTML' in script));
+      switch (inserted.length) {
+        case 0: {
+          assert.equal(script.src, 'https://www.googletagmanager.com/gtag/js?id=' + tags.ga4);
+          assert.equal(typeof win.gtag, 'function');
+          const commands = win.dataLayer.filter(row => row[0] === 'js' || row[0] === 'config');
+          assert.deepEqual(commands.map(row => row[0]), ['js', 'config']);
+          assert.ok(commands[0][1] instanceof Date);
+          assert.equal(commands[1][1], tags.ga4);
+          break;
+        }
+        case 1:
+          assert.equal(script.src, 'https://www.clarity.ms/tag/' + tags.clarity);
+          assert.equal(typeof win.clarity, 'function');
+          assert.ok(Array.isArray(win.clarity.q));
+          break;
+        case 2:
+          assert.equal(script.src, 'https://www.googletagmanager.com/gtm.js?id=' + tags.gtm);
+          assert.equal(win.dataLayer.at(-1).event, 'gtm.js');
+          assert.ok(Number.isFinite(win.dataLayer.at(-1)['gtm.start']));
+          break;
+        case 3:
+          assert.equal(script.src, 'https://static.cloudflareinsights.com/beacon.min.js');
+          assert.deepEqual(script.attrs, {'data-cf-beacon': JSON.stringify({token: tags.cloudflare})});
+          break;
+        case 4:
+          assert.equal(script.src, tags.plausible.src);
+          assert.equal(typeof win.plausible, 'function');
+          assert.deepEqual(script.attrs, {'data-domain': tags.plausible.domain});
+          break;
+        default: assert.fail('Duplicate or unexpected vendor script');
+      }
+      inserted.push(script);
+    }}
+  };
+  initializeAnalytics({analyticsTags: tags}, win, doc, 'production');
+  initializeAnalytics({analyticsTags: tags}, win, doc, 'production');
+  assert.equal(inserted.length, 5);
+  assert.equal(win.dataLayer.filter(row => row[0] === 'config').length, 1);
+  assert.equal(win.dataLayer.filter(row => row.event === 'gtm.js').length, 1);
 });
 
 test('all public pages and the Worker agree on production gating and CSP', async () => {
