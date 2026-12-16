@@ -69,7 +69,7 @@ test('formal release target, D1 binding and product build remain authoritative',
   assert.equal(db.migrations_dir, 'migrations');
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler-domain.jsonc');
   assert.equal(pkg.scripts.build, 'NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs');
-  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs');
+  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs');
   assert.match(pkg.scripts.ci, /power-tests\/contract\.py && npm run build && npm test$/);
   assert.match(pkg.scripts.ci, /python3 power-tests\/contract\.py/);
   assert.match(release.build.command, /NEXT_PUBLIC_BUILD_ENV=production/);
