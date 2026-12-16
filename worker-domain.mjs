@@ -44,7 +44,7 @@ function measurementCsp(headers,html){
   script.push(manager);connect.push(manager);img.push(manager);
  }
  if(ga4){
-  const reporting=['https://*.google-analytics.com','https://analytics.google.com','https://*.analytics.google.com'];
+  const reporting=['https://*.google-analytics.com','https://analytics.google.com','https://*.analytics.google.com','https://region1.google-analytics.com','https://region1.analytics.google.com'];
   connect.push(...reporting);img.push(...reporting);
  }
  if(clarity){
@@ -113,7 +113,17 @@ export default {async fetch(request,env,ctx){
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
    const page=await readPage(new Request(url,{method:'GET'}),env,ctx);
    const headers=new Headers(page.headers),body=await page.arrayBuffer();
-   if(page.ok&&headers.get('Content-Type')?.includes('text/html'))measurementCsp(headers,new TextDecoder().decode(body));
+   if(page.ok&&headers.get('Content-Type')?.includes('text/html')){
+    const html=new TextDecoder().decode(body);
+    measurementCsp(headers,html);
+    // A production artifact can also be served on workers.dev. Browsers enforce
+    // both policies, so only the local event client and endpoint remain usable.
+    if(measurementEntry(html).startsWith(measurementMarker)){
+     const policy=headers.get('Content-Security-Policy');
+     if(policy)headers.set('Content-Security-Policy',policy+';');
+     headers.append('Content-Security-Policy',"script-src 'self'; connect-src 'self'; img-src 'self' data:");
+    }
+   }
    return new Response(request.method==='HEAD'?null:body,{status:page.status,headers});
  }
  if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
