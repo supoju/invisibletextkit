@@ -1,11 +1,16 @@
-import {startSiteEvents} from './site-events-client.mjs';
+import {startSiteEvents, measurementAllowed} from './site-events-client.mjs';
 
-let initialized = false;
+const initialized = new WeakSet();
 
-export function initializeAnalytics(siteConfig, win = window, doc = document) {
-  if (initialized) return;
-  initialized = true;
-  const {ga4, clarity, gtm, cloudflare: token, plausible} = siteConfig.analyticsTags || {};
+// The static build supplies the environment through its production-only entry.
+// A Worker rendering the entry directly can pass the same build environment.
+export function initializeAnalytics(siteConfig, win = window, doc = document, buildEnv = '') {
+  if (buildEnv !== 'production' || initialized.has(doc) || !measurementAllowed(win)) return;
+  const tags = siteConfig?.analyticsTags;
+  if (!tags || typeof tags !== 'object' || Array.isArray(tags)) return;
+  const {ga4, clarity, gtm, cloudflare: token, plausible} = tags;
+  if (!ga4 && !clarity && !gtm && !token && !(plausible?.src && plausible?.domain)) return;
+  initialized.add(doc);
   function append(src, attrs = {}) {
     const script = doc.createElement('script');
     script.src = src;
@@ -40,10 +45,26 @@ export function initializeAnalytics(siteConfig, win = window, doc = document) {
   }
 }
 
-// Only the production overlay emits this entrypoint and its settings attribute.
-const entry = globalThis.document?.querySelector('script[data-analytics-tags][src="/site-analytics.mjs"]');
+// Shared entry for the static overlay and the formal Worker's page adapter.
+export function startMeasurement(siteConfig, buildEnv = '') {
+  const tags = buildEnv === 'production' ? siteConfig?.analyticsTags : undefined;
+  startSiteEvents(tags, () => initializeAnalytics(siteConfig, window, document, buildEnv));
+}
+
+// The measurement postbuild publishes this entry and its settings only for
+// NEXT_PUBLIC_BUILD_ENV=production. Preview imports the event client directly.
+const entry = globalThis.document?.querySelector('script[src="/site-analytics.mjs"]');
 if (entry) {
-  const siteConfig = {analyticsTags: JSON.parse(entry.dataset.analyticsTags)};
-  initializeAnalytics(siteConfig);
-  startSiteEvents();
+  const {analyticsTags, buildEnv} = entry.dataset;
+  // Only the production overlay publishes this module with a configuration
+  // attribute. An explicit environment from a page adapter always takes priority.
+  const environment = buildEnv ?? (analyticsTags !== undefined ? 'production' : '');
+  const siteConfig = {};
+  if (environment === 'production' && analyticsTags) {
+    try {
+      const tags = JSON.parse(analyticsTags);
+      if (tags && typeof tags === 'object' && !Array.isArray(tags)) siteConfig.analyticsTags = tags;
+    } catch { /* Site events remain available without vendor configuration. */ }
+  }
+  startMeasurement(siteConfig, environment);
 }
