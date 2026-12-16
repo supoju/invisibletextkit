@@ -38,13 +38,21 @@ function checkPolicy(csp, enabled) {
   for (const source of ['https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms', plausible.origin + plausible.pathname]) {
     assert.equal(script.includes(source), enabled, source);
   }
-  for (const source of ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.clarity.ms', plausible.origin]) {
+  const googleReporting = ['https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com'];
+  for (const source of ['https://www.googletagmanager.com', ...googleReporting, 'https://*.clarity.ms', 'https://c.bing.com', plausible.origin]) {
     assert.equal(connect.includes(source), enabled, source);
   }
-  for (const source of ['https://*.google-analytics.com', 'https://*.clarity.ms', 'https://c.bing.com']) {
+  for (const source of [...googleReporting, 'https://*.clarity.ms', 'https://c.bing.com']) {
     assert.equal(img.includes(source), enabled, source);
   }
-  assert.doesNotMatch(csp, /cloudflareinsights\.com/);
+  const beacon = enabled && Boolean(settings.analyticsTags.cloudflare);
+  assert.equal(script.includes('https://static.cloudflareinsights.com'), beacon);
+  assert.equal(connect.includes('https://cloudflareinsights.com'), beacon);
+  for (const sources of [script, connect, img]) {
+    assert.ok(!sources.includes('*'));
+    assert.ok(!sources.includes('https:'));
+  }
+  assert.ok(!script.includes(plausible.origin), 'Plausible script permission stays restricted to its configured path');
 }
 
 test('formal release target, D1 binding and product build remain authoritative', () => {
@@ -150,14 +158,21 @@ test('event POST precedes static dispatch and only accepts browser-owned events'
       return {success: true, meta: {changes: 1}};
     }})};
   }};
-  const env = {DB, ASSETS: {fetch() { throw new Error('events must not enter static dispatch'); }}};
+  const release = JSON.parse(read('./wrangler-domain.jsonc'));
+  const binding = release.d1_databases.find(item => item.database_name === 'invisibletextkit-events').binding;
+  const env = {[binding]: DB, ASSETS: {fetch() { throw new Error('events must not enter static dispatch'); }}};
   for (const host of [DOMAIN, DEV]) {
     const post = name => worker.fetch(new Request('https://' + host + '/api/_site/events', {
       method: 'POST', headers: {'Content-Type': 'application/json', 'x-shipsite-qa-visit': 'integration-' + host},
-      body: JSON.stringify({name, path: '/', props: {entrance: true, probe: 1}, sid: ''})
+      body: JSON.stringify({name, path: '/', props: {entrance: true}, sid: ''})
     }), env);
     assert.equal((await post('page_view')).status, 204);
-    assert.equal((await post('checkout_completed')).status, 400);
+    for (const name of ['purchase', 'refund', 'checkout_started', 'checkout_completed']) {
+      assert.equal((await post(name)).status, 400, name);
+    }
+    const rejected = await worker.fetch(new Request('https://' + host + '/api/_site/events', {method: 'GET'}), env);
+    assert.equal(rejected.status, 405);
+    assert.equal(rejected.headers.get('allow'), 'POST');
   }
   assert.equal(rows.length, 2);
   for (const [id, name, path, props, at, sid] of rows) {

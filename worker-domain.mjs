@@ -3,7 +3,7 @@ import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
 import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
-import {handleEventRequest} from './worker.js';
+import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
 
 const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs','/site-events-preview.mjs']);
@@ -44,7 +44,7 @@ function measurementCsp(headers,html){
   script.push(manager);connect.push(manager);img.push(manager);
  }
  if(ga4){
-  const reporting=['https://*.google-analytics.com','https://*.analytics.google.com'];
+  const reporting=['https://*.google-analytics.com','https://analytics.google.com','https://*.analytics.google.com'];
   connect.push(...reporting);img.push(...reporting);
  }
  if(clarity){
@@ -104,8 +104,8 @@ export default {async fetch(request,env,ctx){
  if(!formal&&![DEV,'127.0.0.1','localhost','[::1]'].includes(url.hostname))return new Response('Unknown host',{status:403,headers:held});
  const redirectPt=['GET','HEAD'].includes(request.method)&&ptRedirects.has(url.pathname);
  if(formal&&(url.hostname!==DOMAIN||url.protocol!=='https:'))return new Response(null,{status:308,headers:{...held,Location:'https://'+DOMAIN+(redirectPt?ptHome:url.pathname)+url.search}});
- const eventResponse=handleEventRequest(request,env,publicPaths);
- if(eventResponse)return eventResponse;
+ // Dispatch the exact event endpoint before static assets using the formal Worker's D1 binding.
+ if(url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB,publicPaths);
  if(redirectPt)return new Response(null,{status:308,headers:{...held,Location:ptHome+url.search}});
  if(!formal){
    if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
