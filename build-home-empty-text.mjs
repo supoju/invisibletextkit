@@ -30,7 +30,7 @@ const tutorial = [
   `<section id="empty-text"><h2>${headings[0]}</h2>`,
   '<p>Use the <a href="#copy">copier</a> to get one blank character, then use the <a href="#inspect">paste check</a> to see what you actually pasted. The check runs in your browser and only examines the text you enter in the field.</p></section>',
   `<section id="empty-text-meaning"><h2>${headings[1]}</h2>`,
-  '<p>An empty string contains 0 code points. What looks like empty text can still contain a character. One Hangul Filler (<code>U+3164</code>) looks blank in many fonts but contains 1 code point. An ordinary space (<code>U+0020</code>) also counts as one, but it is a different character.</p></section>',
+  '<p>An empty string contains 0 code points. A field that looks blank is not necessarily empty. Click <strong>Copy 1</strong>, then manually paste once into the empty <strong>Your test text</strong> field. The paste check shows one circle (○). Open <strong>Detailed information</strong> to see that the field contains 1 code point: <code>U+3164</code> (Hangul Filler). Click <strong>Clear</strong> to see 0 code points again. An ordinary space (<code>U+0020</code>) also counts as one, but it is a different character.</p></section>',
   `<section id="empty-text-example"><h2>${headings[2]}</h2>`,
   '<p>Start with two letters and insert one Hangul Filler between them. The second example contains the actual character, not the letters and digits of its Unicode label.</p>',
   '<ul>',
