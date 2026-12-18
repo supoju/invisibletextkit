@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {initializeAnalytics} from './site-analytics.mjs';
+import {productionTags} from './site-production-analytics.mjs';
 import {startSiteEvents, beginJob, exportResult} from './site-events-client.mjs';
 import worker, {DOMAIN, DEV} from './worker-domain.mjs';
 import {routes} from './routes-zalgo.mjs';
@@ -14,7 +15,7 @@ const assets = {fetch: async request => {
 }};
 
 test('configured vendor tags use external sources and correct bootstrap; setup is idempotent', async () => {
-  const scripts = [], win = {};
+  const scripts = [], win = {location: new URL('https://' + DOMAIN + '/')};
   const doc = {
     createElement: tag => { assert.equal(tag, 'script'); return {attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }}; },
     head: {appendChild: script => scripts.push(script)}
@@ -46,7 +47,7 @@ test('configured vendor tags use external sources and correct bootstrap; setup i
 });
 
 test('vendor setup fails closed outside production and for missing or incomplete settings', () => {
-  const scripts = [], win = {};
+  const scripts = [], win = {location: new URL('https://' + DOMAIN + '/')};
   const doc = {
     createElement: () => ({attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }}),
     head: {appendChild: script => scripts.push(script)}
@@ -64,7 +65,7 @@ test('vendor setup fails closed outside production and for missing or incomplete
     initializeAnalytics(config, win, doc, 'production');
   }
   assert.deepEqual(scripts, []);
-  assert.deepEqual(win, {});
+  assert.deepEqual(Object.keys(win), ['location']);
   const plausible = {src: 'https://metrics.example.test/custom.js', domain: 'example.test'};
   initializeAnalytics({analyticsTags: {plausible}}, win, doc, 'production');
   initializeAnalytics({analyticsTags: {plausible}}, win, doc, 'production');
@@ -78,6 +79,47 @@ test('vendor setup fails closed outside production and for missing or incomplete
   assert.ok(!source.includes(settings.analyticsTags.plausible.src));
   assert.ok(!source.includes(settings.analyticsTags.ga4));
   assert.ok(!source.includes(settings.analyticsTags.clarity));
+});
+
+test('static tags fill gaps without changing explicit settings or enabling optional vendors', () => {
+  const expected = {ga4: 'G-BDB8FEE0YP', clarity: 'zre055i6vi', plausible: {src: 'https://plausible.shipsolo.io/js/script.js', domain: 'invisibletextkit.com'}};
+  for (const config of [undefined, {}, {analyticsTags: null}, {analyticsTags: {ga4: ' ', plausible: {src: 'invalid'}}}]) {
+    assert.deepEqual(productionTags(config), expected);
+  }
+  const input = {analyticsTags: {ga4: 'G-CUSTOM', clarity: false, plausible: false, gtm: 'GTM-TEST', cloudflare: 'test'}};
+  assert.deepEqual(productionTags(input), input.analyticsTags);
+  assert.equal(productionTags({runtimePrivacy: {analytics: 'none'}}), false);
+  assert.equal(productionTags({analyticsTags: false}), false);
+});
+
+test('production artifact cannot initialize vendors on preview, local or insecure origins', () => {
+  for (const origin of ['https://' + DEV, 'https://preview.' + DOMAIN, 'http://localhost', 'http://127.0.0.1', 'http://' + DOMAIN]) {
+    const win = {location: new URL(origin)};
+    const doc = {createElement() { assert.fail('unexpected vendor on ' + origin); }};
+    initializeAnalytics(settings, win, doc, 'production');
+    assert.deepEqual(Object.keys(win), ['location']);
+  }
+});
+
+test('existing GA4 script, queue and config are reused while missing vendors are added', () => {
+  const ga4 = 'G-BDB8FEE0YP';
+  const dataLayer = [['js', new Date()], ['config', ga4, {send_page_view: false}]];
+  const gtag = function () { dataLayer.push(arguments); };
+  const win = {location: new URL('https://' + DOMAIN), dataLayer, gtag};
+  const scripts = [{src: 'https://www.googletagmanager.com/gtag/js?id=' + ga4 + '&l=dataLayer'}];
+  let created = 0;
+  const doc = {scripts, createElement(tag) {
+    assert.equal(tag, 'script');
+    created++;
+    return {setAttribute(name, value) { this[name] = value; }};
+  }, head: {appendChild(script) { scripts.push(script); }}};
+  for (let i = 0; i < 2; i++) initializeAnalytics({analyticsTags: productionTags()}, win, doc, 'production');
+  assert.equal(win.gtag, gtag);
+  assert.equal(win.dataLayer, dataLayer);
+  assert.equal(dataLayer.filter(row => row[0] === 'config' && row[1] === ga4).length, 1);
+  assert.equal(created, 2);
+  assert.equal(scripts.length, 3);
+  assert.equal(scripts[2]['data-domain'], DOMAIN);
 });
 
 test('vendor loader contains only approved external addresses and no script text injection', () => {
@@ -96,7 +138,7 @@ test('vendor loader contains only approved external addresses and no script text
 
 test('each vendor queue and external script attribute is ready before insertion', () => {
   const tags = {...settings.analyticsTags, gtm: 'GTM-TEST', cloudflare: 'test'};
-  const win = {}, inserted = [];
+  const win = {location: new URL('https://' + DOMAIN + '/')}, inserted = [];
   const doc = {
     createElement(tag) {
       assert.equal(tag, 'script');
@@ -157,9 +199,10 @@ test('all public pages and the Worker agree on production gating and CSP', async
     const response = await worker.fetch(new Request(`https://${host}/`), {ASSETS: assets});
     const csp = response.headers.get('content-security-policy');
     assert.ok(csp);
-    assert.equal(csp.includes('www.googletagmanager.com'), production);
-    assert.equal(csp.includes('www.clarity.ms'), production);
-    assert.equal(csp.includes(new URL(settings.analyticsTags.plausible.src).hostname), production);
+    const vendors = production && host === DOMAIN;
+    assert.equal(csp.includes('www.googletagmanager.com'), vendors);
+    assert.equal(csp.includes('www.clarity.ms'), vendors);
+    assert.equal(csp.includes(new URL(settings.analyticsTags.plausible.src).hostname), vendors);
     assert.match(csp, /object-src 'none'/);
     assert.match(csp, /frame-ancestors 'none'/);
     assert.doesNotMatch(csp, /static\.cloudflareinsights\.com/);
