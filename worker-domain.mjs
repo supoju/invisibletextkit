@@ -5,8 +5,9 @@ import {guidePath} from './narrow-no-break-space.mjs';
 import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
 import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
+import {productionDomain,productionTags} from './site-production-analytics.mjs';
 
-const measurementAssets=new Set(['/site-analytics.mjs','/site-events-client.mjs','/site-events-preview.mjs']);
+const measurementAssets=new Set(['/site-analytics.mjs','/site-production-analytics.mjs','/site-events-client.mjs','/site-events-preview.mjs']);
 const measurementMarker='<script type="module" src="/site-analytics.mjs" data-analytics-tags=';
 const previewEntry='<script type="module" src="/site-events-preview.mjs"></script>';
 
@@ -32,12 +33,12 @@ async function guideDocument(request,env){
  }
 }
 
-function measurementCsp(headers,html){
+function measurementCsp(headers,html,formal=false){
  const csp=headers.get('Content-Security-Policy');
  const entry=measurementEntry(html);
- const production=entry.startsWith(measurementMarker);
+ const production=formal&&entry.startsWith(measurementMarker);
  if(!csp||!entry)return;
- const {ga4,gtm,clarity,cloudflare,plausible}=production?(siteConfig.analyticsTags||{}):{};
+ const {ga4,gtm,clarity,cloudflare,plausible}=production?(productionTags(siteConfig)||{}):{};
  const script=[],connect=["'self'"],img=[];
  if(ga4||gtm){
   const manager='https://www.googletagmanager.com';
@@ -86,7 +87,7 @@ const ptRedirects=new Set([ptHome+'/',ptInherited.slice(0,-1)]);
 // Project only the public inventory. The inherited home remains a working 200.
 const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath])];
 const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome]);
-export const DOMAIN='invisibletextkit.com';
+export const DOMAIN=productionDomain;
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 function readPage(request,env,ctx){
@@ -145,7 +146,7 @@ export default {async fetch(request,env,ctx){
  // Formal origin replacement is isolated to HTML. No stale content validators survive transformed bytes.
  if(headers.get('Content-Type')?.includes('text/html')&&(request.method!=='HEAD'||readDocument)){
   let html=(await response.text()).replaceAll('https://'+DEV,'https://'+DOMAIN);
-  if(indexable)measurementCsp(headers,html);
+  if(indexable)measurementCsp(headers,html,formal);
   if(indexable)html=html.replace('<meta name="robots" content="noindex, nofollow">','<meta name="robots" content="index, follow">');
   for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
   return new Response(request.method==='HEAD'?null:html,{status:response.status,headers});

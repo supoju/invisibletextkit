@@ -76,7 +76,7 @@ test('formal release target, D1 binding and product build remain authoritative',
   assert.equal(db.migrations_dir, 'migrations');
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler-domain.jsonc');
   assert.equal(pkg.scripts.build, 'NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs');
-  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs');
+  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs');
   assert.match(pkg.scripts.ci, /power-tests\/contract\.py && npm run build && npm test$/);
   assert.match(pkg.scripts.ci, /python3 power-tests\/contract\.py/);
   assert.match(release.build.command, /NEXT_PUBLIC_BUILD_ENV=production/);
@@ -92,6 +92,8 @@ test('final inventory publishes the shared client and only the selected entry', 
   const excluded = production ? 'site-events-preview.mjs' : 'site-analytics.mjs';
   assert.equal(existsSync(new URL('./dist/' + excluded, import.meta.url)), false);
   assert.equal(Object.hasOwn(manifest.files, excluded), false);
+  assert.equal(existsSync(new URL('./dist/site-production-analytics.mjs', import.meta.url)), production);
+  assert.equal(Object.hasOwn(manifest.files, 'site-production-analytics.mjs'), production);
   for (const file of [selected, 'site-events-client.mjs', ...routes.map(route => route.file), guidePath.slice(1) + '.html']) {
     const source = read('./dist/' + file);
     assert.equal(manifest.files[file], createHash('sha256').update(source).digest('hex'), file);
@@ -117,7 +119,7 @@ test('built public documents expose one matching entry and usable modules', asyn
       assert.equal((html.match(/src="\/site-(?:analytics|events-preview)\.mjs"/g) || []).length, 1, path);
       assert.equal(html.includes('data-analytics-tags='), production, path);
       assert.equal(response.headers.get('x-robots-tag'), host === DOMAIN ? 'index, follow' : 'noindex, nofollow');
-      checkPolicy(response.headers.get('content-security-policy'), production);
+      checkPolicy(response.headers.get('content-security-policy'), production && host === DOMAIN);
     }
     for (const path of ['/site-events-client.mjs', production ? '/site-analytics.mjs' : '/site-events-preview.mjs']) {
       const response = await get(host, path);
@@ -148,7 +150,7 @@ for (const enabled of [false, true]) test('Worker follows explicit build artifac
       const html = await response.text();
       assert.equal(html.split(entry).length, 2);
       const csp = response.headers.get('content-security-policy');
-      checkPolicy(csp, enabled);
+      checkPolicy(csp, enabled && host === DOMAIN);
       const head = await get(host, path, fixture, 'HEAD');
       assert.equal(head.headers.get('content-security-policy'), csp);
       assert.equal(await head.text(), '');
@@ -178,7 +180,7 @@ function buildRoot(t, enabled) {
 
 function checkHomePolicy(response, html, enabled, formal) {
   const policies = response.headers.get('content-security-policy').split(',').map(value => value.trim());
-  checkPolicy(policies[0], enabled);
+  checkPolicy(policies[0], enabled && formal);
   // A second policy is enforced independently, not merged with the first.
   // The formal build must never inherit the preview host's restrictive policy.
   assert.equal(policies.length, !formal && enabled ? 2 : 1);
@@ -270,7 +272,7 @@ for (const enabled of [false, true]) test('final formal home executes ' + (enabl
     assert.equal(encodedTags, undefined);
     for (const value of [settings.analyticsTags.ga4, settings.analyticsTags.clarity, settings.analyticsTags.plausible.src]) assert.ok(!html.includes(value));
   }
-  for (const file of [entry, 'site-events-client.mjs']) {
+  for (const file of [entry, 'site-events-client.mjs', ...(enabled ? ['site-production-analytics.mjs'] : [])]) {
     const module = await get(DOMAIN, '/' + file, built);
     assert.equal(module.status, 200);
     assert.match(module.headers.get('content-type'), /^text\/javascript/);
@@ -339,6 +341,37 @@ for (const enabled of [false, true]) test('final formal home executes ' + (enabl
   assert.equal(rows[0][2], '/');
   assert.deepEqual(JSON.parse(rows[0][3]), {entrance: true, probe: 1});
   assert.equal(rows[0][5], '');
+});
+
+test('production home initializes once with unusable settings and no settings service', async t => {
+  const b = homeBrowser(t, 'site-analytics.mjs', {analyticsTags: '{invalid'});
+  const requests = [];
+  const unavailable = async url => {
+    requests.push(url);
+    throw new Error('settings and event services unavailable');
+  };
+  Object.defineProperty(globalThis, 'fetch', {value: unavailable, configurable: true});
+  b.win.fetch = unavailable;
+  b.win.__shipsiteAnalyticsConsent = false;
+  const loader = await import('./site-analytics.mjs?unavailable-settings');
+  assert.deepEqual(b.scripts, []);
+  assert.deepEqual(requests, []);
+  b.listeners.get('shipsite:analytics-consent')({detail: true});
+  loader.startMeasurement(undefined, 'production');
+  await import('./site-analytics.mjs?unavailable-settings-repeat');
+  b.listeners.get('shipsite:analytics-consent')({detail: true});
+  assert.deepEqual(requests, ['/api/_site/events'], 'no settings request may delay initialization');
+  assert.deepEqual(b.scripts.map(script => script.src), [
+    'https://www.googletagmanager.com/gtag/js?id=G-BDB8FEE0YP',
+    'https://www.clarity.ms/tag/zre055i6vi',
+    'https://plausible.shipsolo.io/js/script.js'
+  ]);
+  assert.equal(b.scripts[2].attrs['data-domain'], 'invisibletextkit.com');
+  assert.equal(b.win.dataLayer.filter(row => row[0] === 'config' && row[1] === 'G-BDB8FEE0YP').length, 1);
+  assert.equal(b.win.dataLayer.filter(row => row[0] === 'js').length, 1);
+  assert.equal(b.win.dataLayer.filter(row => row[0] === 'event' && row[1] === 'page_view').length, 1);
+  b.listeners.get('shipsite:analytics-consent')({detail: false});
+  assert.equal(b.win['ga-disable-G-BDB8FEE0YP'], true);
 });
 
 function eventFixture() {

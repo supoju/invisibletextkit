@@ -3,14 +3,14 @@ import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync, unlinkSync, copyFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {routes} from './routes-zalgo.mjs';
+import {productionTags} from './site-production-analytics.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const asset = name => new URL('./dist/' + name, import.meta.url);
 const production = process.env.NEXT_PUBLIC_BUILD_ENV === 'production';
 const previewEntry = '<script type="module" src="/site-events-preview.mjs"></script>';
 const siteConfig = JSON.parse(readFileSync(new URL('./site-settings.json', import.meta.url), 'utf8'));
-const configured = siteConfig.analyticsTags;
-const analyticsTags = production && configured && typeof configured === 'object' && !Array.isArray(configured) ? configured : {};
+const analyticsTags = production ? productionTags(siteConfig) : {};
 const encoded = JSON.stringify(analyticsTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
 const productionEntry = '<script type="module" src="/site-analytics.mjs" data-analytics-tags="' + encoded + '"></script>';
 const entry = production ? productionEntry : previewEntry;
@@ -31,11 +31,11 @@ execFileSync('python3', ['-B', '-c', [
   '        shutil.copyfile(name, inputs / name)',
   '    (inputs / "site-settings.json").write_bytes(sys.stdin.buffer.read())',
   '    runpy.run_path(str(inputs / "build-power.py"))["add_measurement"](Path("dist"))'
-].join('\n')], {cwd: root, input: JSON.stringify({analyticsTags}), stdio: ['pipe', 'inherit', 'inherit']});
+].join('\n')], {cwd: root, input: JSON.stringify({analyticsTags: analyticsTags || {}}), stdio: ['pipe', 'inherit', 'inherit']});
 
 const modules = ['site-events-client.mjs'];
 if (production) {
-  modules.push('site-analytics.mjs');
+  modules.push('site-analytics.mjs', 'site-production-analytics.mjs');
 } else {
   unlinkSync(asset('site-analytics.mjs'));
   writeFileSync(asset('site-events-preview.mjs'), "import {startSiteEvents} from './site-events-client.mjs';\nstartSiteEvents();\n");
