@@ -5,16 +5,17 @@ import {fileURLToPath} from 'node:url';
 const filename = 'text-repeater.html';
 const start = '<!-- text-repeater-examples:start -->';
 const end = '<!-- text-repeater-examples:end -->';
-const heading = 'Repeating one character with and without a separator';
+const heading = 'Repeat one character with or without spaces';
 const examples = [
   start,
   `<section><h2>${heading}</h2>`,
-  '<p>For a simple character repeat, type <code>A</code> in <strong>Your text</strong> and set <strong>Number of copies</strong> to <code>5</code>.</p>',
-  '<p>Under <strong>Between copies</strong>, choose <strong>None</strong>. Select <strong>Repeat &amp; Copy</strong> to copy the five letters with no spaces:</p>',
-  '<pre>AAAAA</pre>',
-  '<p>Keep the same character and count. Choose <strong>Custom</strong> under <strong>Between copies</strong> and type a comma (<code>,</code>) in <strong>Custom separator</strong>. Select <strong>Repeat &amp; Copy</strong> again to copy:</p>',
-  '<pre>A,A,A,A,A</pre>',
-  '<p>The separator appears only between characters. There are four commas and no separator after the last <code>A</code>.</p></section>',
+  '<p>For a simple character repeat, type <code>A</code> in <strong>Your text</strong> and set <strong>Number of copies</strong> to <code>3</code>.</p>',
+  '<p>Under <strong>Between copies</strong>, choose <strong>None</strong> for no spaces or <strong>Space</strong> for a single space between letters. Select <strong>Repeat &amp; Copy</strong> to generate and copy the result with the text repeater.</p>',
+  '<div class="repeat-settings">',
+  '<strong>No spaces</strong><strong>One space</strong>',
+  '<pre>AAA</pre><pre>A A A</pre>',
+  '</div>',
+  '<p>Neither result has a trailing space.</p></section>',
   end
 ].join('\n');
 
