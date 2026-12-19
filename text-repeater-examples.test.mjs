@@ -13,11 +13,11 @@ import worker, {DOMAIN} from './worker-domain.mjs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 const built = read('./dist/text-repeater.html');
 const hash = text => createHash('sha256').update(text).digest('hex');
-const heading = 'Repeating one character with and without a separator';
-const oldHeadings = ['Repeat a single character with no spaces', 'Add a separator between copies'];
+const heading = 'Repeat one character with or without spaces';
+const oldHeadings = ['Repeating one character with and without a separator', 'Repeat a single character with no spaces', 'Add a separator between copies'];
 const cases = [
-  {value: 'none', separator: '', expected: 'AAAAA'},
-  {value: 'custom', separator: ',', expected: 'A,A,A,A,A'}
+  {value: 'none', separator: '', expected: 'AAA'},
+  {value: 'space', separator: ' ', expected: 'A A A'}
 ];
 const marker = /<!-- text-repeater-examples:start -->[\s\S]*?<!-- text-repeater-examples:end -->/g;
 const added = built.match(marker)?.[0];
@@ -34,7 +34,7 @@ test('English tool comes first, followed by one character repeat example and all
     assert.equal(built.split(`<!-- text-repeater-examples:${boundary} -->`).length, 2);
   }
   for (const oldHeading of oldHeadings) assert.ok(!built.includes(oldHeading));
-  assert.doesNotMatch(added, /<pre>(?:AAA|A A A)<\/pre>/);
+  assert.doesNotMatch(added, /<pre>(?:AAAAA|A,A,A,A,A)<\/pre>/);
   assert.match(built, /<title>[^<]*Text Repeater[^<]*<\/title>/);
   assert.match(built, /<h1\b[^>]*>Text Repeater<\/h1>/);
   const between = built.slice(built.indexOf('</h1>') + 5, built.indexOf('class="text-workbench"'));
@@ -48,8 +48,10 @@ test('English tool comes first, followed by one character repeat example and all
   assert.deepEqual([...added.matchAll(/<h2>([^<]+)<\/h2>/g)].map(row => row[1]), [heading]);
   assert.equal(built.split(heading).length, 2);
   assert.match(added, /<p>[^<]*\bcharacter repeat\b/);
-  assert.match(added, /separator appears only between characters/);
-  assert.match(added, /no separator after the last <code>A<\/code>/);
+  assert.match(added, /\btext repeater\b/);
+  assert.match(added, /Neither result has a trailing space\./);
+  const paragraphs = [...added.matchAll(/<p>([^]*?)<\/p>/g)].map(row => row[1]);
+  assert.equal(new Set(paragraphs).size, paragraphs.length);
   assert.doesNotMatch(added, /<(?:script|form|button|textarea|input|select)\b/i);
   const original = restore(built);
   for (const anchor of ['id="repeat-input"', 'id="repeat-count"', 'id="repeat-separator"', 'id="text-primary"',
@@ -72,28 +74,27 @@ test('one example uses real separator controls and matches both full engine and 
   const sections = [...added.matchAll(/<section>([\s\S]*?)<\/section>/g)].map(row => row[1]);
   assert.equal(sections.length, 1);
   const section = sections[0];
-  for (const label of ['Your text', 'Number of copies', 'Between copies', 'None', 'Custom', 'Custom separator', 'Repeat &amp; Copy']) {
+  for (const label of ['Your text', 'Number of copies', 'Between copies', 'None', 'Space', 'Repeat &amp; Copy']) {
     assert.ok(original.includes('>' + label + '<'), label);
     assert.ok(section.includes('<strong>' + label + '</strong>'), label);
   }
-  assert.match(section, /type <code>A<\/code> in <strong>Your text<\/strong> and set <strong>Number of copies<\/strong> to <code>5<\/code>/);
-  assert.match(section, /<strong>None<\/strong>[\s\S]*?<strong>Repeat &amp; Copy<\/strong>[^<]*<\/p>\s*<pre>AAAAA<\/pre>/);
-  assert.match(section, /Keep the same character and count[\s\S]*?<strong>Custom<\/strong>[\s\S]*?<code>,<\/code>[\s\S]*?<strong>Custom separator<\/strong>[\s\S]*?<strong>Repeat &amp; Copy<\/strong>[^<]*<\/p>\s*<pre>A,A,A,A,A<\/pre>/);
-  assert.equal(section.match(/<strong>Repeat &amp; Copy<\/strong>/g)?.length, 2);
+  assert.match(section, /type <code>A<\/code> in <strong>Your text<\/strong> and set <strong>Number of copies<\/strong> to <code>3<\/code>/);
+  assert.match(section, /<strong>Between copies<\/strong>, choose <strong>None<\/strong> for no spaces or <strong>Space<\/strong> for a single space between letters/);
+  assert.match(section, /Select <strong>Repeat &amp; Copy<\/strong> to generate and copy the result/);
   assert.match(original, /<option\b[^>]*value="none"[^>]*>None<\/option>/);
-  assert.match(original, /<option\b[^>]*value="custom"[^>]*>Custom<\/option>/);
+  assert.match(original, /<option\b[^>]*value="space"[^>]*>Space<\/option>/);
   assert.ok(original.includes('id="repeat-custom"'));
+  assert.match(section, /<div class="repeat-settings">\s*<strong>No spaces<\/strong><strong>One space<\/strong>\s*<pre>AAA<\/pre><pre>A A A<\/pre>\s*<\/div>/);
   const outputs = [...section.matchAll(/<pre>([^<]*)<\/pre>/g)].map(row => row[1]);
   assert.deepEqual(outputs, cases.map(row => row.expected));
-  assert.equal(outputs[1].split(',').length, 5);
-  assert.ok(!outputs[1].endsWith(','));
+  for (const output of outputs) assert.equal(output, output.trimEnd());
   const writes = [];
   const controller = createTextCopyController({
     render() {}, schedule: () => 0, cancel() {},
     modernWrite(text, identity) { writes.push(text); controller.dispatch({type: 'modern_resolve', identity}); },
     legacyWrite() { assert.fail('Unexpected legacy fallback'); }
   });
-  const settings = {tool: 'repeater', input: 'A', count: '5'};
+  const settings = {tool: 'repeater', input: 'A', count: '3'};
   for (const [index, {separator, expected}] of cases.entries()) {
     const result = repeat({...settings, separator});
     assert.equal(result.ok, true);
@@ -126,8 +127,10 @@ test('missing, duplicate, ambiguous and damaged anchors fail without guessing', 
   for (const boundary of ['start', 'end']) {
     assert.throws(() => addTextRepeaterExamples(built.replace(`<!-- text-repeater-examples:${boundary} -->`, '')), /missing/);
   }
-  assert.throws(() => addTextRepeaterExamples(built.replace('<pre>AAAAA</pre>', '<pre>A</pre>')), /Incomplete/);
-  assert.throws(() => addTextRepeaterExamples(built.replace('<pre>A,A,A,A,A</pre>', '<pre>A,A,A,A,A,</pre>')), /Incomplete/);
+  for (const {expected} of cases) {
+    const damaged = added.replace(`<pre>${expected}</pre>`, `<pre>${expected} </pre>`);
+    assert.throws(() => addTextRepeaterExamples(built.replace(added, damaged)), /Incomplete/);
+  }
 });
 
 test('two build passes affect only the English repeater and its generated inventory entry', t => {
@@ -190,6 +193,13 @@ test('phone and desktop: first-screen input and exact clipboard contents through
     });
     await page.goto(origin + '/text-repeater');
     await page.waitForSelector('html[data-text-ready="true"]');
+    assert.deepEqual(await page.locator('main h1').allTextContents(), ['Text Repeater']);
+    assert.ok(await page.locator('main h1').evaluate(node => {
+      const range = document.createRange();
+      range.setStartAfter(node);
+      range.setEndBefore(document.querySelector('.text-workbench'));
+      return range.toString().trim() === '';
+    }), 'No introductory text should push the tool below the heading');
     const input = page.locator('#repeat-input');
     assert.ok(await input.isEditable());
     assert.ok(await input.evaluate(el => {
@@ -205,22 +215,22 @@ test('phone and desktop: first-screen input and exact clipboard contents through
         node.getBoundingClientRect().top >= details.getBoundingClientRect().bottom;
     }));
     assert.deepEqual(await page.locator('main h2').evaluateAll(nodes => nodes.filter(node => document.querySelector('.text-workbench').compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).slice(0, 1).map(node => node.textContent)), [heading]);
-    const exampleOutputs = await exampleHeading.locator('..').locator('pre').allTextContents();
+    const examples = exampleHeading.locator('..').locator('pre');
+    const exampleOutputs = await examples.allTextContents();
     assert.deepEqual(exampleOutputs, cases.map(row => row.expected));
+    assert.ok(await examples.evaluateAll(nodes => {
+      const [left, right] = nodes.map(node => node.getBoundingClientRect());
+      return nodes.every(node => node.clientWidth > 0 && node.clientHeight > 0 && node.scrollWidth <= node.clientWidth) &&
+        Math.abs(left.top - right.top) < 1 && left.right <= right.left && left.left >= 0 && right.right <= innerWidth;
+    }), 'Both exact outputs must fit side by side at ' + viewport.width);
     await input.fill('A');
-    await page.locator('#repeat-count').fill('5');
+    await page.locator('#repeat-count').fill('3');
     const separator = page.locator('#repeat-separator');
-    for (const [index, {value, separator: delimiter, expected}] of cases.entries()) {
+    for (const [index, {value, expected}] of cases.entries()) {
       await separator.selectOption(value);
-      if (value === 'custom') {
-        const custom = page.locator('#repeat-custom');
-        assert.ok(await custom.isVisible());
-        await custom.fill(delimiter);
-        assert.equal(await custom.inputValue(), ',');
-      }
       assert.equal(await separator.inputValue(), value);
       assert.equal(await input.inputValue(), 'A');
-      assert.equal(await page.locator('#repeat-count').inputValue(), '5');
+      assert.equal(await page.locator('#repeat-count').inputValue(), '3');
       assert.equal(exampleOutputs[index], expected);
       await page.locator('#text-primary').click();
       await page.locator('#text-status[data-state="success"]').waitFor();
