@@ -5,22 +5,16 @@ import {fileURLToPath} from 'node:url';
 const filename = 'text-repeater.html';
 const start = '<!-- text-repeater-examples:start -->';
 const end = '<!-- text-repeater-examples:end -->';
-const headings = [
-  'Repeat a single character with no spaces',
-  'Add a separator between copies'
-];
+const heading = 'Repeating one character with and without a separator';
 const examples = [
   start,
-  `<section><h2>${headings[0]}</h2>`,
-  '<p>Type <code>A</code> in <strong>Your text</strong>. Set <strong>Number of copies</strong> to <code>3</code> and choose <strong>None</strong> under <strong>Between copies</strong>.</p>',
-  '<p>Select <strong>Repeat &amp; Copy</strong> to generate and copy the full result:</p>',
-  '<pre>AAA</pre>',
-  '<p>The three letters sit together with no spaces.</p></section>',
-  `<section><h2>${headings[1]}</h2>`,
-  '<p>Keep <code>A</code> in <strong>Your text</strong> and leave <strong>Number of copies</strong> at <code>3</code>. Change only <strong>Between copies</strong> from <strong>None</strong> to <strong>Space</strong>.</p>',
-  '<p>Select <strong>Repeat &amp; Copy</strong> again to generate and copy the full result:</p>',
-  '<pre>A A A</pre>',
-  '<p>Now there is one ordinary space between each pair of letters, with no space before the first A or after the last.</p></section>',
+  `<section><h2>${heading}</h2>`,
+  '<p>For a simple character repeat, type <code>A</code> in <strong>Your text</strong> and set <strong>Number of copies</strong> to <code>5</code>.</p>',
+  '<p>Under <strong>Between copies</strong>, choose <strong>None</strong>. Select <strong>Repeat &amp; Copy</strong> to copy the five letters with no spaces:</p>',
+  '<pre>AAAAA</pre>',
+  '<p>Keep the same character and count. Choose <strong>Custom</strong> under <strong>Between copies</strong> and type a comma (<code>,</code>) in <strong>Custom separator</strong>. Select <strong>Repeat &amp; Copy</strong> again to copy:</p>',
+  '<pre>A,A,A,A,A</pre>',
+  '<p>The separator appears only between characters. There are four commas and no separator after the last <code>A</code>.</p></section>',
   end
 ].join('\n');
 
@@ -63,12 +57,10 @@ export function addTextRepeaterExamples(source) {
     if (!source.startsWith(examples + intro[0], insertion)) {
       throw new Error('Incomplete or misplaced Text Repeater examples');
     }
-    for (const heading of headings) unique(source, heading);
+    unique(source, heading);
     return source;
   }
-  for (const heading of headings) {
-    if (source.includes(heading)) throw new Error('Conflicting Text Repeater heading: ' + heading);
-  }
+  if (source.includes(heading)) throw new Error('Conflicting Text Repeater heading: ' + heading);
   if (intro.index < h1.index + h1[0].length || intro.index + intro[0].length > source.indexOf('class="text-workbench"')) {
     throw new Error('Misplaced Text Repeater introduction');
   }
