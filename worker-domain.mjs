@@ -2,6 +2,7 @@
 import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
+import {addJaHomeCopyGuide} from './ja-home-copy-guide.mjs';
 import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
 import {handleSiteEvent} from './site-events-worker.mjs';
 import siteConfig from './site-settings.json' with {type:'json'};
@@ -113,9 +114,17 @@ export default {async fetch(request,env,ctx){
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
    if(!publicPaths.has(url.pathname)||!['GET','HEAD'].includes(request.method))return accepted.fetch(request,env,ctx);
    const page=await readPage(new Request(url,{method:'GET'}),env,ctx);
-   const headers=new Headers(page.headers),body=await page.arrayBuffer();
+   const headers=new Headers(page.headers);
+   let body=await page.arrayBuffer();
    if(page.ok&&headers.get('Content-Type')?.includes('text/html')){
     const html=new TextDecoder().decode(body);
+    if(page.status===200&&url.pathname==='/ja/'){
+     const updated=addJaHomeCopyGuide(html);
+     if(updated!==html){
+      body=updated;
+      for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
+     }
+    }
     measurementCsp(headers,html);
     // A production artifact can also be served on workers.dev. Browsers enforce
     // both policies, so only the local event client and endpoint remain usable.
@@ -146,6 +155,7 @@ export default {async fetch(request,env,ctx){
  // Formal origin replacement is isolated to HTML. No stale content validators survive transformed bytes.
  if(headers.get('Content-Type')?.includes('text/html')&&(request.method!=='HEAD'||readDocument)){
   let html=(await response.text()).replaceAll('https://'+DEV,'https://'+DOMAIN);
+  if(indexable&&url.pathname==='/ja/'&&['GET','HEAD'].includes(request.method))html=addJaHomeCopyGuide(html);
   if(indexable)measurementCsp(headers,html,formal);
   if(indexable)html=html.replace('<meta name="robots" content="noindex, nofollow">','<meta name="robots" content="index, follow">');
   for(const key of ['ETag','Last-Modified','Content-Length','Content-Encoding'])headers.delete(key);
