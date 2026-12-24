@@ -7,8 +7,8 @@
   "scripts": {
     "check": "python3 tools/check-source.py",
     "build": "NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs",
-    "postbuild": "node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs",
-    "test": "node --test app/tests/*.test.mjs batch-tests/copy.test.mjs batch-tests/negative.test.mjs batch-tests/session.test.mjs fancy-tests/*.test.mjs fancy-r7-regression/*.test.mjs zalgo-tests/*.test.mjs power-tests/*.test.mjs domain.test.mjs indexing.test.mjs site-measurement.test.mjs site-events-worker.test.mjs site-measurement-integration.test.mjs narrow-no-break-space.test.mjs home-empty-text.test.mjs text-repeater-examples.test.mjs text-repeater-empty-faq.test.mjs text-cleaner-example.test.mjs",
+    "postbuild": "node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs && node build-hangul-filler.mjs",
+    "test": "node --test app/tests/*.test.mjs batch-tests/copy.test.mjs batch-tests/negative.test.mjs batch-tests/session.test.mjs fancy-tests/*.test.mjs fancy-r7-regression/*.test.mjs zalgo-tests/*.test.mjs power-tests/*.test.mjs domain.test.mjs indexing.test.mjs site-measurement.test.mjs site-events-worker.test.mjs site-measurement-integration.test.mjs narrow-no-break-space.test.mjs home-empty-text.test.mjs text-repeater-examples.test.mjs text-repeater-empty-faq.test.mjs text-cleaner-example.test.mjs hangul-filler.test.mjs",
     "ci": "npm run check && NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && python3 power-tests/contract.py && npm run build && npm test",
     "deploy": "wrangler deploy --config wrangler-domain.jsonc"
   },
