@@ -3,11 +3,12 @@ export const productionDomain = 'invisibletextkit.com';
 const defaults = {
   ga4: 'G-BDB8FEE0YP',
   clarity: 'zre055i6vi',
+  gtm: 'GTM-MLKDGNFM',
   plausible: {src: 'https://plausible.shipsolo.io/js/script.js', domain: productionDomain}
 };
 
 export function productionLocation(location) {
-  return location?.hostname === productionDomain && (!location.protocol || location.protocol === 'https:');
+  return location?.hostname === productionDomain && !location.port && (!location.protocol || location.protocol === 'https:');
 }
 
 const configured = value => typeof value === 'string' && value.trim() ? value.trim() : undefined;
@@ -19,7 +20,7 @@ export function productionTags(siteConfig) {
   if (input === false || mode === 'none' || mode === false) return false;
   const tags = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   const result = {};
-  for (const key of ['ga4', 'clarity']) {
+  for (const key of ['ga4', 'clarity', 'gtm']) {
     result[key] = tags[key] === false ? false : configured(tags[key]) || defaults[key];
   }
   const plausible = tags.plausible;
@@ -32,9 +33,7 @@ export function productionTags(siteConfig) {
     } catch { src = undefined; }
     result.plausible = {src: src || defaults.plausible.src, domain: configured(plausible?.domain) || defaults.plausible.domain};
   }
-  for (const key of ['gtm', 'cloudflare']) {
-    const value = configured(tags[key]);
-    if (value) result[key] = value;
-  }
+  const cloudflare = configured(tags.cloudflare);
+  if (cloudflare) result.cloudflare = cloudflare;
   return result;
 }
