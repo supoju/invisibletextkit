@@ -46,6 +46,7 @@ function measurementCsp(headers,html,formal=false){
   const manager='https://www.googletagmanager.com';
   script.push(manager);connect.push(manager);img.push(manager);
  }
+ if(gtm)connect.push('https://www.google.com');
  if(ga4){
   const reporting=['https://*.google-analytics.com','https://analytics.google.com','https://*.analytics.google.com','https://region1.google-analytics.com','https://region1.analytics.google.com'];
   connect.push(...reporting);img.push(...reporting);

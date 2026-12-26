@@ -10,11 +10,13 @@ import worker, {DOMAIN, DEV} from './worker-domain.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
 import settings from './site-settings.json' with {type: 'json'};
+import {productionTags} from './site-production-analytics.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const production = existsSync(new URL('./dist/site-analytics.mjs', import.meta.url));
 const previewEntry = '<script type="module" src="/site-events-preview.mjs"></script>';
-const encoded = JSON.stringify(settings.analyticsTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
+const releaseTags = productionTags(settings);
+const encoded = JSON.stringify(releaseTags).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#x27;');
 const productionEntry = '<script type="module" src="/site-analytics.mjs" data-analytics-tags="' + encoded + '"></script>';
 function builtAssets(root) {
   return {async fetch(request) {
@@ -46,7 +48,7 @@ function checkPolicy(csp, enabled) {
     assert.equal(script.includes(source), enabled, source);
   }
   const googleReporting = ['https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com'];
-  for (const source of ['https://www.googletagmanager.com', ...googleReporting, 'https://*.clarity.ms', 'https://c.bing.com', plausible.origin]) {
+  for (const source of ['https://www.googletagmanager.com', 'https://www.google.com', ...googleReporting, 'https://*.clarity.ms', 'https://c.bing.com', plausible.origin]) {
     assert.equal(connect.includes(source), enabled, source);
   }
   for (const source of [...googleReporting, 'https://*.clarity.ms', 'https://c.bing.com']) {
@@ -76,7 +78,7 @@ test('formal release target, D1 binding and product build remain authoritative',
   assert.equal(db.migrations_dir, 'migrations');
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler-domain.jsonc');
   assert.equal(pkg.scripts.build, 'NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs');
-  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs');
+  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs && node build-hangul-filler.mjs');
   assert.match(pkg.scripts.ci, /power-tests\/contract\.py && npm run build && npm test$/);
   assert.match(pkg.scripts.ci, /python3 power-tests\/contract\.py/);
   assert.match(release.build.command, /NEXT_PUBLIC_BUILD_ENV=production/);
@@ -98,7 +100,7 @@ test('final inventory publishes the shared client and only the selected entry', 
     const source = read('./dist/' + file);
     assert.equal(manifest.files[file], createHash('sha256').update(source).digest('hex'), file);
     if (!production) {
-      for (const value of [settings.analyticsTags.ga4, settings.analyticsTags.clarity, settings.analyticsTags.plausible.src]) {
+      for (const value of [releaseTags.ga4, releaseTags.clarity, releaseTags.gtm, releaseTags.plausible.src]) {
         assert.equal(source.includes(value), false, file);
       }
     }
@@ -267,10 +269,13 @@ for (const enabled of [false, true]) test('final formal home executes ' + (enabl
   const dataset = {};
   if (enabled) {
     dataset.analyticsTags = encodedTags.replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-    assert.deepEqual(JSON.parse(dataset.analyticsTags), settings.analyticsTags);
+    assert.deepEqual(JSON.parse(dataset.analyticsTags), {
+      ga4: 'G-BDB8FEE0YP', clarity: 'zre055i6vi', gtm: 'GTM-MLKDGNFM',
+      plausible: {src: 'https://plausible.shipsolo.io/js/script.js', domain: 'invisibletextkit.com'}
+    });
   } else {
     assert.equal(encodedTags, undefined);
-    for (const value of [settings.analyticsTags.ga4, settings.analyticsTags.clarity, settings.analyticsTags.plausible.src]) assert.ok(!html.includes(value));
+    for (const value of [releaseTags.ga4, releaseTags.clarity, releaseTags.gtm, releaseTags.plausible.src]) assert.ok(!html.includes(value));
   }
   for (const file of [entry, 'site-events-client.mjs', ...(enabled ? ['site-production-analytics.mjs'] : [])]) {
     const module = await get(DOMAIN, '/' + file, built);
@@ -286,18 +291,20 @@ for (const enabled of [false, true]) test('final formal home executes ' + (enabl
   const loader = await import(moduleUrl.href);
   // Re-evaluate the entry rather than relying on the ESM cache for deduplication.
   await import(moduleUrl.href + '?repeat');
-  const {ga4, clarity, plausible} = settings.analyticsTags;
+  const {ga4, clarity, gtm, plausible} = releaseTags;
   if (enabled) {
-    for (const value of [ga4, clarity, plausible.src, plausible.domain]) assert.ok(value?.trim());
+    for (const value of [ga4, clarity, gtm, plausible.src, plausible.domain]) assert.ok(value?.trim());
     const config = {analyticsTags: JSON.parse(dataset.analyticsTags)};
     loader.startMeasurement(config, 'production');
     loader.initializeAnalytics(config, b.win, b.doc, 'production');
     assert.deepEqual(b.scripts.map(script => script.src), [
       'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4),
-      'https://www.clarity.ms/tag/' + encodeURIComponent(clarity), plausible.src
+      'https://www.clarity.ms/tag/' + encodeURIComponent(clarity),
+      'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm), plausible.src
     ]);
     assert.ok(b.scripts.every(script => (script.async || script.defer) && !('text' in script) && !('textContent' in script) && !('innerHTML' in script)));
-    assert.deepEqual(b.scripts[2].attrs, {'data-domain': plausible.domain});
+    assert.deepEqual(b.scripts[3].attrs, {'data-domain': plausible.domain});
+    assert.equal(b.win.dataLayer.filter(row => row.event === 'gtm.js').length, 1);
     assert.equal(typeof b.win.gtag, 'function');
     const commands = b.win.dataLayer.filter(row => ['js', 'config'].includes(row[0]));
     assert.deepEqual(commands.map(row => row[0]), ['js', 'config']);
@@ -364,14 +371,30 @@ test('production home initializes once with unusable settings and no settings se
   assert.deepEqual(b.scripts.map(script => script.src), [
     'https://www.googletagmanager.com/gtag/js?id=G-BDB8FEE0YP',
     'https://www.clarity.ms/tag/zre055i6vi',
+    'https://www.googletagmanager.com/gtm.js?id=GTM-MLKDGNFM',
     'https://plausible.shipsolo.io/js/script.js'
   ]);
-  assert.equal(b.scripts[2].attrs['data-domain'], 'invisibletextkit.com');
+  assert.equal(b.scripts[3].attrs['data-domain'], 'invisibletextkit.com');
+  assert.equal(b.win.dataLayer.filter(row => row.event === 'gtm.js').length, 1);
   assert.equal(b.win.dataLayer.filter(row => row[0] === 'config' && row[1] === 'G-BDB8FEE0YP').length, 1);
   assert.equal(b.win.dataLayer.filter(row => row[0] === 'js').length, 1);
   assert.equal(b.win.dataLayer.filter(row => row[0] === 'event' && row[1] === 'page_view').length, 1);
   b.listeners.get('shipsite:analytics-consent')({detail: false});
   assert.equal(b.win['ga-disable-G-BDB8FEE0YP'], true);
+});
+
+test('explicit GTM opt-out survives production bootstrap and consent', async t => {
+  const b = homeBrowser(t, 'site-analytics.mjs', {analyticsTags: JSON.stringify({gtm: false})});
+  b.win.__shipsiteAnalyticsConsent = false;
+  await import('./site-analytics.mjs?gtm-opt-out');
+  assert.deepEqual(b.scripts, []);
+  b.listeners.get('shipsite:analytics-consent')({detail: true});
+  assert.deepEqual(b.scripts.map(script => script.src), [
+    'https://www.googletagmanager.com/gtag/js?id=G-BDB8FEE0YP',
+    'https://www.clarity.ms/tag/zre055i6vi',
+    'https://plausible.shipsolo.io/js/script.js'
+  ]);
+  assert.equal(b.win.dataLayer.some(row => row.event === 'gtm.js'), false);
 });
 
 function eventFixture() {
