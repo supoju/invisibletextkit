@@ -82,18 +82,19 @@ test('vendor setup fails closed outside production and for missing or incomplete
 });
 
 test('static tags fill gaps without changing explicit settings or enabling optional vendors', () => {
-  const expected = {ga4: 'G-BDB8FEE0YP', clarity: 'zre055i6vi', plausible: {src: 'https://plausible.shipsolo.io/js/script.js', domain: 'invisibletextkit.com'}};
+  const expected = {ga4: 'G-BDB8FEE0YP', clarity: 'zre055i6vi', gtm: 'GTM-MLKDGNFM', plausible: {src: 'https://plausible.shipsolo.io/js/script.js', domain: 'invisibletextkit.com'}};
   for (const config of [undefined, {}, {analyticsTags: null}, {analyticsTags: {ga4: ' ', plausible: {src: 'invalid'}}}]) {
     assert.deepEqual(productionTags(config), expected);
   }
   const input = {analyticsTags: {ga4: 'G-CUSTOM', clarity: false, plausible: false, gtm: 'GTM-TEST', cloudflare: 'test'}};
   assert.deepEqual(productionTags(input), input.analyticsTags);
+  assert.deepEqual(productionTags({analyticsTags: {gtm: false}}), {...expected, gtm: false});
   assert.equal(productionTags({runtimePrivacy: {analytics: 'none'}}), false);
   assert.equal(productionTags({analyticsTags: false}), false);
 });
 
 test('production artifact cannot initialize vendors on preview, local or insecure origins', () => {
-  for (const origin of ['https://' + DEV, 'https://preview.' + DOMAIN, 'http://localhost', 'http://127.0.0.1', 'http://' + DOMAIN]) {
+  for (const origin of ['https://' + DEV, 'https://preview.' + DOMAIN, 'http://localhost', 'http://127.0.0.1', 'http://' + DOMAIN, 'https://' + DOMAIN + ':8443']) {
     const win = {location: new URL(origin)};
     const doc = {createElement() { assert.fail('unexpected vendor on ' + origin); }};
     initializeAnalytics(settings, win, doc, 'production');
@@ -117,9 +118,10 @@ test('existing GA4 script, queue and config are reused while missing vendors are
   assert.equal(win.gtag, gtag);
   assert.equal(win.dataLayer, dataLayer);
   assert.equal(dataLayer.filter(row => row[0] === 'config' && row[1] === ga4).length, 1);
-  assert.equal(created, 2);
-  assert.equal(scripts.length, 3);
-  assert.equal(scripts[2]['data-domain'], DOMAIN);
+  assert.equal(created, 3);
+  assert.equal(scripts.length, 4);
+  assert.equal(scripts[2].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-MLKDGNFM');
+  assert.equal(scripts[3]['data-domain'], DOMAIN);
 });
 
 test('vendor loader contains only approved external addresses and no script text injection', () => {
@@ -420,13 +422,13 @@ test('the final built entry executes once with the shared action module', async 
   assert.ok(entry);
   if (production) {
     const analyticsTags = entry[2].replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
-    assert.deepEqual(JSON.parse(analyticsTags), settings.analyticsTags ?? {});
+    assert.deepEqual(JSON.parse(analyticsTags), productionTags(settings));
     b.doc.querySelector = selector => selector === 'script[src="/site-analytics.mjs"]' ? {dataset: {analyticsTags}} : null;
   }
   await import(asset(entry[1]).href);
   await import(asset(entry[1]).href);
   const client = await import(asset('site-events-client.mjs').href);
-  const {ga4, clarity, gtm, cloudflare, plausible} = production ? settings.analyticsTags ?? {} : {};
+  const {ga4, clarity, gtm, cloudflare, plausible} = (production && productionTags(settings)) || {};
   const expected = [];
   if (ga4) expected.push('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4));
   if (clarity) expected.push('https://www.clarity.ms/tag/' + encodeURIComponent(clarity));
