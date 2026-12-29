@@ -3,6 +3,7 @@ import accepted,{securityHeaders} from './worker-zalgo.mjs';
 import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
 import {hangulFillerPath,hangulFillerFile} from './hangul-filler.mjs';
+import {highlightPath,highlightFile} from './instagram-highlight-name-blank.mjs';
 import {addJaHomeCopyGuide} from './ja-home-copy-guide.mjs';
 import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
 import {handleSiteEvent} from './site-events-worker.mjs';
@@ -88,15 +89,15 @@ async function scriptAsset(request,env){
 const {canonicalPath:ptHome,inheritedPath:ptInherited}=ptRelease;
 const ptRedirects=new Set([ptHome+'/',ptInherited.slice(0,-1)]);
 // Project only the public inventory. The inherited home remains a working 200.
-const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath,hangulFillerPath])];
-const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome,hangulFillerPath]);
+const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath,hangulFillerPath,highlightPath])];
+const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome,hangulFillerPath,highlightPath]);
 export const DOMAIN=productionDomain;
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-async function hangulFillerDocument(url,env){
+async function staticGuideDocument(url,env,file){
  try{
-  const asset=await env.ASSETS.fetch(new Request(new URL('/'+hangulFillerFile,url.origin)));
-  if(asset.status!==200||!asset.body)throw new Error('Hangul Filler guide unavailable');
+  const asset=await env.ASSETS.fetch(new Request(new URL('/'+file,url.origin)));
+  if(asset.status!==200||!asset.body)throw new Error('Guide unavailable');
   return new Response(asset.body,{headers:{...securityHeaders,'Content-Type':'text/html; charset=utf-8'}});
  }catch{
   return new Response('Page temporarily unavailable',{status:503,headers:{...securityHeaders,'Content-Type':'text/plain; charset=utf-8'}});
@@ -105,7 +106,8 @@ async function hangulFillerDocument(url,env){
 function readPage(request,env,ctx){
  const url=new URL(request.url);
  if(request.method==='GET'&&url.pathname===guidePath)return guideDocument(request,env);
- if(request.method==='GET'&&url.pathname===hangulFillerPath)return hangulFillerDocument(url,env);
+ if(request.method==='GET'&&url.pathname===hangulFillerPath)return staticGuideDocument(url,env,hangulFillerFile);
+ if(request.method==='GET'&&url.pathname===highlightPath)return staticGuideDocument(url,env,highlightFile);
  if(['GET','HEAD'].includes(request.method)&&url.pathname===ptHome){
   // Both host adapters use the inherited tool document and its security headers.
   url.pathname=ptInherited;
@@ -122,6 +124,7 @@ export default {async fetch(request,env,ctx){
  if(url.pathname==='/api/_site/events')return handleSiteEvent(request,env.DB,publicPaths);
  if(redirectPt)return new Response(null,{status:308,headers:{...held,Location:ptHome+url.search}});
  if(['GET','HEAD'].includes(request.method)&&url.pathname===hangulFillerPath+'/')return new Response(null,{status:308,headers:{...held,Location:hangulFillerPath+url.search}});
+ if(['GET','HEAD'].includes(request.method)&&url.pathname===highlightPath+'/')return new Response(null,{status:308,headers:{...held,Location:highlightPath+url.search}});
  if(!formal){
    if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
