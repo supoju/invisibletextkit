@@ -78,7 +78,7 @@ test('formal release target, D1 binding and product build remain authoritative',
   assert.equal(db.migrations_dir, 'migrations');
   assert.equal(pkg.scripts.deploy, 'wrangler deploy --config wrangler-domain.jsonc');
   assert.equal(pkg.scripts.build, 'NEXT_PUBLIC_BUILD_ENV=preview python3 -B build-power.py preview && node build-measurement.mjs');
-  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs && node build-hangul-filler.mjs && node build-zalgo-zero-guide.mjs');
+  assert.equal(pkg.scripts.postbuild, 'node build-narrow-no-break-space.mjs && node build-home-empty-text.mjs && node build-text-repeater-examples.mjs && node build-text-repeater-empty-faq.mjs && node build-id-search-metadata.mjs && node build-text-cleaner-example.mjs && node build-hangul-filler.mjs && node build-zalgo-zero-guide.mjs && node build-instagram-highlight-name-blank.mjs && node build-free-fire-name-space.mjs');
   assert.match(pkg.scripts.ci, /power-tests\/contract\.py && npm run build && npm test$/);
   assert.match(pkg.scripts.ci, /python3 power-tests\/contract\.py/);
   assert.match(release.build.command, /NEXT_PUBLIC_BUILD_ENV=production/);
@@ -96,7 +96,7 @@ test('final inventory publishes the shared client and only the selected entry', 
   assert.equal(Object.hasOwn(manifest.files, excluded), false);
   assert.equal(existsSync(new URL('./dist/site-production-analytics.mjs', import.meta.url)), production);
   assert.equal(Object.hasOwn(manifest.files, 'site-production-analytics.mjs'), production);
-  for (const file of [selected, 'site-events-client.mjs', ...routes.map(route => route.file), guidePath.slice(1) + '.html']) {
+  for (const file of [selected, 'site-events-client.mjs', ...routes.map(route => route.file), guidePath.slice(1) + '.html', 'free-fire-name-space.html']) {
     const source = read('./dist/' + file);
     assert.equal(manifest.files[file], createHash('sha256').update(source).digest('hex'), file);
     if (!production) {
@@ -113,7 +113,7 @@ test('final inventory publishes the shared client and only the selected entry', 
 test('built public documents expose one matching entry and usable modules', async () => {
   const entry = production ? productionEntry : previewEntry;
   for (const host of [DOMAIN, DEV]) {
-    for (const path of [...routes.map(route => route.path), guidePath]) {
+    for (const path of [...routes.map(route => route.path), guidePath, '/free-fire-name-space']) {
       const response = await get(host, path);
       assert.equal(response.status, 200, path);
       const html = await response.text();
