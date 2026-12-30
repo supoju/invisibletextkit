@@ -4,6 +4,7 @@ import {routes} from './routes-zalgo.mjs';
 import {guidePath} from './narrow-no-break-space.mjs';
 import {hangulFillerPath,hangulFillerFile} from './hangul-filler.mjs';
 import {highlightPath,highlightFile} from './instagram-highlight-name-blank.mjs';
+import {freeFirePath,freeFireFile} from './free-fire-name-space.mjs';
 import {addJaHomeCopyGuide} from './ja-home-copy-guide.mjs';
 import ptRelease from './pt-br-release-overlay.json' with {type:'json'};
 import {handleSiteEvent} from './site-events-worker.mjs';
@@ -89,8 +90,8 @@ async function scriptAsset(request,env){
 const {canonicalPath:ptHome,inheritedPath:ptInherited}=ptRelease;
 const ptRedirects=new Set([ptHome+'/',ptInherited.slice(0,-1)]);
 // Project only the public inventory. The inherited home remains a working 200.
-const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath,hangulFillerPath,highlightPath])];
-const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome,hangulFillerPath,highlightPath]);
+const sitemapPaths=[...new Set([...routes.map(r=>r.path===ptInherited?ptHome:r.path),guidePath,hangulFillerPath,highlightPath,freeFirePath])];
+const publicPaths=new Set([...routes.map(r=>r.path),guidePath,ptHome,hangulFillerPath,highlightPath,freeFirePath]);
 export const DOMAIN=productionDomain;
 export const DEV='invisible-character-dev-preview.syaoyong.workers.dev';
 const held={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -108,6 +109,7 @@ function readPage(request,env,ctx){
  if(request.method==='GET'&&url.pathname===guidePath)return guideDocument(request,env);
  if(request.method==='GET'&&url.pathname===hangulFillerPath)return staticGuideDocument(url,env,hangulFillerFile);
  if(request.method==='GET'&&url.pathname===highlightPath)return staticGuideDocument(url,env,highlightFile);
+ if(request.method==='GET'&&url.pathname===freeFirePath)return staticGuideDocument(url,env,freeFireFile);
  if(['GET','HEAD'].includes(request.method)&&url.pathname===ptHome){
   // Both host adapters use the inherited tool document and its security headers.
   url.pathname=ptInherited;
@@ -125,6 +127,7 @@ export default {async fetch(request,env,ctx){
  if(redirectPt)return new Response(null,{status:308,headers:{...held,Location:ptHome+url.search}});
  if(['GET','HEAD'].includes(request.method)&&url.pathname===hangulFillerPath+'/')return new Response(null,{status:308,headers:{...held,Location:hangulFillerPath+url.search}});
  if(['GET','HEAD'].includes(request.method)&&url.pathname===highlightPath+'/')return new Response(null,{status:308,headers:{...held,Location:highlightPath+url.search}});
+ if(['GET','HEAD'].includes(request.method)&&url.pathname===freeFirePath+'/')return new Response(null,{status:308,headers:{...held,Location:freeFirePath+url.search}});
  if(!formal){
    if(['GET','HEAD'].includes(request.method)&&(url.pathname===guideClient||measurementAssets.has(url.pathname)))return scriptAsset(request,env);
    if(['GET','HEAD'].includes(request.method)&&url.pathname===guidePath+'/')return new Response(null,{status:308,headers:{...held,Location:guidePath+url.search}});
